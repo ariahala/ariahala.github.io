@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research draft by Aria Halavati, Zachary Lihn and Luca Spolaor. Statements and interactive proof maps for the singular set of an area minimizing hypersurface in nine dimensions.">
+  <meta name="author" content="Aria Halavati, Zachary Lihn and Luca Spolaor">
+  <meta name="referrer" content="no-referrer">
+  <title>Exceptional points · Minimizing hypersurfaces in ℝ⁹</title>
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="../js/r9-theme.js"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <script defer src="../js/r9.js"></script>
+</head>
+<body class="joint exceptional">
+<main><nav class="bar" aria-label="Project"><a href="r9.html">← All results</a><a href="../files/r9/singular-set-R9.pdf">Paper <span>· 251 pages</span> ↗</a></nav><header class="statement">
+<span class="overline">Proposition 34.1</span>
+<h1>What happens at an exceptional point?</h1>
+<p>Let <i>S</i> be the singular set and <i>S</i>′ its set of accumulation points. At an exceptional point <i>x</i>, no tangent is one of the <a href="structure.html#types">four distinguished models</a>. Other singular points approach <i>x</i>. The theorem leaves open whether such points occur.</p>
+<p>Close to <i>x</i>, the set <i>S</i>′ consists of <i>x</i> and <i>k</i> disjoint analytic arcs ending there, with <i>k</i> uniformly bounded. All other singular points nearby are isolated. Each incident arc crosses each sufficiently small sphere once. Every isolated point sufficiently close to <i>x</i> has one of the four distinguished tangents, and that tangent is unique.</p>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=4">Opening statement · p. 4 ↗</a><a href="../files/r9/singular-set-R9.pdf#page=154">Proof · p. 154 ↗</a><a href="structure.html#step-12">Place in the proof map →</a></div>
+</header><section class="explain"><h2>Arcs and singular rays</h2>
+<p>Each arc picks out a different ray of a tangent cone along a subsequence. If isolated points approach <i>x</i>, use their distances from <i>x</i> as the blow-up scales. Their limiting direction must miss the neighborhoods of all the arcs, so this tangent has at least one more singular ray.</p>
+<div class="interactive">
+<figure><svg id="incidence" viewBox="0 0 360 245" role="img" aria-label="Schematic illustration of arcs and a sequence of isolated points approaching the center.">
+<circle cx="180" cy="122" r="99" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4" fill="none"/>
+<g id="arcs" stroke="currentColor" fill="none" stroke-width="2.2"></g>
+<g id="points" fill="var(--pin)"></g>
+<circle cx="180" cy="122" r="4" fill="currentColor"/><text x="192" y="118" font-style="italic" font-size="21" fill="currentColor">x</text>
+</svg><figcaption>Schematic only. Existence is open.</figcaption></figure>
+<div><label for="number">Incident arcs <i>k</i></label><div class="range"><input id="number" type="range" min="0" max="4" step="1" value="2"><output for="number" id="arc-count">2</output></div>
+<label class="choice"><input type="checkbox" checked id="accumulate"> Isolated points approach <i>x</i></label>
+<div aria-live="polite" class="quantities"><div>Length density <strong id="density">1</strong></div><div>Rays on some tangent <strong id="rays">≥ 3</strong></div>
+<p id="interpretation"></p></div></div></div>
+<p>Each arc contributes <i>s</i> + <i>o</i>(<i>s</i>) to the length in a ball of radius <i>s</i>. The isolated points add no length. Dividing by 2<i>s</i> gives the limiting density <i>k</i>/2. The slider illustrates a few values of <i>k</i> without specifying the dimensional bound.</p></section><nav class="related" aria-label="Related theorems"><a href="r9.html">← All results</a><a href="structure.html">Main theorem</a><a href="szekelyhidi.html">The analytic alternative</a><a href="cones.html">Minimizing cones in ℝ⁸</a><a href="foliation.html">Classification at infinity</a></nav></main>
+</body></html>

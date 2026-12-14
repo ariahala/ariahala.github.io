@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research draft by Aria Halavati, Zachary Lihn and Luca Spolaor. Statements and interactive proof maps for the singular set of an area minimizing hypersurface in nine dimensions.">
+  <meta name="author" content="Aria Halavati, Zachary Lihn and Luca Spolaor">
+  <meta name="referrer" content="no-referrer">
+  <title>Classification of minimizing cones in ℝ⁸ · Minimizing hypersurfaces in ℝ⁹</title>
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="../js/r9-theme.js"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <script defer src="../js/r9.js"></script><script defer src="../js/proof-map.js"></script><script defer src="../js/project-cone.js"></script>
+</head>
+<body class="joint cones">
+<main><nav class="bar" aria-label="Project"><a href="r9.html">← All results</a><a href="../files/r9/singular-set-R9.pdf">Paper <span>· 251 pages</span> ↗</a></nav><header class="statement"><span class="overline">Theorem 11.1</span><h1>Classification of minimizing cones in ℝ⁸</h1><p>Up to rotation, the draft gives exactly three possibilities for a nonempty, locally perimeter-minimizing boundary cone in ℝ⁸. They are a hyperplane, <i>C</i><sub>2,4</sub> and the Simons cone <i>C</i><sub>3,3</sub>.</p>
+<p>Write <i>x</i> ∈ ℝ<sup>p+1</sup> and <i>y</i> ∈ ℝ<sup>q+1</sup>. The equation for <i>C</i><sub>p,q</sub> is <i>q</i>|<i>x</i>|² = <i>p</i>|<i>y</i>|². Bombieri, De Giorgi and Giusti proved that <i>C</i><sub>3,3</sub> minimizes area. Simões established the other nonflat case.</p>
+<p><strong>The classification is computer-assisted.</strong> The proof measures how well a linear map approximates the unit normal on the link. A finite check excludes a range of positive errors using exact arithmetic on 63 parameter cells. <a href="#checks">Inspect the certificates ↓</a></p>
+    <div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=42">Theorem 11.1 · p. 42 ↗</a><a href="#proof">Proof map ↓</a><a href="r9.html#files">Files and data</a></div></header><section class="proof" id="proof">
+    <div class="proof-title"><h2>Proof map</h2><a href="../files/r9/singular-set-R9.pdf#page=10">Figure 1.7.1 · p. 10</a></div>
+    <p class="hint">Select a step for an explanation and a link to the proof in the paper.</p>
+    <div class="reader">
+    <div class="scroll"><div class="diagram">
+    <img src="../assets/r9/cone-classification.svg" alt="Proof diagram for Theorem 11.1. Each box links to a step described below.">
+    <a class="target" aria-label="1. Cut distances" title="Cut distances" href="#step-1" style="left:1.5809%;top:2.1967%;width:29.977%;height:10.8585%"></a>
+<a class="target" aria-label="2. Stability and two-sided contact" title="Stability and two-sided contact" href="#step-2" style="left:35.0032%;top:2.1967%;width:29.977%;height:10.8585%"></a>
+<a class="target" aria-label="3. The first eigenspace" title="The first eigenspace" href="#step-3" style="left:68.4255%;top:2.1159%;width:29.977%;height:11.0202%"></a>
+<a class="target" aria-label="4. Approximating the normal" title="Approximating the normal" href="#step-4" style="left:16.6366%;top:18.4039%;width:66.710%;height:10.0504%"></a>
+<a class="target" aria-label="5. Small positive errors" title="Small positive errors" href="#step-5" style="left:2.1432%;top:34.1317%;width:45.720%;height:30.1012%"></a>
+<a class="target" aria-label="6. Computer-assisted exclusion" title="Computer-assisted exclusion" href="#step-6" style="left:52.1204%;top:34.1317%;width:45.720%;height:30.1012%"></a>
+<a class="target" aria-label="7. Zero error" title="Zero error" href="#step-7" style="left:16.6366%;top:69.835%;width:66.710%;height:10.0337%"></a>
+<a class="target" aria-label="8. Excluding C₁,₅" title="Excluding C₁,₅" href="#step-8" style="left:2.1432%;top:85.7671%;width:45.720%;height:12.117%"></a>
+<a class="target" aria-label="9. Classification in ℝ⁸" title="Classification in ℝ⁸" href="#step-9" style="left:52.1204%;top:86.0153%;width:45.720%;height:11.6206%"></a>
+</div></div>
+    <aside class="explanation" aria-label="Proof steps">
+    <div class="controls" hidden><button type="button" data-shift="-1" aria-label="Previous step">←</button><select aria-label="Choose a proof step"><option value="1">1. Cut distances</option><option value="2">2. Stability and two-sided contact</option><option value="3">3. The first eigenspace</option><option value="4">4. Approximating the normal</option><option value="5">5. Small positive errors</option><option value="6">6. Computer-assisted exclusion</option><option value="7">7. Zero error</option><option value="8">8. Excluding C₁,₅</option><option value="9">9. Classification in ℝ⁸</option></select><button type="button" data-shift="1" aria-label="Next step">→</button></div>
+    <div aria-live="polite"><section id="step-1" class="step"><h3>Cut distances</h3><p>The link is the intersection of the cone with the unit sphere. Estimates on how far normal geodesics on either side remain distance minimizing give a cone density below 1.771.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=162">Appendix B · p. 162 ↗</a></div></section>
+<section id="step-2" class="step"><h3>Stability and two-sided contact</h3><p>Stability and the estimate from the two normal directions bound the same potential |dν|² − 6 with opposite signs. Here ν is the unit normal on the link. Lemma E.1 gives the contact argument.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=43">§11.2 · p. 43 ↗</a></div></section>
+<section id="step-3" class="step"><h3>The first eigenspace</h3><p>The first positive eigenvalue of the link Laplacian is 6. The coordinate functions span its entire eigenspace.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=167">Appendix C · p. 167 ↗</a></div></section>
+<section id="step-4" class="step"><h3>Approximating the normal</h3><p>Let z be the least mean squared error in approximating ν by a linear function of position. Alternating estimates for the scalar Laplacian and a Clifford operator give z ≤ 1/15.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=43">§11.2 · p. 43 ↗</a></div></section>
+<section id="step-5" class="step"><h3>Small positive errors</h3><p>For 0 &lt; z ≤ 6 × 10⁻⁵, rounding a symmetric approximation gives three possible eigenvalue multiplicities. A two-plane comparison, moment identities and reflection rule them out in turn.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=44">§11.3 · p. 44 ↗</a></div></section>
+<section id="step-6" class="step"><h3>Computer-assisted exclusion</h3><p>For 6 × 10⁻⁵ &lt; z ≤ 1/15, the three sign cases require 27, 23 and 13 parameter cells. The checker verifies in exact arithmetic that the 63 cells cover the allowed region and that the moment inequalities contradict one another on each cell.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=48">§11.7 · p. 48 ↗</a><a href="#checks">Code and certificates ↓</a></div></section>
+<section id="step-7" class="step"><h3>Zero error</h3><p>With z = 0, the unit normal is exactly linear in position. The two eigenspaces of the minimizing matrix identify the link as a Clifford product of spheres.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=47">§11.6 · p. 47 ↗</a></div></section>
+<section id="step-8" class="step"><h3>Excluding C₁,₅</h3><p>Although C₁,₅ is stable, contracting a two-plane near its vertex lowers its area. This competitor rules out area minimization.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=46">§11.5 · p. 46 ↗</a></div></section>
+<section id="step-9" class="step"><h3>Classification in ℝ⁸</h3><p>The draft concludes that, up to rotation, C₂,₄ and C₃,₃ are the only nonflat seven-dimensional perimeter-minimizing boundary cones in ℝ⁸. The flat case is a hyperplane.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=42">Theorem 11.1 · p. 42 ↗</a></div></section>
+</div></aside></div></section><section class="checks" id="checks"><h2>Replaying the computer-assisted step</h2><p>In the figure, <i>E</i> denotes averaging over the link and <i>z</i> is the least mean squared error. The three sign cases require 27, 23 and 13 cells. Section 11.7 explains how the moment inequalities lead to the finite tests.</p>
+    <p>Extract the <a href="../files/r9/classification-checks.zip" download>code and certificates (ZIP)</a>. In the extracted directory, run <code>python3 -B verify_all.py</code> with Python 3.10 or later, NumPy and assertions enabled. The 27 checks verify the stated arithmetic. The derivation of the inequalities still requires mathematical review.</p>
+    <h3>Integer factors and rational tables</h3><div class="line-links"><a href="../files/r9/checks/classification/rank2.npz" download>rank2.npz</a><a href="../files/r9/checks/classification/rank3.npz" download>rank3.npz</a><a href="../files/r9/checks/classification/rank4.npz" download>rank4.npz</a><a href="../files/r9/checks/classification/boost_nash.json" download>boost_nash.json</a><a href="../files/r9/checks/classification/boost_rows.json" download>boost_rows.json</a><a href="../files/r9/checks/classification/dirac_rows.json" download>dirac_rows.json</a></div></section><section class="explain section-view"><div><h2>Two transverse cones</h2><p>At a nonzero singular point of a minimizing cone in ℝ⁹ a further blow-up splits off the radial line. The transverse factor is one of these two cones. It remains open whether the original cone also splits off a line.</p><p>Compare the same oblique three-dimensional slice in each model. In these coordinates the two sections satisfy <i>x</i>² + <i>y</i>² = 3<i>z</i>²/5 and <i>x</i>² + <i>y</i>² = <i>z</i>²/5, respectively.</p></div><figure class="section-figure"><div class="section-frame">
+<canvas id="cone" width="660" height="524" tabindex="0" role="img" aria-label="A three-dimensional section of the Simons cone. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+<button type="button" id="reset">Reset</button>
+</div>
+<figcaption><span>Section of <i>C</i><sub id="cone-index">3,3</sub> · Drag to rotate</span>
+<span class="cone-switch"><button type="button" data-cone="33" aria-pressed="true"><i>C</i><sub>3,3</sub></button><button type="button" data-cone="24" aria-pressed="false"><i>C</i><sub>2,4</sub></button></span></figcaption></figure></section><nav class="related" aria-label="Related theorems"><a href="r9.html">← All results</a><a href="structure.html">Main theorem</a><a href="szekelyhidi.html">The analytic alternative</a><a href="foliation.html">Classification at infinity</a><a href="exceptional.html">Exceptional points</a></nav></main>
+</body></html>

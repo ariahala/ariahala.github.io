@@ -19,3 +19,9 @@
   .resource-menu summary { width: 1.65rem; }
 }
 @media (prefers-reduced-motion: reduce) { .resource-menu summary svg { transition: none; } }
+
+/* Leave room for the Projects link at small widths. */
+@media (max-width: 425px) {
+  body nav.nav-main > ul { gap: clamp(8px, calc(12vw - 30px), 20px); padding-inline: 8px; }
+  body nav.nav-main .resource-menu summary { width: 18px; }
+}

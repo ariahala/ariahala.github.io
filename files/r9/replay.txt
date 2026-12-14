@@ -1,0 +1,269 @@
+14 December 2026 UTC
+Arithmetic checks for the four-part manuscript
+
+Part II, Python 3.12.14 with NumPy 2.3.5
+Checking verify_density
+Margin for s <= 1, scaled by UNIT: 475511478
+Minimum margin for 1 <= s <= 8, scaled by 2*UNIT: 444785
+At mesh index and extremum bounds: (250, 70700000, 71700000, 0, 70721354)
+All inequalities passed.
+Passed verify_density at 14.6 seconds
+Checking verify_spinor_gap
+V has strictly negative coefficients after all ten transformations
+M has strictly negative coefficients after all ten transformations
+All rational checks passed for ell <= 19/50
+Passed verify_spinor_gap at 14.6 seconds
+Checking verify_coupled_gap
+V has strictly negative coefficients after all 65 transformations
+M has strictly negative coefficients after all 65 transformations
+All rational checks passed for 19/50 <= ell <= 11/25
+Passed verify_coupled_gap at 14.7 seconds
+Checking verify_c15
+V has strictly negative coefficients after all 65 transformations
+M has strictly negative coefficients after all 65 transformations
+Spinor checks through 12/25
+V has strictly negative coefficients after all 65 transformations
+M has strictly negative coefficients after all 65 transformations
+Spinor checks through 99/200
+Pointwise certificate, plus = False : 10335 boxes, depth 26
+Pointwise certificate, plus = True : 607 boxes, depth 18
+All scalar checks passed
+Passed verify_c15 at 15.3 seconds
+Checking verify_rounding
+Verified row 2
+Verified row 3
+Verified row 4
+Rounding checks passed
+Passed verify_rounding at 15.4 seconds
+Checking verify_shift
+Pointwise certificate, plus = False : 357 boxes, depth 15
+Pointwise certificate, plus = True : 1007 boxes, depth 20
+Passed verify_shift at 15.5 seconds
+Checking verify_joint
+Rotation estimate through 7.75 passed
+V has strictly negative coefficients after all 65 transformations
+M has strictly negative coefficients after all 65 transformations
+Joint projection through 12/25 passed
+Regression bound passed
+Passed verify_joint at 15.6 seconds
+Checking verify82
+All rational tests passed.
+Passed verify82 at 15.7 seconds
+Checking verify_half
+V has strictly negative coefficients after all 65 transformations
+M has strictly negative coefficients after all 65 transformations
+Joint projection through 1/2 passed
+Normal and regression checks passed
+Squared regression error at most 1/15
+Passed verify_half at 15.8 seconds
+Checking verify_nash
+Nash, variance and curvature checks passed
+Passed verify_nash at 15.8 seconds
+Checking verify_svariance
+tail gap 4.9346628539946e-06
+verified
+Passed verify_svariance at 15.8 seconds
+Checking verify_dirac_rows
+52 816 verified
+53 740 verified
+54 666 verified
+55 593 verified
+56 522 verified
+57 452 verified
+58 383 verified
+59 315 verified
+60 249 verified
+61 185 verified
+62 121 verified
+63 59 verified
+Passed verify_dirac_rows at 15.9 seconds
+Checking verify_bootstrap
+52 816 830 verified
+53 945 832 verified
+54 882 834 verified
+55 820 837 verified
+56 764 839 verified
+57 704 841 verified
+58 645 843 verified
+59 586 845 verified
+60 529 847 verified
+61 472 848 verified
+62 410 850 verified
+63 354 852 verified
+Passed verify_bootstrap at 16.1 seconds
+Checking verify_boost_nash
+53 1008 832 verified
+54 949 834 verified
+55 892 837 verified
+56 840 839 verified
+57 784 841 verified
+58 730 843 verified
+59 676 845 verified
+60 623 847 verified
+61 572 848 verified
+62 514 850 verified
+63 464 852 verified
+Passed verify_boost_nash at 16.3 seconds
+Checking hs_audit_constants
+Projection roundings pass.
+Passed hs_audit_constants at 16.3 seconds
+Checking hs_audit_gap
+All scalar roundings pass.
+Passed hs_audit_gap at 16.3 seconds
+Checking hs_verify_radial
+-0.08191539236015626 -0.08121407134140625
+51.85475578089687 51.85805093015469
+22.64830725991719 22.652692681521874
+-70.4489001539203 -70.44235509442969
+92.0544776348039 93.43429565393672
+Radial cut verified.
+Passed hs_verify_radial at 19.5 seconds
+Checking hs_verify_envelope
+Verified row (1, 0.019, 12.85, 0.3545, -0.324) on 48 subintervals.
+Verified row (0.3, 0.0165, 11.26, 0.2368, -0.0657, 0.1261) on 52 subintervals.
+Verified row (0.2, 0.0145, 10.5115, 0.18147, 0.10395, 0.20747, -0.61103) on 64 subintervals.
+Passed hs_verify_envelope at 29.5 seconds
+Checking hs_verify_vrows
+Verified (0.7, -1.25, 0.00217) with 48 anchors.
+Verified (0.65, 0, 0.0026) with 53 anchors.
+Passed hs_verify_vrows at 41.8 seconds
+Checking hs_verify_theta
+Anisotropic radial comparison verified.
+Passed hs_verify_theta at 50.2 seconds
+Checking hs_verify_theta6
+Certified weighted comparison with mu = 0.5
+Certified weighted comparison with mu = 0.9
+Certified weighted comparison with mu = 1.4
+Passed hs_verify_theta6 at 59.6 seconds
+Checking hs_verify_sign
+Certified signed test 0.3
+Certified signed test 0.45
+Certified signed test 0.5
+Certified signed test 0.7
+Passed hs_verify_sign at 80.7 seconds
+Checking hs_verify_sign6
+Certified signed test 0.45
+Certified signed test 0.55
+Certified signed test 0.5
+Passed hs_verify_sign6 at 101.4 seconds
+Checking hs_verify_flex
+Certified signed test [-0.43, 4.43, 0.84, 3.8, -1.12]
+Certified signed test [-0.165, 1.03, 0.65, 1.64, 0.63]
+Certified signed test [-0.18, 0.74, 0.8, 1.7, 1.4]
+Certified signed test [-0.16, 0.0, 0.72, 2.0, 0.0]
+Certified signed test [-0.08, 0.8, 0.58, 1.25, 0.66]
+Passed hs_verify_flex at 131.3 seconds
+Checking verify_rank4
+Verified cell 0 with ratio at least 15669198
+Verified cell 1 with ratio at least 5393122
+Verified cell 2 with ratio at least 6418990
+Verified cell 3 with ratio at least 33743432
+Verified cell 4 with ratio at least 549610113
+Verified cell 5 with ratio at least 31271999
+Verified cell 6 with ratio at least 62104545
+Verified cell 7 with ratio at least 141738
+Verified cell 8 with ratio at least 4744325
+Verified cell 9 with ratio at least 5945130
+Verified cell 10 with ratio at least 5707150
+Verified cell 11 with ratio at least 2273206
+Verified cell 12 with ratio at least 925218
+Rank four verified.
+Passed verify_rank4 at 144.8 seconds
+Checking verify_rank3
+Verified cell 0 with ratio at least 48224
+Verified cell 1 with ratio at least 17288611
+Verified cell 2 with ratio at least 926692
+Verified cell 3 with ratio at least 224387
+Verified cell 4 with ratio at least 10361481
+Verified cell 5 with ratio at least 117516
+Verified cell 6 with ratio at least 81499826
+Verified cell 7 with ratio at least 1636930
+Verified cell 8 with ratio at least 940947
+Verified cell 9 with ratio at least 11341843
+Verified cell 10 with ratio at least 1840914
+Verified cell 11 with ratio at least 193162469
+Verified cell 12 with ratio at least 6053348
+Verified cell 13 with ratio at least 112720
+Verified cell 14 with ratio at least 4486248
+Verified cell 15 with ratio at least 9842059
+Verified cell 16 with ratio at least 432909
+Verified cell 17 with ratio at least 617318
+Verified cell 18 with ratio at least 133136
+Verified cell 19 with ratio at least 2283033631
+Verified cell 20 with ratio at least 159476
+Verified cell 21 with ratio at least 271252265
+Verified cell 22 with ratio at least 1319108706
+Verified all 23 cells and coverage.
+Passed verify_rank3 at 189.7 seconds
+Checking verify_rank2
+Verified cell 0 with ratio at least 44391580
+Verified cell 1 with ratio at least 134551601
+Verified cell 2 with ratio at least 15585587
+Verified cell 3 with ratio at least 18568128
+Verified cell 4 with ratio at least 30676979
+Verified cell 5 with ratio at least 23930348
+Verified cell 6 with ratio at least 7028613
+Verified cell 7 with ratio at least 397990081
+Verified cell 8 with ratio at least 141492192
+Verified cell 9 with ratio at least 26456481
+Verified cell 10 with ratio at least 188954
+Verified cell 11 with ratio at least 283827707
+Verified cell 12 with ratio at least 48920083
+Verified cell 13 with ratio at least 340731084
+Verified cell 14 with ratio at least 2435745
+Verified cell 15 with ratio at least 60408369
+Verified cell 16 with ratio at least 6892096
+Verified cell 17 with ratio at least 27891040
+Verified cell 18 with ratio at least 2426202
+Verified cell 19 with ratio at least 42537057
+Verified cell 20 with ratio at least 139574
+Verified cell 21 with ratio at least 570109
+Verified cell 22 with ratio at least 5511516
+Verified cell 23 with ratio at least 151341054
+Verified cell 24 with ratio at least 2715291
+Verified cell 25 with ratio at least 890754
+Verified cell 26 with ratio at least 192656
+Verified all 27 cells and coverage.
+Passed verify_rank2 at 284.6 seconds
+All 27 checks passed.
+
+Singular rays, Python 3.9.6
+Checked local link targets and earlier manifests. 75 inputs.
+
+Running check-trace.py
+p=2  P1  positive 0..11  minimum 256  remaining terms zero
+p=2  P2  positive 0..15  minimum 1536  remaining terms zero
+p=2  P3  positive 0..25  minimum 858112  remaining terms zero
+p=3  P1  positive 0..11  minimum 984  remaining terms zero
+p=3  P2  positive 0..15  minimum 3024  remaining terms zero
+p=3  P3  positive 0..25  minimum 881280  remaining terms zero
+p=4  P1  positive 0..11  minimum 864  remaining terms zero
+p=4  P2  positive 0..15  minimum 1408  remaining terms zero
+p=4  P3  positive 0..25  minimum 372736  remaining terms zero
+modified p=2, half 0, polynomial 1, positive 0..13, remaining terms zero
+modified p=2, half 0, polynomial 2, positive 0..8, remaining terms zero
+modified p=2, half 0, polynomial 3, positive 0..5, remaining terms zero
+modified p=2, half 1, polynomial 1, positive 0..11, remaining terms zero
+modified p=2, half 1, polynomial 2, positive 0..7, remaining terms zero
+modified p=2, half 1, polynomial 3, positive 0..4, remaining terms zero
+
+Running check-coefficients.py
+q=2, sign=-1: W'(0)=552499/2500000, minimum in degrees 2..81 = 1207501/1562500000000
+q=2, sign=1: W'(0)=552749/2500000, minimum in degrees 2..81 = 97480499/1562500000000
+q=4, sign=-1: W'(0)=-1066007/1000000, minimum in degrees 2..84 = 3924049/250000000000
+q=4, sign=1: W'(0)=-1065997/1000000, minimum in degrees 2..84 = 17395991/250000000000
+Verified 88/23 < |b_-| / b_+ < 134/35.
+
+Running verify_axis.py
+Both products: suspension moments, linear fit factors and curvature checked.
+Kernel reductions and contact identity checked by rational arithmetic.
+Both orientations: angular gradient and leading phase cost checked.
+Both Jacobi tests: exact ODEs, second derivatives and the 0.43 lower threshold checked.
+Ray coefficient, increasing powers of lambda-7/5: 1995804/15625 5983822/3125 448778/125 69372/25 5352/5 1032/5 16
+
+Running verify_finiteness.py
+Both spectra, 31 affine directions and squared-norm powers checked.
+Cubic Jacobi equation, log convolution, flux signs and norm checked.
+Density order verified: C34 < C33 < C25 < C24.
+
+All 4 local arithmetic checks passed. Geometric arguments require review.
