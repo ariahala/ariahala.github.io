@@ -24,13 +24,13 @@ body > .container.content {
 
 /* Keep the existing navigation within the phone viewport. */
 @media (max-width: 38rem) {
-  .nav-main ul {
+  .nav-main > ul {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .nav-main li a {
+  .nav-main > ul > li > a {
     padding-right: clamp(.4rem, 2.1vw, .85rem);
     padding-left: clamp(.4rem, 2.1vw, .85rem);
   }

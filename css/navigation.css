@@ -1,5 +1,5 @@
 /* Resources remains a link; the adjacent disclosure opens the two guides. */
-.nav-main { position: relative; z-index: 10; }
+body nav.nav-main { position: relative; z-index: 40; }
 .nav-main .nav-resources { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
 .nav-main .nav-resources > a { padding-right: .15rem; }
 .resource-menu summary { display: flex; align-items: center; justify-content: center; width: 2rem; min-height: 44px; color: #263663; cursor: pointer; list-style: none; }
@@ -30,7 +30,6 @@
 .joint .nav-main {
   position: sticky;
   top: 0;
-  z-index: 40;
   background: var(--paper);
   font: 16px/1.58 "Source Sans Pro", Arial, sans-serif;
   --site-panel: var(--wash);
@@ -155,8 +154,10 @@ body .project-tree .project-root {
   margin: 0 0 10px;
   border-radius: 0;
 }
-[data-theme=dark] .project-root img { filter: brightness(1.12); }
+[data-theme=dark] .project-root img { filter: contrast(.55) brightness(1.65); }
+/* Keep the sitemap vertical, including when an older mobile stylesheet is cached. */
 body .project-tree ul {
+  display: block;
   padding: 0;
   margin: 4px 0 0 13px;
   border: none;
@@ -204,7 +205,7 @@ body .project-tree a[aria-current] {
   .joint .nav-main { font-size: 15px; }
   .joint .nav-main > ul { gap: 23px; min-height: 62px; padding: 8px 16px; }
   .nav-main .project-panel { width: min(440px, 96vw); padding: 14px 18px; }
-  .project-tree { grid-template-columns: 1fr; gap: 12px; }
+  .project-tree { grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
   .project-tree > div + div { border: 0; border-top: 1px solid var(--site-rule); padding: 12px 0 0; }
   body .project-tree .project-root {
     display: flex;
