@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aria Halavati and Luca Spolaor construct a minimal hypersurface in a smooth metric on a neighborhood in ℝ⁹ with accumulating isolated singularities.">
+  <meta name="author" content="Aria Halavati and Luca Spolaor">
+  <meta name="referrer" content="no-referrer">
+  <title>On cylindrical singularities of minimal hypersurfaces · Halavati and Spolaor</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/cylindrical.html">
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="../js/r9-theme.js"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <link rel="stylesheet" href="../css/preprints.css">
+</head>
+<body class="joint preprint">
+<main>
+<!-- Adapted from the joint project at https://lspolaor.github.io/cylindrical.html -->
+<div class="paper-title">
+  <p class="eyebrow">Preprint · October 2026</p>
+  <h1>On cylindrical singularities of minimal hypersurfaces</h1>
+  <p class="authors"><span>Aria Halavati</span><b>·</b><span>Luca Spolaor</span></p>
+  <p class="line-links">
+    <a href="../files/papers/Cylindrical-singularities.pdf">Paper (PDF)</a>
+    <a href="https://arxiv.org/abs/2610.10754">arXiv:2610.10754</a>
+    <a href="https://cvgmt.sns.it/paper/8070/">cvGMT</a>
+    <a href="#ai-disclosure">Use of AI ↓</a>
+  </p>
+</div>
+
+<section class="proof-map" aria-label="Interactive proof map">
+  <div class="theorem">
+    <p class="eyebrow">Main result · Theorem 1.1</p>
+    <h2>Isolated singularities can accumulate</h2>
+    <p>In a smooth conformally Euclidean metric near the origin in ℝ⁹, we construct a minimal hypersurface with isolated singular points converging to the origin. Each has tangent cone <i>C</i><sub>4,3</sub>. At the origin the tangent cone is the cylinder <i>C</i><sub>3,3</sub> × ℝ.</p>
+    <a class="source" href="../files/papers/Cylindrical-singularities.pdf#page=2">Theorem statement · pp. 2–3 ↗</a>
+  </div>
+  <svg class="branches" viewBox="0 0 900 56" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M144 56V44Q144 31 157 31H322Q335 31 335 18V1M450 56V1M756 56V44Q756 31 743 31H578Q565 31 565 18V1"/>
+    <path d="M330 8l5-7 5 7M445 8l5-7 5 7M560 8l5-7 5 7"/>
+  </svg>
+  <div class="steps">
+    <details id="connector">
+      <summary>
+        <span class="eyebrow">Theorem 1.2 · §§2–4</span>
+        <img src="../assets/projects/connector.svg" width="240" height="112" alt="From a cone at the origin to a cylinder at infinity">
+        <span class="step-title">The connector</span>
+        <span class="description">We construct a stationary hypersurface in Euclidean ℝ⁹ with tangent cone <i>C</i><sub>4,3</sub> at zero and <i>C</i><sub>3,3</sub> × ℝ at infinity.</span>
+        <span class="toggle">Proof steps</span>
+      </summary>
+      <ol>
+        <li>Find a hypersurface that connects the two cones. <a href="../files/papers/Cylindrical-singularities.pdf#page=3">Theorem 1.2 ↗</a></li>
+        <li>Solve a family of symmetric boundary value problems and classify the possible singularities. <a href="../files/papers/Cylindrical-singularities.pdf#page=9">Propositions 2.1–2.2 · pp. 9–10 ↗</a></li>
+        <li>Rescale at an intermediate density. The limit has a single conical singularity and a cylindrical blow-down. <a href="../files/papers/Cylindrical-singularities.pdf#page=10">§2.2 · p. 10 ↗</a></li>
+      </ol>
+    </details>
+    <details id="end">
+      <summary>
+        <span class="eyebrow">Estimates · §5</span>
+        <img src="../assets/projects/leaves.svg" width="240" height="112" alt="Comparison leaves approaching the cone">
+        <span class="step-title">Control near the spine</span>
+        <span class="description">The sizes of the rounded slices determine how a small copy of the connector fits into the surrounding surface.</span>
+        <span class="toggle">Proof steps</span>
+      </summary>
+      <ol>
+        <li>Compare the connector with the Hardt–Simon leaves to determine how the smoothing radius grows. <a href="../files/papers/Cylindrical-singularities.pdf#page=28">§5.1 ↗</a></li>
+        <li>At each point, divide the axial derivative by the positive dilation Jacobi field of the leaf through that point. Weighted estimates then control derivatives along the axis. <a href="../files/papers/Cylindrical-singularities.pdf#page=35">§5.2 ↗</a></li>
+        <li>Estimate the difference between the connector and a leaf with the same smoothing radius. <a href="../files/papers/Cylindrical-singularities.pdf#page=54">Appendix A.4 ↗</a></li>
+      </ol>
+    </details>
+    <details id="gluing">
+      <summary>
+        <span class="eyebrow">Construction · §6</span>
+        <img src="../assets/projects/accumulation.svg" width="240" height="112" alt="Conical singularities accumulating at the origin">
+        <span class="step-title">Gluing at smaller scales</span>
+        <span class="description">Each scaled copy contributes one isolated singularity. Their centers approach the origin along the axis.</span>
+        <span class="toggle">Proof steps</span>
+      </summary>
+      <ol>
+        <li>Insert the copies in disjoint balls and match the smoothing radii near each gluing region. <a href="../files/papers/Cylindrical-singularities.pdf#page=39">§6.2 ↗</a></li>
+        <li>Correct the background slices to reduce the mean curvature error before interpolation. <a href="../files/papers/Cylindrical-singularities.pdf#page=41">§6.3 ↗</a></li>
+        <li>Increase the order of correction toward the origin so a smooth conformal change of metric cancels the remaining error. <a href="../files/papers/Cylindrical-singularities.pdf#page=44">§6.4 ↗</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="companion">
+  <p class="eyebrow">The role of the metric</p>
+  <h2>Why does the ambient metric matter?</h2>
+  <p>Our metric is Euclidean near every isolated singularity and agrees with the Euclidean metric to infinite order at the origin. In our joint draft with Zachary Lihn, we study stationary hypersurfaces in Euclidean ℝ⁹. At a multiplicity-one tangent cone <i>C</i><sub>3,3</sub> × ℝ, the draft concludes that the singularity is isolated or the singular set is locally a single real-analytic arc.</p>
+  <a class="source" href="r9.html">Explore the ℝ⁹ draft →</a>
+</section>
+
+<section id="ai-disclosure" class="disclosure">
+  <h2>Use of AI</h2>
+  <p>Astra suggested using <i>A</i><sub>2</sub> weights to control derivatives near the spine. We also used it to work out higher-order estimates and gluing details and to edit the manuscript. <a href="../files/papers/Cylindrical-singularities.pdf#page=7">Full disclosure · p. 7 ↗</a></p>
+</section>
+
+<nav class="related" aria-label="Related projects">
+  <a href="../projects.html#halavati-spolaor-cylindrical">← All projects</a>
+  <a href="r9.html">Minimizing hypersurfaces in ℝ⁹</a>
+  <a href="analyticity.html">Analyticity of singular strata →</a>
+</nav>
+</main>
+</body>
+</html>

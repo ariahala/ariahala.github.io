@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/js/theme.js?v=20261015-toggle"></script>
-    <meta name="description" content="A guide to a research draft by Aria Halavati, Zachary Lihn and Luca Spolaor on singularities of minimizing hypersurfaces in nine dimensions.">
+    <script src="/js/theme.js?v=20261015-toggle"></script>
+    <meta name="description" content="Three joint projects on singularities of minimal surfaces, with illustrated proof maps, papers and notes on the use of AI.">
     <title>Projects · Aria Halavati</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic|Source+Code+Pro:400,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
     <link rel="stylesheet" href="/css/style.css?v=20261002-fix">
     <link rel="stylesheet" href="/css/minimal-surfaces.css?v=20261002-fix">
     <link rel="stylesheet" href="/css/navigation.css?v=20261214-projects">
@@ -15,13 +16,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" title="Aria Halavati" href="/atom.xml">
     <script src="/js/navigation.js?v=20261014" defer></script>
-
-
     <link rel="stylesheet" href="/css/theme.css?v=20261015-toggle">
-    <link rel="stylesheet" href="/css/projects.css">
-    <script defer src="/js/proof-map.js"></script>
-    <script defer src="/js/project-cone.js"></script>
-</head>
+    <link rel="stylesheet" href="/css/projects.css?v=20261215">
+  </head>
   <body class="resources-landing project-site">
     <nav class="nav-main" aria-label="Main navigation">
       <ul>
@@ -38,28 +35,70 @@
             </ul>
           </details>
         </li>
-        <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
+        <li class="hvr-underline-reveal"><a href="/projects.html" aria-current="page">Projects</a></li>
       </ul>
     </nav>
     <div class="container content">
       <main id="main-content">
-<header class="resources-heading"><h1>Projects</h1></header>
-<section class="feature"><div>
-<p class="resource-eyebrow">Research draft · December 2026</p>
-<h2><a href="/projects/r9.html">Minimizing hypersurfaces in ℝ⁹</a></h2>
-<p class="authors">With Zachary Lihn and Luca Spolaor</p>
-<p>What can the singular set of an area-minimizing hypersurface look like in nine dimensions?</p>
-<p>Our draft describes it locally by isolated points, finitely many real-analytic curves and finitely many exceptional points. It gives bounds on the number of curves and their total length.</p>
-<p class="authors">We made extensive use of Astra 6.3 to generate this draft. The arguments still need independent review. <a href="/projects/r9.html#ai-disclosure">AI disclosure</a></p>
-<div class="line-links"><a class="read" href="/projects/r9.html">Explore the project →</a><a href="/files/r9/singular-set-R9.pdf">PDF</a><a href="/projects/r9.html#files">Files</a></div>
-</div>
-<figure class="section-figure"><div class="section-frame">
-<canvas id="cone" width="660" height="524" tabindex="0" role="img" aria-label="A three-dimensional section of the Simons cone. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-<button type="button" id="reset">Reset</button>
-</div>
-<figcaption><span>Section of <i>C</i><sub id="cone-index">3,3</sub> · Drag to rotate</span>
-<span class="cone-switch"><button type="button" data-cone="33" aria-pressed="true"><i>C</i><sub>3,3</sub></button><button type="button" data-cone="24" aria-pressed="false"><i>C</i><sub>2,4</sub></button></span></figcaption></figure></section>
-</main>
-</div>
-</body>
+        <!-- The index and diagrams follow Luca Spolaor’s illustrated project index. -->
+        <h1>Projects</h1>
+        <p class="lede">When do the singularities of a minimal surface lie on a curve? Can isolated singularities accumulate?</p>
+
+        <article id="r9">
+          <a class="illustration" href="/projects/r9.html">
+            <img src="/assets/projects/singular-set.svg" width="240" height="112" alt="Analytic arcs and isolated points inside a ball.">
+          </a>
+          <div>
+            <p class="eyebrow">Research draft · December 2026</p>
+            <h2><a href="/projects/r9.html">The singular set of an area minimizing hypersurface in nine dimensions</a></h2>
+            <p class="authors">Aria Halavati · Zachary Lihn · Luca Spolaor</p>
+            <p>The draft describes the singular set in ℝ⁹ in terms of isolated points, real-analytic curves and a locally finite set of exceptional points.</p>
+            <p class="review">We used Astra 6.3 extensively to draft the paper. The proofs await independent review. <a href="/projects/r9.html#ai-disclosure">AI disclosure</a></p>
+            <p class="links">
+              <a href="/projects/r9.html">Project &amp; proof maps →</a>
+              <a href="/files/r9/singular-set-R9.pdf">PDF</a>
+              <a href="https://github.com/ariahala/Minimizing-hypersurfaces-in-R9">GitHub</a>
+              <a href="/projects/r9.html#files">Files</a>
+              <a href="/projects/cones.html#cone">Rotate a cone</a>
+            </p>
+          </div>
+        </article>
+
+        <article id="halavati-spolaor-analyticity">
+          <a class="illustration" href="/projects/analyticity.html">
+            <img src="/assets/projects/stratum.svg" width="240" height="112" alt="Tangent cones varying along a smooth singular curve.">
+          </a>
+          <div>
+            <p class="eyebrow">Preprint · December 2026</p>
+            <h2><a href="/projects/analyticity.html">Higher regularity and analyticity of C<sup>1,α</sup> singular strata</a></h2>
+            <p class="authors">Aria Halavati · Luca Spolaor</p>
+            <p>How smoothly can a tangent cylinder vary along a singular set? Under Simon’s hypotheses, both the singular graph and its tangent cylinders are real analytic.</p>
+            <p class="links">
+              <a href="/projects/analyticity.html">Project &amp; proof map →</a>
+              <a href="/files/papers/analyticity.pdf">PDF</a>
+              <a href="https://github.com/ariahala/analytic-cylinderical-singular-set">Lean 4</a>
+              <a href="https://arxiv.org/abs/2612.20558">arXiv</a>
+            </p>
+          </div>
+        </article>
+
+        <article id="halavati-spolaor-cylindrical">
+          <a class="illustration" href="/projects/cylindrical.html">
+            <img src="/assets/projects/accumulation.svg" width="240" height="112" alt="Isolated conical singularities at successively smaller distances from the origin.">
+          </a>
+          <div>
+            <p class="eyebrow">Preprint · October 2026</p>
+            <h2><a href="/projects/cylindrical.html">On cylindrical singularities of minimal hypersurfaces</a></h2>
+            <p class="authors">Aria Halavati · Luca Spolaor</p>
+            <p>We construct a minimal hypersurface whose isolated singularities accumulate at a cylindrical singularity. The ambient metric is smooth and conformally Euclidean.</p>
+            <p class="links">
+              <a href="/projects/cylindrical.html">Project &amp; proof map →</a>
+              <a href="/files/papers/Cylindrical-singularities.pdf">PDF</a>
+              <a href="https://arxiv.org/abs/2610.10754">arXiv</a>
+            </p>
+          </div>
+        </article>
+      </main>
+    </div>
+  </body>
 </html>

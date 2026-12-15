@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Coordinates on a transverse slice</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+    .mark { stroke: currentColor; }
+    .dot { fill: currentColor; stroke: none; }
+    .guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
+    .wash { fill: currentColor; fill-opacity: .09; }
+  </style>
+
+  <g transform="translate(121 56) rotate(-12)">
+    <path class="guide" d="M-106 0H106M0-44V44M-86-34 86 34M-86 34 86-34"/>
+    <path class="wash" d="M-79-34 6 5 88-26M-79 35 6 5 88 43"/>
+    <path d="M-79-34Q-9-50 88-26C86-14-67-17-79-34Z" fill="currentColor" fill-opacity=".07"/>
+    <path d="M-79 35C-64 51 66 56 88 43M-79 35Q-3 22 88 43" stroke-opacity=".65"/>
+    <path class="mark" d="M-79-34C-50-18-20-16 6 5S75 24 88 43M-79 35C-55 16-23 23 6 5S60-5 88-26" stroke-width="2.1"/>
+    <circle class="mark dot" r="3.5" cx="6" cy="5"/>
+  </g>
+</svg>

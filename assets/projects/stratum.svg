@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Transverse cones along a singular curve</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+    .mark { stroke: currentColor; }
+    .dot { fill: currentColor; stroke: none; }
+    .guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
+    .wash { fill: currentColor; fill-opacity: .09; }
+  </style>
+  <defs>
+    <g id="cone">
+      <path class="wash" d="M-26-36 26 36Q0 47-26 36L26-36Z"/>
+      <path d="M-26-36 26 36M26-36-26 36"/>
+      <ellipse cy="-36" rx="26" ry="6.2" fill="currentColor" fill-opacity=".08"/>
+      <path d="M-26 36a26 6.2 0 0 0 52 0"/>
+      <path class="guide" d="M-26 36a26 6.2 0 0 1 52 0"/>
+      <g opacity=".52" stroke-width="1">
+        <path d="M-14-31 14 41M14-31-14 41M0-30V42"/>
+        <path d="M-17-24q17 7 34 0M-17 24q17 7 34 0M-9-12q9 4 18 0M-9 12q9 4 18 0"/>
+      </g>
+      <circle class="mark dot" r="3.2"/>
+    </g>
+  </defs>
+  <path class="guide" d="M6 82 234 30"/>
+  <path class="mark" stroke-width="2.5" d="M8 86C48 44 72 49 119 57S188 68 232 26"/>
+  <use href="#cone" transform="translate(48 58) rotate(-19) scale(.89)"/>
+  <use href="#cone" transform="translate(119 57) rotate(10) scale(1 .95)"/>
+  <use href="#cone" transform="translate(192 54) rotate(-23) scale(.89)"/>
+</svg>

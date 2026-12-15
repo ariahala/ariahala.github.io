@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Comparison leaves approaching the cone</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+    .mark { stroke: currentColor; }
+    .dot { fill: currentColor; stroke: none; }
+    .guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
+    .wash { fill: currentColor; fill-opacity: .09; }
+  </style>
+
+  <path class="guide" d="M20 7 220 105M20 105 220 7M120 7V105"/>
+  <g id="leaves">
+    <path d="M30 11Q100 46 120 46T210 11" class="mark" stroke-width="2.3"/>
+    <path d="M39 11Q95 37 120 37T201 11M52 11Q94 28 120 28T188 11M72 11Q94 19 120 19T168 11"/>
+    <path d="M30 11Q100 46 120 46T210 11H30" fill="currentColor" fill-opacity=".06" stroke="none"/>
+  </g>
+  <use href="#leaves" transform="translate(0 112) scale(1 -1)"/>
+  <path d="M18 56H222" stroke-opacity=".45" stroke-width="1"/>
+  <path d="M117 46h6m-3 0v20m-3 0h6" class="mark"/>
+</svg>

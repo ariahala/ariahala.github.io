@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Nested domains along the spine</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+    .mark { stroke: currentColor; }
+    .dot { fill: currentColor; stroke: none; }
+    .guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
+    .wash { fill: currentColor; fill-opacity: .09; }
+  </style>
+
+  <g transform="translate(120 56) rotate(-10)">
+    <g id="domain">
+      <path class="wash" d="M-90-30H90A11 30 0 0 1 90 30H-90A11 30 0 0 1-90-30Z"/>
+      <ellipse cx="90" rx="11" ry="30"/>
+      <path class="guide" d="M-90-30A11 30 0 0 1-90 30"/>
+    </g>
+    <use href="#domain" transform="scale(.76)"/>
+    <use href="#domain" transform="scale(.52)"/>
+    <path class="guide" d="M-113 0H113"/>
+    <path class="mark" d="M-47 0H47m-5-4 5 4-5 4m-84-8-5 4 5 4" stroke-width="2.3"/>
+  </g>
+</svg>
