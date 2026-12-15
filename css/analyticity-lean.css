@@ -1,0 +1,224 @@
+/* The joint preprint pages share r9.css and its day/night palette. */
+main { padding-top: 24px; }
+.bar { margin-bottom: 20px; padding-bottom: 14px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+header p { font: 1.53rem/1.2 var(--serif); margin-top: 6px; color: var(--blue); }
+header .authors { font: .9rem/1.5 var(--sans); margin: 8px 0 0; }
+.drawing { display: block; color: var(--link); stroke: currentColor; width: 85%; }
+.stratum { width: 23%; margin-right: 3%; }
+.mark { color: var(--pin); stroke: currentColor; }
+.dot { fill: currentColor; stroke: none; }
+.guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
+.wash { fill: currentColor; fill-opacity: .09; }
+
+.toolbar, .toolbar nav { display: flex; align-items: center; gap: 1.7rem; }
+.toolbar {
+  justify-content: space-between;
+  margin: 24px 0 14px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 500;
+}
+.toolbar a { padding: 10px 0; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.toolbar a[aria-current] { color: var(--blue); border-color: var(--pin); }
+.toolbar select {
+  max-width: 10rem;
+  font-size: .86rem;
+  padding: .5rem;
+  color: var(--link);
+  background: var(--paper);
+}
+.hint { font-size: .85rem; margin-bottom: 20px; }
+.workspace {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 2rem;
+}
+.enhanced .maps h2 { display: none; }
+.maps h2 { margin: 1.2em 0 .6em; }
+.graph {
+  display: grid;
+  position: relative;
+  gap: 28px 24px;
+  grid-auto-rows: minmax(77px, auto);
+}
+.analyticity {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "links simon estimates"
+    "variation slice estimates"
+    "variation initial localize"
+    "system factorial traces"
+    "theorem-a theorem-a recovery";
+}
+.schauder {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "translations liouville interior neumann"
+    "translations exceptional superlinear neumann"
+    "translations conical degree-one neumann"
+    "fixed fixed harmonic harmonic";
+}
+.edges { overflow: visible; position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.edges path { fill: none; stroke: var(--link); stroke-width: 1.4; stroke-linejoin: round; }
+.edges .lit { stroke: var(--pin); stroke-width: 2.2; }
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  gap: 4px;
+  background: var(--surface);
+  color: var(--blue);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.node-title { font: 1.34rem/1.05 var(--serif); letter-spacing: -.015em; }
+.ref { font: 500 .67rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: .075em; color: var(--muted); }
+.caption { color: var(--link); font-size: .77rem; }
+.node .drawing { height: 76px; }
+.lift { width: 95%; margin-block: 14px; }
+.node.theorem-a, .node.fixed, .node.harmonic { background: var(--main); }
+.node.theorem-a .node-title, .node.fixed .node-title, .node.harmonic .node-title { font-size: 1.56rem; }
+.node.estimates { background: var(--wash); }
+.node.simon { border-style: dashed; }
+.node.simon .ref, .node[aria-current] .ref { color: var(--pin); }
+.node:is(:hover, :focus-visible, [aria-current]) {
+  border-color: var(--link);
+  text-decoration: none;
+  background: var(--main);
+}
+.node[aria-current] { box-shadow: inset 0 0 0 1px var(--link); }
+.node[aria-current]::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pin);
+}
+.inspector { position: sticky; top: 14px; }
+.notes {
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 22px;
+  font-size: .9rem;
+  line-height: 1.54;
+  overflow-wrap: anywhere;
+}
+
+body:not(.enhanced) main .notes article + article { border-top: 1px solid var(--rule); padding-top: 22px; margin-top: 25px; }
+.notes .overline { color: var(--pin); letter-spacing: .08em; }
+.notes .labelpair a { font-size: .82rem; white-space: nowrap; }
+.notes h2 { font-size: 1.92rem; margin: 12px 0 10px; outline: none; }
+.sources { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.sources button { color: var(--link); font-size: .79rem; padding: 5px 0; }
+.sources button:hover { text-decoration: underline; }
+.notes li code { display: none; }
+.notes.show-names li code { display: block; font-size: .77rem; color: var(--muted); line-height: 1.45; margin-top: .3em; }
+.notes h3 { font-family: var(--sans); color: var(--muted); }
+.notes ul { padding: 0; list-style: none; margin: 6px 0 14px; border-bottom: 1px solid var(--rule); }
+.notes li a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 9px 0;
+  gap: .6rem;
+  font-size: .86rem;
+  font-weight: 500;
+}
+.notes li small { font: .77rem monospace; flex: none; }
+.connections { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.connections a { text-decoration: underline; text-decoration-color: var(--rule); }
+.connections a:hover { text-decoration-color: currentColor; }
+footer { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 18px; color: var(--muted); font-size: .84rem; }
+footer p { max-width: 88ch; }
+.related { border: none; padding: 0; margin-top: 1rem; }
+dialog {
+  width: min(94%, 28rem);
+  max-height: 88dvh;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--wash);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #07172788; }
+dialog form { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--rule); text-align: right; }
+dialog button { color: var(--link); font-size: .88rem; padding: 12px 20px; }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (max-width: 1260px) {
+  body .toolbar .theme-toggle { position: static; box-shadow: none; }
+  .toolbar { gap: .6rem; }
+  .toolbar select { margin-left: auto; }
+}
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.3rem; }
+  .node-title { font-size: 1.23rem; }
+  .notes { padding: 18px; }
+}
+@media (max-width: 960px) {
+  .workspace { display: block; }
+  .inspector { position: static; }
+  .inspector .notes { margin-top: 18px; }
+  .enhanced .inspector { display: none; }
+}
+@media (max-width: 680px) {
+  main { width: calc(100% - 30px); padding-top: 15px; }
+  .bar, .bar .line-links { font-size: .78rem; gap: .65rem; }
+  .bar { flex-wrap: wrap; margin-bottom: 18px; }
+  header { position: relative; }
+  h1 { font-size: clamp(2rem, 8.3vw, 2.5rem); }
+  header p { font-size: 1.24rem; max-width: 24em; margin-top: 14px; }
+  header .authors { font-size: .82rem; }
+  .stratum { position: absolute; width: 24%; right: 0; top: -4px; max-height: 46px; margin: 0; }
+  .toolbar { margin-top: 14px; }
+  .toolbar nav { gap: clamp(.6rem, 4vw, 1.2rem); font-size: clamp(.8rem, 4vw, .94rem); }
+  header .authors b { display: inline; }
+  .toolbar .theme-toggle { flex-shrink: 0; }
+  .toolbar select { display: none; }
+  .graph { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 22px; grid-auto-rows: minmax(64px, auto); }
+  .analyticity {
+    grid-template-areas:
+      "links simon"
+      "variation slice"
+      "variation initial"
+      "system estimates"
+      "system localize"
+      "factorial traces"
+      "theorem-a recovery";
+  }
+  .schauder {
+    grid-template-areas:
+      "liouville interior"
+      "exceptional superlinear"
+      "conical degree-one"
+      "translations neumann"
+      "fixed harmonic";
+    margin-inline: 8px;
+  }
+  .node .drawing { height: 56px; }
+  .node.estimates .drawing, .node .lift, .caption { display: none; }
+  .node { padding: 8px 5px; }
+  .node .node-title, .node:is(.theorem-a,.fixed,.harmonic) .node-title { font-size: 1.17rem; }
+  .ref { font-size: .62rem; }
+  .node[aria-current]::after { top: 5px; right: 5px; width: 4px; height: 4px; }
+  .hint { margin-bottom: 14px; font-size: .81rem; }
+}
+@media print {
+  .workspace { display: block; }
+  .maps .graph[hidden], .inspector .notes article[hidden] { display: grid !important; }
+  .graph, article { break-inside: avoid; margin: 2rem 0; }
+  .inspector { position: static; display: block !important; }
+  .toolbar, .hint, dialog { display: none !important; }
+}

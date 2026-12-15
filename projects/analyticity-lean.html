@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Lean 4 proof of analyticity of cylindrical singular strata and the weighted Schauder estimates, with links to the paper and Lean declarations.">
+  <title>Lean proof map · Analyticity of singular strata · Halavati and Spolaor</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/analyticity-lean.html">
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="../js/r9-theme.js"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <link rel="stylesheet" href="../css/analyticity-lean.css">
+  <script defer src="../js/analyticity-lean.js"></script>
+</head>
+<body class="joint">
+<main>
+  <nav class="bar" aria-label="Project links">
+    <a href="analyticity.html">← Analyticity project</a>
+    <div class="line-links">
+      <a href="../files/papers/analyticity.pdf">Paper (PDF)</a>
+      <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/tree/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548">GitHub ↗</a>
+    </div>
+  </nav>
+  <header>
+    <div>
+      <h1>Lean proof map</h1>
+      <p>Higher regularity and analyticity of C<sup>1,α</sup> singular strata</p>
+      <p class="authors">Aria Halavati <b>·</b> Luca Spolaor</p>
+    </div>
+    <svg class="drawing stratum" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  
+  <defs>
+    <g id="cone">
+      <path class="wash" d="M-26-36 26 36Q0 47-26 36L26-36Z"/>
+      <path d="M-26-36 26 36M26-36-26 36"/>
+      <ellipse cy="-36" rx="26" ry="6.2" fill="currentColor" fill-opacity=".08"/>
+      <path d="M-26 36a26 6.2 0 0 0 52 0"/>
+      <path class="guide" d="M-26 36a26 6.2 0 0 1 52 0"/>
+      <g opacity=".52" stroke-width="1">
+        <path d="M-14-31 14 41M14-31-14 41M0-30V42"/>
+        <path d="M-17-24q17 7 34 0M-17 24q17 7 34 0M-9-12q9 4 18 0M-9 12q9 4 18 0"/>
+      </g>
+      <circle class="mark dot" r="3.2"/>
+    </g>
+  </defs>
+  <path class="guide" d="M6 82 234 30"/>
+  <path class="mark" stroke-width="2.5" d="M8 86C48 44 72 49 119 57S188 68 232 26"/>
+  <use href="#cone" transform="translate(48 58) rotate(-19) scale(.89)"/>
+  <use href="#cone" transform="translate(119 57) rotate(10) scale(1 .95)"/>
+  <use href="#cone" transform="translate(192 54) rotate(-23) scale(.89)"/>
+</svg>
+
+  </header>
+  <div class="toolbar">
+    <nav aria-label="Proof maps">
+      <a href="#analyticity">Analyticity</a>
+      <a href="#schauder">Schauder estimates</a>
+    </nav>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+      <optgroup label="Analyticity"><option value="links">Lemma 3.1 · Minimal links</option><option value="simon">Proposition 2.6 · Simon’s data</option><option value="variation">Lemma 4.1 · Second variation</option><option value="slice">Lemma 2.7 · Nonlinear slices</option><option value="initial">Corollary 2.8 · Initial bounds</option><option value="system">Proposition 2.9 · Projected equations</option><option value="localize">Lemma 2.11 · Spine localization</option><option value="factorial">Section 2.7.1 · Factorial bounds</option><option value="traces">Section 2.7.2 · Analytic traces</option><option value="recovery">Section 2.7.2 · Link recovery</option><option value="theorem-a">Theorem A · Analytic cylindrical strata</option></optgroup>
+      <optgroup label="Schauder"><option value="liouville">Lemma 4.8 · Liouville lemma</option><option value="interior">Lemma 4.5 · Interior estimate</option><option value="exceptional">Proposition 4.7 · Exceptional</option><option value="superlinear">Proposition 4.4 · Superlinear</option><option value="conical">Proof of Proposition 2.10 · Conical derivatives</option><option value="translations">Proposition 4.2 · Translations</option><option value="degree-one">Proposition 4.3 · Degree one</option><option value="neumann">Remark 8.2 · Neumann condition</option><option value="fixed">Proposition 2.10 · Minimal submanifolds</option><option value="harmonic">Proposition 6.9 · Harmonic maps</option></optgroup>
+    </select>
+  </div>
+  <p class="hint">Select a step to explore its Lean source. Arrows point to the results that use it.</p>
+  <div class="workspace">
+    <div class="maps">
+    <h2 id="analyticity">Analyticity</h2>
+    <nav class="graph analyticity" aria-label="Analyticity">
+      <svg class="edges" aria-hidden="true"></svg>
+      <a class="node links" style="grid-area: links" href="#links">
+        <span class="ref">Lemma 3.1</span>
+        <span class="node-title">Minimal links</span>
+      </a>
+      <a class="node simon" style="grid-area: simon" href="#simon">
+        <span class="ref">Prop. 2.6 · Assumed</span>
+        <span class="node-title">Simon’s data</span>
+      </a>
+      <a class="node estimates" style="grid-area: estimates" href="#fixed">
+        <span class="ref">Prop. 2.10</span><svg class="drawing estimates" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  
+
+  <g transform="translate(120 56) rotate(-10)">
+    <g id="domain">
+      <path class="wash" d="M-90-30H90A11 30 0 0 1 90 30H-90A11 30 0 0 1-90-30Z"/>
+      <ellipse cx="90" rx="11" ry="30"/>
+      <path class="guide" d="M-90-30A11 30 0 0 1-90 30"/>
+    </g>
+    <use href="#domain" transform="scale(.76)"/>
+    <use href="#domain" transform="scale(.52)"/>
+    <path class="guide" d="M-113 0H113"/>
+    <path class="mark" d="M-47 0H47m-5-4 5 4-5 4m-84-8-5 4 5 4" stroke-width="2.3"/>
+  </g>
+</svg>
+
+        <span class="node-title">Schauder estimates</span><span class="caption">Explore the four modes →</span>
+      </a>
+      <a class="node variation" style="grid-area: variation" href="#variation">
+        <span class="ref">Lemma 4.1</span><svg class="drawing slices" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  
+
+  <g transform="translate(121 56) rotate(-12)">
+    <path class="guide" d="M-106 0H106M0-44V44M-86-34 86 34M-86 34 86-34"/>
+    <path class="wash" d="M-79-34 6 5 88-26M-79 35 6 5 88 43"/>
+    <path d="M-79-34Q-9-50 88-26C86-14-67-17-79-34Z" fill="currentColor" fill-opacity=".07"/>
+    <path d="M-79 35C-64 51 66 56 88 43M-79 35Q-3 22 88 43" stroke-opacity=".65"/>
+    <path class="mark" d="M-79-34C-50-18-20-16 6 5S75 24 88 43M-79 35C-55 16-23 23 6 5S60-5 88-26" stroke-width="2.1"/>
+    <circle class="mark dot" r="3.5" cx="6" cy="5"/>
+  </g>
+</svg>
+
+        <span class="node-title">Second variation</span>
+      </a>
+      <a class="node slice" style="grid-area: slice" href="#slice">
+        <span class="ref">Lemma 2.7</span>
+        <span class="node-title">Nonlinear slices</span>
+      </a>
+      <a class="node initial" style="grid-area: initial" href="#initial">
+        <span class="ref">Cor. 2.8</span>
+        <span class="node-title">Initial bounds</span>
+      </a>
+      <a class="node localize" style="grid-area: localize" href="#localize">
+        <span class="ref">Lemma 2.11</span>
+        <span class="node-title">Spine localization</span>
+      </a>
+      <a class="node system" style="grid-area: system" href="#system">
+        <span class="ref">Prop. 2.9</span>
+        <span class="node-title">Projected equations</span>
+      </a>
+      <a class="node factorial" style="grid-area: factorial" href="#factorial">
+        <span class="ref">§2.7.1</span>
+        <span class="node-title">Factorial bounds</span>
+      </a>
+      <a class="node traces" style="grid-area: traces" href="#traces">
+        <span class="ref">§2.7.2</span>
+        <span class="node-title">Analytic traces</span>
+      </a>
+      <a class="node recovery" style="grid-area: recovery" href="#recovery">
+        <span class="ref">§2.7.2</span>
+        <span class="node-title">Link recovery</span>
+      </a>
+      <a class="node theorem-a" style="grid-area: theorem-a" href="#theorem-a">
+        <span class="ref">Theorem A</span>
+        <span class="node-title">Analytic cylindrical strata</span>
+      </a>
+    </nav>
+    <h2 id="schauder">Schauder estimates</h2>
+    <nav class="graph schauder" aria-label="Schauder estimates">
+      <svg class="edges" aria-hidden="true"></svg>
+      <a class="node translations" style="grid-area: translations" href="#translations">
+        <span class="ref">Prop. 4.2</span><svg class="lift" viewBox="0 0 140 94" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M8 81H132m-5-3 5 3-5 3M70 88V6m-3 5 3-5 3 5" opacity=".48"/>
+        <path d="M70 63Q99 45 126 13" stroke-width="2"/>
+        <path d="M43 80L116 34" stroke="var(--pin)" stroke-dasharray="4 2" stroke-width="1.5"/>
+        <circle cx="70" cy="63" r="3" stroke="none" fill="var(--pin)"/>
+      </svg>
+        <span class="node-title">Translations</span><span class="caption">k ≥ 2</span>
+      </a>
+      <a class="node liouville" style="grid-area: liouville" href="#liouville">
+        <span class="ref">Lemma 4.8</span>
+        <span class="node-title">Liouville lemma</span>
+      </a>
+      <a class="node interior" style="grid-area: interior" href="#interior">
+        <span class="ref">Lemma 4.5</span>
+        <span class="node-title">Interior estimate</span>
+      </a>
+      <a class="node neumann" style="grid-area: neumann" href="#neumann">
+        <span class="ref">Remark 8.2</span><svg class="lift" viewBox="0 0 140 94" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M8 81H132m-5-3 5 3-5 3M70 88V6m-3 5 3-5 3 5" opacity=".48"/>
+        <path d="M14 16Q70 110 126 16" stroke-width="2"/>
+        <path d="M34 63H106" stroke="var(--pin)" stroke-dasharray="4 2" stroke-width="1.5"/>
+        <circle cx="70" cy="63" r="3" stroke="none" fill="var(--pin)"/>
+      </svg>
+        <span class="node-title">Neumann condition</span><span class="caption">k = 1</span>
+      </a>
+      <a class="node exceptional" style="grid-area: exceptional" href="#exceptional">
+        <span class="ref">Prop. 4.7</span>
+        <span class="node-title">Exceptional</span>
+      </a>
+      <a class="node superlinear" style="grid-area: superlinear" href="#superlinear">
+        <span class="ref">Prop. 4.4</span>
+        <span class="node-title">Superlinear</span>
+      </a>
+      <a class="node conical" style="grid-area: conical" href="#conical">
+        <span class="ref">Proof of 2.10</span>
+        <span class="node-title">Conical derivatives</span>
+      </a>
+      <a class="node degree-one" style="grid-area: degree-one" href="#degree-one">
+        <span class="ref">Prop. 4.3</span>
+        <span class="node-title">Degree one</span>
+      </a>
+      <a class="node fixed" style="grid-area: fixed" href="#fixed">
+        <span class="ref">Prop. 2.10</span>
+        <span class="node-title">Minimal submanifolds</span>
+      </a>
+      <a class="node harmonic" style="grid-area: harmonic" href="#harmonic">
+        <span class="ref">Prop. 6.9</span>
+        <span class="node-title">Harmonic maps</span>
+      </a>
+    </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+      <article id="links" data-uses="">
+        <div class="labelpair"><span class="overline">Lemma 3.1</span><a href="../files/papers/analyticity.pdf#page=34" target="_blank" rel="noopener">Paper p. 34 ↗</a></div>
+        <h2 tabindex="-1">Analytic family of minimal links</h2>
+        <p>Under the integrability hypothesis, degree-one Jacobi fields give directions in which the link can move. Lean constructs an analytic family of nearby minimal links and normalizes its parameters before choosing the surface.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Foundations/StandingHypotheses/LinkModel.lean#L43" title="DegreeOneIntegrable" target="_blank" rel="noopener"><span>Degree-one integrability</span> <small>L43 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyAnalyticMinimalLinks.lean#L29" title="exists_analytic_minimalLinkFamily" target="_blank" rel="noopener"><span>Analytic family</span> <small>L29 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyTheoremA.lean#L98" title="exists_analyticNormalizedLinkChart" target="_blank" rel="noopener"><span>Normalized chart</span> <small>L98 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#slice">Nonlinear slices</a>, <a href="#variation">Second variation</a></p>
+      </article>
+      <article id="simon" data-uses="">
+        <div class="labelpair"><span class="overline">Proposition 2.6</span><a href="../files/papers/analyticity.pdf#page=18" target="_blank" rel="noopener">Paper p. 18 ↗</a></div>
+        <h2 tabindex="-1">Simon’s geometric input</h2>
+        <p>Simon’s theorem supplies a graph with Hölder continuous first derivatives, unique tangent cylinders with Hölder continuous parameters, decay of the excess and graph estimates on annuli. Lean assumes these conclusions in <code>SimonData</code>.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L38" title="InitiallyClose" target="_blank" rel="noopener"><span>Initial closeness</span> <small>L38 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47" title="SimonData" target="_blank" rel="noopener"><span>Assumed Simon data</span> <small>L47 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/TheoremA.lean#L45" title="theoremAFromSimon" target="_blank" rel="noopener"><span>Quantified hypotheses</span> <small>L45 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#slice">Nonlinear slices</a></p>
+      </article>
+      <article id="variation" data-uses="links">
+        <div class="labelpair"><span class="overline">Lemma 4.1</span><a href="../files/papers/analyticity.pdf#page=42" target="_blank" rel="noopener">Paper p. 42 ↗</a></div>
+        <h2 tabindex="-1">Area and second variation</h2>
+        <p>The area density depends analytically on the slice and its first derivatives. Its second variation identifies the Jacobi form that supplies the linear part of the projected equations.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonSliceEuclideanJetDensity.lean#L41" title="analyticAt_simonSliceEuclideanJetDensity" target="_blank" rel="noopener"><span>Analytic area density</span> <small>L41 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonCompactJacobiArea.lean#L64" title="HasSimonGaugeModelGeometry.deriv_deriv_modelArea_compactTest" target="_blank" rel="noopener"><span>Second variation</span> <small>L64 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#links">Minimal links</a></p>
+        <p class="connections">Used in <a href="#system">Projected equations</a></p>
+      </article>
+      <article id="slice" data-uses="links simon">
+        <div class="labelpair"><span class="overline">Lemma 2.7</span><a href="../files/papers/analyticity.pdf#page=20" target="_blank" rel="noopener">Paper p. 20 ↗</a></div>
+        <h2 tabindex="-1">Nonlinear slices</h2>
+        <p>At radius r and spine point y, describe the surface by a translation A, a link parameter B and a normal remainder h. Overlapping annuli ensure that the slices and the singular graph cover the support near the origin.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/AnnularCoverage/SimonAnnulusUniformMass.lean#L60" title="NormalizedLinkChart.exists_excess_threshold_hasCoveredSimonAnnuli" target="_blank" rel="noopener"><span>Coverage by annuli</span> <small>L60 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L16" title="SimonData.exists_physicalSlice_with_restricted_support" target="_blank" rel="noopener"><span>Support identity</span> <small>L16 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#links">Minimal links</a>, <a href="#simon">Simon’s data</a></p>
+        <p class="connections">Used in <a href="#initial">Initial bounds</a></p>
+      </article>
+      <article id="initial" data-uses="slice">
+        <div class="labelpair"><span class="overline">Corollary 2.8</span><a href="../files/papers/analyticity.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
+        <h2 tabindex="-1">Initial estimates and traces</h2>
+        <p>Rescale the slice to a unit cylinder. The initial geometric estimates control A, B and h together in a mixed norm and give the four limiting fields at r = 0.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L48" title="SimonData.exists_initialMixedControl" target="_blank" rel="noopener"><span>Initial mixed bounds</span> <small>L48 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#slice">Nonlinear slices</a></p>
+        <p class="connections">Used in <a href="#system">Projected equations</a></p>
+      </article>
+      <article id="system" data-uses="initial variation">
+        <div class="labelpair"><span class="overline">Proposition 2.9</span><a href="../files/papers/analyticity.pdf#page=24" target="_blank" rel="noopener">Paper p. 24 ↗</a></div>
+        <h2 tabindex="-1">Projected equations</h2>
+        <p>Stationarity gives equations for the translation, degree-one and complementary modes. Their nonlinear source Q is analytic with Q(0) = DQ(0) = 0, so its linearization is small near the model cylinder.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/ProjectedSystem/StationarySystem/SimonStationaryTangentialSystemSource.lean#L33" title="HasSimonGaugeModelGeometry.exists_unitStationaryMixedSystem" target="_blank" rel="noopener"><span>Stationary system</span> <small>L33 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/ProjectedSystem/JointAnalyticSource/SimonAnalyticMixedSource.lean#L73" title="HasSimonGaugeModelGeometry.exists_analyticMixedSourceWithJet" target="_blank" rel="noopener"><span>Analytic source</span> <small>L73 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#initial">Initial bounds</a>, <a href="#variation">Second variation</a></p>
+        <p class="connections">Used in <a href="#factorial">Factorial bounds</a></p>
+      </article>
+      <article id="localize" data-uses="fixed">
+        <div class="labelpair"><span class="overline">Lemma 2.11</span><a href="../files/papers/analyticity.pdf#page=26" target="_blank" rel="noopener">Paper p. 26 ↗</a></div>
+        <h2 tabindex="-1">Localization along the spine</h2>
+        <p>Apply the fixed-domain estimate to difference quotients along the spine. On nested cylinders of radii R &lt; R′, each new tangential derivative costs one factor of 1/(R′ − R).</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/SpineLocalization/TangentialLocalizationEstimate.lean#L20" title="proposition_2_11_proved" target="_blank" rel="noopener"><span>Tangential localization</span> <small>L20 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/SpineLocalization/MollificationAndDifferences/TangentialLocalizationDifferenceEstimate.lean#L69" title="proposition_2_11_difference_quotient" target="_blank" rel="noopener"><span>Difference quotients</span> <small>L69 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#fixed">Minimal submanifolds</a></p>
+        <p class="connections">Used in <a href="#factorial">Factorial bounds</a></p>
+      </article>
+      <article id="factorial" data-uses="system localize">
+        <div class="labelpair"><span class="overline">Section 2.7.1</span><a href="../files/papers/analyticity.pdf#page=27" target="_blank" rel="noopener">Paper p. 27 ↗</a></div>
+        <h2 tabindex="-1">Factorial derivative bounds</h2>
+        <p>Combine the localized estimate with the analytic source. A recurrence and Cauchy majorization bound the mixed norm of every order-m tangential derivative by <i>C L</i><sup>m</sup> <i>m</i>! on a smaller cylinder.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/StationaryFactorialBounds/SimonStationaryTangentialFactorialRecurrence.lean#L25" title="HasSimonGaugeModelGeometry.exists_stationaryTangentialFactorialRecurrence" target="_blank" rel="noopener"><span>Factorial recurrence</span> <small>L25 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/StationaryFactorialBounds/SimonStationaryTangentialPhysicalFactorial.lean#L17" title="HasSimonGaugeModelGeometry.exists_stationaryPhysicalFactorialBound" target="_blank" rel="noopener"><span>Stationary slice estimate</span> <small>L17 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L84" title="SimonPhysicalSlice.HasUnitFactorialMixedBound" target="_blank" rel="noopener"><span>Mixed factorial bound</span> <small>L84 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#system">Projected equations</a>, <a href="#localize">Spine localization</a></p>
+        <p class="connections">Used in <a href="#traces">Analytic traces</a></p>
+      </article>
+      <article id="traces" data-uses="factorial">
+        <div class="labelpair"><span class="overline">Section 2.7.2</span><a href="../files/papers/analyticity.pdf#page=29" target="_blank" rel="noopener">Paper p. 29 ↗</a></div>
+        <h2 tabindex="-1">Four analytic traces</h2>
+        <p>Pass the factorial estimates to r = 0. The traces of A, ∂ᵣA, B and h/r are analytic in y. The trace of A gives the singular graph Φ₀. The remaining three describe a horizontal section of the tangent cylinder.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/SpineTraces/LowModeAnalyticTraces.lean#L26" title="analytic_lowModeTraces_of_factorial_cylMinimalXOn" target="_blank" rel="noopener"><span>Low-mode traces</span> <small>L26 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/SpineTraces/HighModeAnalyticTrace.lean#L17" title="analytic_highModeTrace_of_factorial_cylMinimalXOn" target="_blank" rel="noopener"><span>High-mode trace</span> <small>L17 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L108" title="SimonPhysicalSlice.unitAnalyticTraces_of_factorial_canonicalHessian" target="_blank" rel="noopener"><span>All four traces</span> <small>L108 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#factorial">Factorial bounds</a></p>
+        <p class="connections">Used in <a href="#recovery">Link recovery</a>, <a href="#theorem-a">Analytic cylindrical strata</a></p>
+      </article>
+      <article id="recovery" data-uses="traces">
+        <div class="labelpair"><span class="overline">Section 2.7.2</span><a href="../files/papers/analyticity.pdf#page=30" target="_blank" rel="noopener">Paper p. 30 ↗</a></div>
+        <h2 tabindex="-1">Recovering the link parameter</h2>
+        <p>A tilt can make the trace of B differ from the actual link parameter bᵧ. Undo the tilt using DΦ₀(y), then recover bᵧ analytically from finitely many polynomial area moments of the link.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/TangentCylinderRecovery/LinkNormalizedPolynomialMoments.lean#L55" title="NormalizedLinkChart.exists_nondegenerate_polynomialMoments" target="_blank" rel="noopener"><span>Separating moments</span> <small>L55 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L41" title="RegularAnalyticLinkTraceOn.analyticOnNhd_polynomialMoment" target="_blank" rel="noopener"><span>Analytic moments</span> <small>L41 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L99" title="NormalizedLinkChart.analyticOnNhd_simonLabel_from_tiltedTrace" target="_blank" rel="noopener"><span>Recovery after removing tilt</span> <small>L99 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#traces">Analytic traces</a></p>
+        <p class="connections">Used in <a href="#theorem-a">Analytic cylindrical strata</a></p>
+      </article>
+      <article id="theorem-a" data-uses="recovery traces">
+        <div class="labelpair"><span class="overline">Theorem A</span><a href="../files/papers/analyticity.pdf#page=4" target="_blank" rel="noopener">Paper p. 4 ↗</a></div>
+        <h2 tabindex="-1">Analytic cylindrical strata</h2>
+        <p>On a smaller ball, the singular set is the graph of a real analytic function Φ₀. Both the tilt DΦ₀(y) and the link parameter bᵧ are real analytic in y. Lean takes Simon’s geometric conclusions as hypotheses.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/TheoremAProof.lean#L14" title="theoremA_proved" target="_blank" rel="noopener"><span>Proof of Theorem A</span> <small>L14 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/TheoremA.lean#L57" title="theoremA" target="_blank" rel="noopener"><span>Statement</span> <small>L57 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/TheoremA.lean#L23" title="AnalyticCylindricalStratum" target="_blank" rel="noopener"><span>Conclusion</span> <small>L23 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Analyticity/Deduction/TheoremAFromStationaryFactorialBounds.lean#L79" title="NormalizedLinkChart.exists_excess_threshold_analyticCylindricalStratum_of_covered_stationary" target="_blank" rel="noopener"><span>From the stationary slice</span> <small>L79 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#recovery">Link recovery</a>, <a href="#traces">Analytic traces</a></p>
+      </article>
+      <article id="liouville" data-uses="">
+        <div class="labelpair"><span class="overline">Lemma 4.8</span><a href="../files/papers/analyticity.pdf#page=54" target="_blank" rel="noopener">Paper p. 54 ↗</a></div>
+        <h2 tabindex="-1">Liouville lemma</h2>
+        <p>A solution of the homogeneous exceptional equation that is bounded on every strip 0 &lt; r &lt; R must vanish. This rules out the nonzero limit that would arise if decay failed.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Exceptional/ExceptionalLiouville.lean#L14" title="exceptional_liouville_of_strip_bounded" target="_blank" rel="noopener"><span>Proof</span> <small>L14 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Exceptional/ExceptionalZeroTraceDecay.lean#L18" title="exists_exceptional_zero_trace_decay" target="_blank" rel="noopener"><span>Application to decay</span> <small>L18 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#exceptional">Exceptional</a></p>
+      </article>
+      <article id="interior" data-uses="">
+        <div class="labelpair"><span class="overline">Lemma 4.5</span><a href="../files/papers/analyticity.pdf#page=49" target="_blank" rel="noopener">Paper p. 49 ↗</a></div>
+        <h2 tabindex="-1">Uniform interior estimate</h2>
+        <p>On rescaled balls away from the spine, the derivative bounds are uniform in the angular eigenvalues. The same constant works for every finite truncation, so the estimate passes to the full spectrum.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Superlinear/Spectral/SuperlinearSpectralInterior.lean#L34" title="exists_uniform_superlinear_spectral_interior_estimate" target="_blank" rel="noopener"><span>Full spectrum</span> <small>L34 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Superlinear/Interior/SuperlinearInteriorEstimate.lean#L24" title="exists_uniform_superlinear_interior_estimate" target="_blank" rel="noopener"><span>Finite truncations</span> <small>L24 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#superlinear">Superlinear</a></p>
+      </article>
+      <article id="exceptional" data-uses="liouville">
+        <div class="labelpair"><span class="overline">Proposition 4.7</span><a href="../files/papers/analyticity.pdf#page=54" target="_blank" rel="noopener">Paper p. 54 ↗</a></div>
+        <h2 tabindex="-1">Exceptional modes</h2>
+        <p>After removing translations, only finitely many modes have μ &lt; k − 1. The Liouville lemma gives decay by contradiction. Summing the resulting scalar estimates controls the whole exceptional subspace.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition47Proof.lean#L9" title="proposition_4_7_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L9 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/ExceptionalEstimate.lean#L75" title="proposition_4_7" target="_blank" rel="noopener"><span>Statement</span> <small>L75 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Exceptional/ExceptionalScalarEstimate.lean#L59" title="exists_exceptional_scalar_estimate" target="_blank" rel="noopener"><span>Scalar estimate</span> <small>L59 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Exceptional/ExceptionalAssembly.lean#L17" title="proposition_4_7_of_exceptional_range_eq_span" target="_blank" rel="noopener"><span>Finite sum</span> <small>L17 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#liouville">Liouville lemma</a></p>
+        <p class="connections">Used in <a href="#conical">Conical derivatives</a></p>
+      </article>
+      <article id="superlinear" data-uses="interior">
+        <div class="labelpair"><span class="overline">Proposition 4.4</span><a href="../files/papers/analyticity.pdf#page=49" target="_blank" rel="noopener">Paper p. 49 ↗</a></div>
+        <h2 tabindex="-1">Superlinear modes</h2>
+        <p>Write q = z<sub>H</sub>/r. For eigenvalues μ &gt; k − 1, the spectral gap gives a barrier for the decay of q after subtracting its trace. The uniform interior estimate then controls its weighted derivatives.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition44Proof.lean#L24" title="proposition_4_4_proved" target="_blank" rel="noopener"><span>Proof for both models</span> <small>L24 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/SuperlinearEstimate.lean#L124" title="proposition_4_4" target="_blank" rel="noopener"><span>Statement</span> <small>L124 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Superlinear/Spine/SuperlinearSpineDecay.lean#L108" title="exists_superlinear_tent_decay" target="_blank" rel="noopener"><span>Barrier and decay</span> <small>L108 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Superlinear/Spectral/SuperlinearSpectralEstimate.lean#L50" title="exists_superlinear_weighted_spectral_estimate" target="_blank" rel="noopener"><span>Weighted spectral estimate</span> <small>L50 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition44GeometricProof.lean#L144" title="proposition_4_4_geometric_proved" target="_blank" rel="noopener"><span>Minimal link</span> <small>L144 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition44Proof.lean#L18" title="proposition_4_4_harmonic_proved" target="_blank" rel="noopener"><span>Round sphere</span> <small>L18 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#interior">Interior estimate</a></p>
+        <p class="connections">Used in <a href="#conical">Conical derivatives</a>, <a href="#harmonic">Harmonic maps</a></p>
+      </article>
+      <article id="conical" data-uses="superlinear exceptional">
+        <div class="labelpair"><span class="overline">Proof of Proposition 2.10</span><a href="../files/papers/analyticity.pdf#page=57" target="_blank" rel="noopener">Paper p. 57 ↗</a></div>
+        <h2 tabindex="-1">Conical derivatives</h2>
+        <p>Project the complementary height onto the angular eigenmodes, then combine the superlinear and exceptional bounds for q = z<sub>H</sub>/r. The identity z<sub>H</sub> = rq recovers the conical derivatives of the original height.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/FixedDomain/Minimal/Spectral/MinimalFixedHighEstimate.lean#L237" title="exists_minimal_fixed_high_estimate" target="_blank" rel="noopener"><span>Combined estimate</span> <small>L237 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/FixedDomain/Minimal/Spectral/MinimalFixedCylinderProjection.lean#L95" title="minimalFixed_projected_graph" target="_blank" rel="noopener"><span>Projected equation</span> <small>L95 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/FixedDomain/Minimal/MinimalConeBlocks.lean#L291" title="exists_coneAngularBlocks_of_normalized_jets" target="_blank" rel="noopener"><span>Recover conical derivatives</span> <small>L291 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#superlinear">Superlinear</a>, <a href="#exceptional">Exceptional</a></p>
+        <p class="connections">Used in <a href="#fixed">Minimal submanifolds</a></p>
+      </article>
+      <article id="translations" data-uses="">
+        <div class="labelpair"><span class="overline">Proposition 4.2</span><a href="../files/papers/analyticity.pdf#page=44" target="_blank" rel="noopener">Paper p. 44 ↗</a></div>
+        <h2 tabindex="-1">Translations</h2>
+        <p>For k ≥ 2, the forcing can be nonzero on the spine. Subtract a smoothed copy of its trace, then estimate the gradient and weighted Hessian of the remainder. Restoring the correction gives ∂ᵣz₀(0,y) = f₀(0,y)/(k − 1).</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition42Proof.lean#L20" title="proposition_4_2_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L20 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Basic.lean#L103" title="proposition_4_2" target="_blank" rel="noopener"><span>Statement</span> <small>L103 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/Trace/TranslationTraceCorrectionBounds.lean#L374" title="exists_translation_trace_correction_bounds" target="_blank" rel="noopener"><span>Trace correction</span> <small>L374 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/TranslationLiftedGradientEstimate.lean#L16" title="exists_translation_lifted_gradient_estimate" target="_blank" rel="noopener"><span>Lifted gradient</span> <small>L16 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/TranslationWeightedHessianEstimate.lean#L100" title="exists_translation_remainder_weighted_hessian_estimate" target="_blank" rel="noopener"><span>Weighted Hessian</span> <small>L100 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/TranslationEstimateTraces.lean#L11" title="translation_estimate_trace_conclusions" target="_blank" rel="noopener"><span>Spine traces</span> <small>L11 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#fixed">Minimal submanifolds</a></p>
+      </article>
+      <article id="degree-one" data-uses="">
+        <div class="labelpair"><span class="overline">Proposition 4.3</span><a href="../files/papers/analyticity.pdf#page=47" target="_blank" rel="noopener">Paper p. 47 ↗</a></div>
+        <h2 tabindex="-1">Degree-one modes</h2>
+        <p>Testing the weak equation at shrinking scales forces the source to vanish on the spine. Estimate the gradients of the lifts Wᵢ = xᵢz₁ and the Hessian of their sum Σᵢ xᵢWᵢ = r²z₁. Restricting to a ray then controls z₁, rDz₁ and r²D²z₁.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition43Proof.lean#L49" title="proposition_4_3_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L49 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Basic.lean#L169" title="proposition_4_3" target="_blank" rel="noopener"><span>Statement</span> <small>L169 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/DegreeOne/Reduction/DegreeOneCompatibility.lean#L801" title="degree_one_forcing_zero_spine" target="_blank" rel="noopener"><span>Vanishing of the forcing trace</span> <small>L801 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/DegreeOne/Reduction/DegreeOneInteriorGradient.lean#L47" title="exists_degree_one_height_interior_estimate" target="_blank" rel="noopener"><span>Gradients of the lifts</span> <small>L47 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/DegreeOne/Reduction/DegreeOneInteriorHessian.lean#L85" title="exists_degree_one_quadratic_interior_estimate" target="_blank" rel="noopener"><span>Hessian of the sum</span> <small>L85 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/DegreeOne/Reduction/DegreeOneWeightedRay.lean#L14" title="exists_degree_one_weighted_ray_estimate" target="_blank" rel="noopener"><span>Restriction to a ray</span> <small>L14 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#fixed">Minimal submanifolds</a>, <a href="#harmonic">Harmonic maps</a></p>
+      </article>
+      <article id="neumann" data-uses="">
+        <div class="labelpair"><span class="overline">Remark 8.2</span><a href="../files/papers/analyticity.pdf#page=77" target="_blank" rel="noopener">Paper p. 77 ↗</a></div>
+        <h2 tabindex="-1">Neumann translations</h2>
+        <p>In radial dimension one, the weak equation and the vanishing trace of the forcing allow an even lift. Differentiability of that lift gives ∂ᵣA(0,y) = 0. Boundedness alone would allow A = r, whose even lift has a corner at zero.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Remark82Proof.lean#L17" title="remark_8_2_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L17 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Basic.lean#L130" title="remark_8_2" target="_blank" rel="noopener"><span>Statement</span> <small>L130 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/DimensionOne/EvenLiftGradient.lean#L14" title="exists_translation_one_lifted_gradient" target="_blank" rel="noopener"><span>Even lift</span> <small>L14 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/Translation/DimensionOne/RadialSpineTrace.lean#L13" title="translation_one_radial_trace_zero_of_even_lift" target="_blank" rel="noopener"><span>Zero radial derivative</span> <small>L13 ↗</small></a></li>
+        </ul>
+        <p class="connections">Used in <a href="#harmonic">Harmonic maps</a></p>
+      </article>
+      <article id="fixed" data-uses="translations degree-one conical">
+        <div class="labelpair"><span class="overline">Proposition 2.10</span><a href="../files/papers/analyticity.pdf#page=25" target="_blank" rel="noopener">Paper p. 25 ↗</a></div>
+        <h2 tabindex="-1">Fixed-domain estimate</h2>
+        <p>For minimal submanifolds, combine the translation and degree-one estimates with the conical derivatives of the complementary height. The resulting bound controls the full weighted norm on the half-cylinder and allows differentiation along the spine.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition210Proof.lean#L17" title="proposition_2_10_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L17 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/MinimalFixedEstimate.lean#L144" title="proposition_2_10" target="_blank" rel="noopener"><span>Statement</span> <small>L144 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#translations">Translations</a>, <a href="#degree-one">Degree one</a>, <a href="#conical">Conical derivatives</a></p>
+        <p class="connections">Used in <a href="#localize">Spine localization</a></p>
+      </article>
+      <article id="harmonic" data-uses="neumann degree-one superlinear">
+        <div class="labelpair"><span class="overline">Proposition 6.9</span><a href="../files/papers/analyticity.pdf#page=68" target="_blank" rel="noopener">Paper p. 68 ↗</a></div>
+        <h2 tabindex="-1">Harmonic maps</h2>
+        <p>The harmonic-map estimate combines Neumann translations, degree-one rotations and the superlinear estimate on the sphere. A spectral gap of 4 leaves no exceptional modes. Lean proves the fixed-domain estimate and its spine traces. The full proof of Theorem B is outside this formalization.</p>
+        <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+        <ul>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Proposition69Proof.lean#L9" title="proposition_6_9_proved" target="_blank" rel="noopener"><span>Proof</span> <small>L9 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/HarmonicMapFixedEstimate.lean#L141" title="proposition_6_9" target="_blank" rel="noopener"><span>Statement</span> <small>L141 ↗</small></a></li>
+          <li><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/LEAN/Schauder/Estimates/FixedDomain/Harmonic/HarmonicFixedDomainAssembly.lean#L43" title="proposition_6_9_of_remark_8_2" target="_blank" rel="noopener"><span>Assembly of the three estimates</span> <small>L43 ↗</small></a></li>
+        </ul>
+        <p class="connections">Uses <a href="#neumann">Neumann condition</a>, <a href="#degree-one">Degree one</a>, <a href="#superlinear">Superlinear</a></p>
+      </article>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+  <footer>
+    <p>Lean assumes <a href="#simon">Simon’s geometric conclusions</a> for Theorem A. For harmonic maps, the formalization covers <a href="#harmonic">Proposition 6.9</a> and its spine traces. The full proof of Theorem B appears in the paper.</p>
+    <nav class="related" aria-label="References">
+      <a href="../projects.html#halavati-spolaor-analyticity">← Projects</a>
+      <a href="analyticity.html">Project overview</a>
+      <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/PROOF_MAP.md">Theorem A notes ↗</a>
+      <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/SCHAUDER_PROOF_MAP.md">Schauder notes ↗</a>
+      <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548/Check.lean">Axiom checks ↗</a>
+      <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/commit/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548">Lean revision <code>c6143a4</code> ↗</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

@@ -21,10 +21,11 @@
   <h1>Higher regularity and analyticity of C<sup>1,α</sup> singular strata</h1>
   <p class="authors"><span>Aria Halavati</span><b>·</b><span>Luca Spolaor</span></p>
   <p class="line-links">
+    <a href="analyticity-lean.html">Lean proof map →</a>
     <a href="../files/papers/analyticity.pdf">Paper (PDF)</a>
     <a href="https://arxiv.org/abs/2612.20558">arXiv:2612.20558</a>
     <a href="https://cvgmt.sns.it/paper/8363/">cvGMT</a>
-    <a href="https://github.com/ariahala/analytic-cylinderical-singular-set">Lean 4 on GitHub</a>
+    <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/tree/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548">Lean 4 on GitHub</a>
     <a href="../files/papers/analyticity-lean.zip" download>Lean project (ZIP)</a>
     <a href="#ai-disclosure">Use of AI ↓</a>
   </p>
@@ -35,7 +36,10 @@
     <p class="eyebrow">Main result · Theorem A</p>
     <h2>Analyticity along the singular set</h2>
     <p>Near a multiplicity-one cylindrical tangent cone, Simon’s theorem gives a C<sup>1,α</sup> graph under the hypotheses of Theorem A. We prove that the graph is real analytic and that the tangent cylinders vary real analytically along it.</p>
-    <a class="source" href="../files/papers/analyticity.pdf#page=4">Theorem statement · pp. 4–5 ↗</a>
+    <div class="line-links" style="justify-content: center">
+      <a class="source" href="../files/papers/analyticity.pdf#page=4">Theorem statement · pp. 4–5 ↗</a>
+      <a class="source" href="analyticity-lean.html#theorem-a">Theorem A in Lean →</a>
+    </div>
   </div>
   <svg class="branches" viewBox="0 0 900 56" preserveAspectRatio="none" aria-hidden="true">
     <path d="M144 56V44Q144 31 157 31H322Q335 31 335 18V1M450 56V1M756 56V44Q756 31 743 31H578Q565 31 565 18V1"/>
@@ -51,9 +55,9 @@
         <span class="toggle">Proof steps</span>
       </summary>
       <ol>
-        <li>Start with the singular graph and the decay estimates from Simon’s cylindrical theorem. <a href="../files/papers/analyticity.pdf#page=18">Proposition 2.6 ↗</a></li>
-        <li>Choose the center and link on each slice so the remainder is orthogonal to the corresponding modes. <a href="../files/papers/analyticity.pdf#page=20">Lemma 2.7 ↗</a></li>
-        <li>Project the stationarity equation onto these modes and their complement. <a href="../files/papers/analyticity.pdf#page=24">Proposition 2.9 ↗</a></li>
+        <li>Start with the singular graph and the decay estimates from Simon’s cylindrical theorem. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=18">Proposition 2.6 ↗</a><a href="analyticity-lean.html#simon">Lean →</a></span></li>
+        <li>Choose the center and link on each slice so the remainder is orthogonal to the corresponding modes. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=20">Lemma 2.7 ↗</a><a href="analyticity-lean.html#slice">Lean →</a></span></li>
+        <li>Project the stationarity equation onto these modes and their complement. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=24">Proposition 2.9 ↗</a><a href="analyticity-lean.html#system">Lean →</a></span></li>
       </ol>
     </details>
     <details id="estimates">
@@ -65,9 +69,9 @@
         <span class="toggle">Proof steps</span>
       </summary>
       <ol>
-        <li>Combine estimates for the four groups of modes on a fixed cylinder. <a href="../files/papers/analyticity.pdf#page=25">Proposition 2.10 ↗</a></li>
-        <li>Pass to a smaller domain to estimate one more derivative along the spine. <a href="../files/papers/analyticity.pdf#page=26">Lemma 2.11 ↗</a></li>
-        <li>Iterate to bound derivatives of order <i>m</i> by <i>C L</i><sup>m</sup> <i>m</i>!, the growth rate needed for analyticity. <a href="../files/papers/analyticity.pdf#page=27">§2.7.1 ↗</a></li>
+        <li>Combine estimates for the four groups of modes on a fixed cylinder. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=25">Proposition 2.10 ↗</a><a href="analyticity-lean.html#fixed">Lean →</a></span></li>
+        <li>Pass to a smaller domain to estimate one more derivative along the spine. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=26">Lemma 2.11 ↗</a><a href="analyticity-lean.html#localize">Lean →</a></span></li>
+        <li>Iterate to bound derivatives of order <i>m</i> by <i>C L</i><sup>m</sup> <i>m</i>!, the growth rate needed for analyticity. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=27">§2.7.1 ↗</a><a href="analyticity-lean.html#factorial">Lean →</a></span></li>
       </ol>
     </details>
     <details id="traces">
@@ -79,8 +83,8 @@
         <span class="toggle">Proof steps</span>
       </summary>
       <ol>
-        <li>Let the radius tend to zero. The translation converges to the graphing function, which inherits the analytic bounds. <a href="../files/papers/analyticity.pdf#page=29">§2.7.2 ↗</a></li>
-        <li>Undo the tilt of the limiting slice and recover the link from its area moments. <a href="../files/papers/analyticity.pdf#page=30">Figure 2.12 ↗</a></li>
+        <li>Let the radius tend to zero. The translation converges to the graphing function, which inherits the analytic bounds. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=29">§2.7.2 ↗</a><a href="analyticity-lean.html#traces">Lean →</a></span></li>
+        <li>Undo the tilt of the limiting slice and recover the link from its area moments. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=30">Figure 2.12 ↗</a><a href="analyticity-lean.html#recovery">Lean →</a></span></li>
       </ol>
     </details>
   </div>
@@ -90,13 +94,20 @@
   <p class="eyebrow">Theorem B · Harmonic maps</p>
   <h2>What changes for maps into the sphere?</h2>
   <p>For energy-minimizing maps into the two-sphere, we assume cylindrical excess decay. Under that assumption, the top singular stratum is real analytic and has codimension three in the domain.</p>
-  <a class="source" href="../files/papers/analyticity.pdf#page=6">Theorem B · p. 6 ↗</a>
+  <div class="line-links">
+    <a class="source" href="../files/papers/analyticity.pdf#page=6">Theorem B · p. 6 ↗</a>
+    <a class="source" href="analyticity-lean.html#harmonic">Harmonic-map estimate in Lean →</a>
+  </div>
 </section>
 
 <section class="companion">
   <h2>Lean formalization</h2>
   <p>The Lean 4 proof of Theorem A takes Simon’s geometric conclusions as hypotheses. For Theorem B, the formalization covers selected estimates. The full argument appears in the paper.</p>
-  <p class="line-links"><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/main/PROOF_MAP.md">Theorem A proof map ↗</a><a href="https://github.com/ariahala/analytic-cylinderical-singular-set/blob/main/SCHAUDER_PROOF_MAP.md">Schauder estimates ↗</a><a href="../files/papers/analyticity.pdf#page=7">Proof diagram · p. 7 ↗</a></p>
+  <p class="line-links">
+    <a href="analyticity-lean.html#analyticity">Theorem A proof map →</a>
+    <a href="analyticity-lean.html#schauder">Schauder estimates →</a>
+    <a href="../files/papers/analyticity.pdf#page=7">Proof diagram · p. 7 ↗</a>
+  </p>
 </section>
 
 <section id="ai-disclosure" class="disclosure">
