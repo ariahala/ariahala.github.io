@@ -84,16 +84,8 @@
     }
   }
 
-  function revealSection() {
-    const section = document.getElementById(location.hash.slice(1));
-    if (section?.matches('.steps details')) {
-      section.open = true;
-      section.scrollIntoView({block: 'start'});
-    }
-    markLocation();
-  }
-  revealSection();
-  window.addEventListener('hashchange', revealSection);
+  markLocation();
+  window.addEventListener('hashchange', markLocation);
   projects.addEventListener('toggle', () => {
     if (!projects.open) return;
     markLocation();
@@ -134,7 +126,6 @@
   projects.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || link.pathname !== location.pathname || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (link.hash && link.hash === location.hash) revealSection();
     if (link.pathname.endsWith('/analyticity-lean.html')) window.scrollTo(0, 0);
   });
 })();

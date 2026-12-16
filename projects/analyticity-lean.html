@@ -9,8 +9,9 @@
   <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
   <script src="/js/theme.js?v=20261015-toggle"></script>
   <link rel="stylesheet" href="../css/r9.css">
-  <link rel="stylesheet" href="../css/analyticity-lean.css">
-  <script defer src="../js/analyticity-lean.js"></script>
+  <link rel="stylesheet" href="../css/proof-map.css">
+  <link rel="stylesheet" href="../css/analyticity-lean.css?v=2">
+  <script defer src="../js/proof-map.js?v=2"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261215-phone">
   <script defer src="/js/navigation.js?v=20261215-sitemap"></script>
 </head>
@@ -86,7 +87,7 @@
   <div class="workspace">
     <div class="maps">
     <h2 id="analyticity">Analyticity</h2>
-    <nav class="graph analyticity" aria-label="Analyticity">
+    <nav class="graph analyticity" data-map="analyticity" data-default="theorem-a" aria-label="Analyticity">
       <svg class="edges" aria-hidden="true"></svg>
       <a class="node links" style="grid-area: links" href="#links">
         <span class="ref">Lemma 3.1</span>
@@ -159,13 +160,13 @@
         <span class="ref">§2.7.2</span>
         <span class="node-title">Link recovery</span>
       </a>
-      <a class="node theorem-a" style="grid-area: theorem-a" href="#theorem-a">
+      <a class="node result theorem-a" style="grid-area: theorem-a" href="#theorem-a">
         <span class="ref">Theorem A</span>
         <span class="node-title">Analytic cylindrical strata</span>
       </a>
     </nav>
     <h2 id="schauder">Schauder estimates</h2>
-    <nav class="graph schauder" aria-label="Schauder estimates">
+    <nav class="graph schauder" data-map="schauder" data-default="fixed" aria-label="Schauder estimates">
       <svg class="edges" aria-hidden="true"></svg>
       <a class="node translations" style="grid-area: translations" href="#translations">
         <span class="ref">Prop. 4.2</span><svg class="lift" viewBox="0 0 140 94" fill="none" stroke="currentColor" aria-hidden="true">
@@ -209,11 +210,11 @@
         <span class="ref">Prop. 4.3</span>
         <span class="node-title">Degree one</span>
       </a>
-      <a class="node fixed" style="grid-area: fixed" href="#fixed">
+      <a class="node result fixed" style="grid-area: fixed" href="#fixed">
         <span class="ref">Prop. 2.10</span>
         <span class="node-title">Minimal submanifolds</span>
       </a>
-      <a class="node harmonic" style="grid-area: harmonic" href="#harmonic">
+      <a class="node result harmonic" style="grid-area: harmonic" href="#harmonic">
         <span class="ref">Prop. 6.9</span>
         <span class="node-title">Harmonic maps</span>
       </a>

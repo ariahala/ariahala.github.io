@@ -12,6 +12,8 @@
   <script src="/js/theme.js?v=20261015-toggle"></script>
   <link rel="stylesheet" href="../css/r9.css">
   <link rel="stylesheet" href="../css/preprints.css">
+  <link rel="stylesheet" href="../css/proof-map.css">
+  <script defer src="../js/proof-map.js?v=2"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261215-phone">
   <script defer src="/js/navigation.js?v=20261215-sitemap"></script>
 </head>
@@ -52,64 +54,125 @@
     <a href="#ai-disclosure">Use of AI ↓</a>
   </p>
 </div>
-
-<section class="proof-map" aria-label="Interactive proof map">
-  <div class="theorem">
-    <p class="eyebrow">Main result · Theorem A</p>
-    <h2>Analyticity along the singular set</h2>
-    <p>Near a multiplicity-one cylindrical tangent cone, Simon’s theorem gives a C<sup>1,α</sup> graph under the hypotheses of Theorem A. We prove that the graph is real analytic and that the tangent cylinders vary real analytically along it.</p>
-    <div class="line-links" style="justify-content: center">
-      <a class="source" href="../files/papers/analyticity.pdf#page=4">Theorem statement · pp. 4–5 ↗</a>
-      <a class="source" href="analyticity-lean.html#theorem-a">Theorem A in Lean →</a>
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="analyticity-lean.html">Lean proof map →</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
+  </div>
+  <p class="hint">Select a step for an explanation and a link to the paper. Arrows point to the results that use it.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph analyticity-map" data-map="proof" data-default="theorem-a" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node simon" style="grid-area: simon" href="#simon">
+          <span class="ref">Prop. 2.6</span>
+          <span class="node-title">Simon’s geometric input</span>
+        </a>
+        <a class="node" style="grid-area: slices" href="#slices">
+          <span class="ref">Lemma 2.7</span>
+          <img class="drawing" src="../assets/projects/slices.svg" width="240" height="112" alt="Coordinates on a transverse slice">
+          <span class="node-title">Coordinates on each slice</span>
+        </a>
+        <a class="node" style="grid-area: system" href="#system">
+          <span class="ref">Prop. 2.9</span>
+          <span class="node-title">Projected equations</span>
+        </a>
+        <a class="node" style="grid-area: estimates" href="#estimates">
+          <span class="ref">Prop. 2.10</span>
+          <img class="drawing" src="../assets/projects/estimates.svg" width="240" height="112" alt="Nested domains along the spine">
+          <span class="node-title">Tangential derivatives</span>
+        </a>
+        <a class="node" style="grid-area: localize" href="#localize">
+          <span class="ref">Lemma 2.11</span>
+          <span class="node-title">Spine localization</span>
+        </a>
+        <a class="node" style="grid-area: factorial" href="#factorial">
+          <span class="ref">§2.7.1</span>
+          <span class="node-title">Factorial bounds</span>
+        </a>
+        <a class="node" style="grid-area: traces" href="#traces">
+          <span class="ref">§2.7.2</span>
+          <img class="drawing" src="../assets/projects/stratum.svg" width="240" height="112" alt="Transverse cones along a singular curve">
+          <span class="node-title">Tangent cylinders</span>
+        </a>
+        <a class="node" style="grid-area: recovery" href="#recovery">
+          <span class="ref">Figure 2.12</span>
+          <span class="node-title">Link recovery</span>
+        </a>
+        <a class="node result" style="grid-area: theorem-a" href="#theorem-a">
+          <span class="ref">Theorem A</span>
+          <span class="node-title">Analyticity along the singular set</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="simon" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 2.6</span><a href="../files/papers/analyticity.pdf#page=18" target="_blank" rel="noopener">Paper p. 18 ↗</a></div>
+          <h2 tabindex="-1">Simon’s geometric input</h2>
+          <p>Start with the singular graph and the decay estimates from Simon’s cylindrical theorem.</p>
+          <div class="line-links"><a href="analyticity-lean.html#simon">View in Lean →</a></div>
+        </article>
+        <article id="slices" data-uses="simon">
+          <div class="labelpair"><span class="overline">Lemma 2.7</span><a href="../files/papers/analyticity.pdf#page=20" target="_blank" rel="noopener">Paper p. 20 ↗</a></div>
+          <h2 tabindex="-1">Coordinates on each slice</h2>
+          <p>A translation, a change of the cone’s link and a small remainder describe the surface near its singular set.</p>
+          <p>Choose the center and link on each slice so the remainder is orthogonal to the corresponding modes.</p>
+          <div class="line-links"><a href="analyticity-lean.html#slice">View in Lean →</a></div>
+        </article>
+        <article id="system" data-uses="slices">
+          <div class="labelpair"><span class="overline">Proposition 2.9</span><a href="../files/papers/analyticity.pdf#page=24" target="_blank" rel="noopener">Paper p. 24 ↗</a></div>
+          <h2 tabindex="-1">Projected equations</h2>
+          <p>Project the stationarity equation onto these modes and their complement.</p>
+          <div class="line-links"><a href="analyticity-lean.html#system">View in Lean →</a></div>
+        </article>
+        <article id="estimates" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 2.10</span><a href="../files/papers/analyticity.pdf#page=25" target="_blank" rel="noopener">Paper p. 25 ↗</a></div>
+          <h2 tabindex="-1">Tangential derivatives</h2>
+          <p>Weighted Schauder estimates control derivatives along the spine of the cylinder, even close to the singular set.</p>
+          <p>Combine estimates for the four groups of modes on a fixed cylinder.</p>
+          <div class="line-links"><a href="analyticity-lean.html#fixed">View in Lean →</a></div>
+        </article>
+        <article id="localize" data-uses="estimates">
+          <div class="labelpair"><span class="overline">Lemma 2.11</span><a href="../files/papers/analyticity.pdf#page=26" target="_blank" rel="noopener">Paper p. 26 ↗</a></div>
+          <h2 tabindex="-1">Spine localization</h2>
+          <p>Pass to a smaller domain to estimate one more derivative along the spine.</p>
+          <div class="line-links"><a href="analyticity-lean.html#localize">View in Lean →</a></div>
+        </article>
+        <article id="factorial" data-uses="system localize">
+          <div class="labelpair"><span class="overline">§2.7.1</span><a href="../files/papers/analyticity.pdf#page=27" target="_blank" rel="noopener">Paper p. 27 ↗</a></div>
+          <h2 tabindex="-1">Factorial bounds</h2>
+          <p>Iterate to bound derivatives of order <i>m</i> by <i>C L</i><sup>m</sup> <i>m</i>!, the growth rate needed for analyticity.</p>
+          <div class="line-links"><a href="analyticity-lean.html#factorial">View in Lean →</a></div>
+        </article>
+        <article id="traces" data-uses="factorial">
+          <div class="labelpair"><span class="overline">§2.7.2</span><a href="../files/papers/analyticity.pdf#page=29" target="_blank" rel="noopener">Paper p. 29 ↗</a></div>
+          <h2 tabindex="-1">Tangent cylinders</h2>
+          <p>The graph determines the tilt of the tangent cylinder. Its cross-section can carry additional information.</p>
+          <p>Let the radius tend to zero. The translation converges to the graphing function, which inherits the analytic bounds.</p>
+          <div class="line-links"><a href="analyticity-lean.html#traces">View in Lean →</a></div>
+        </article>
+        <article id="recovery" data-uses="traces">
+          <div class="labelpair"><span class="overline">Figure 2.12</span><a href="../files/papers/analyticity.pdf#page=30" target="_blank" rel="noopener">Paper p. 30 ↗</a></div>
+          <h2 tabindex="-1">Link recovery</h2>
+          <p>Undo the tilt of the limiting slice and recover the link from its area moments.</p>
+          <div class="line-links"><a href="analyticity-lean.html#recovery">View in Lean →</a></div>
+        </article>
+        <article id="theorem-a" data-uses="traces recovery">
+          <div class="labelpair"><span class="overline">Theorem A</span><a href="../files/papers/analyticity.pdf#page=4" target="_blank" rel="noopener">Paper pp. 4–5 ↗</a></div>
+          <h2 tabindex="-1">Analyticity along the singular set</h2>
+          <p>Near a multiplicity-one cylindrical tangent cone, Simon’s theorem gives a C<sup>1,α</sup> graph under the hypotheses of Theorem A. We prove that the graph is real analytic and that the tangent cylinders vary real analytically along it.</p>
+          <div class="line-links"><a class="source" href="analyticity-lean.html#theorem-a">Theorem A in Lean →</a></div>
+        </article>
+      </div>
     </div>
   </div>
-  <svg class="branches" viewBox="0 0 900 56" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M144 56V44Q144 31 157 31H322Q335 31 335 18V1M450 56V1M756 56V44Q756 31 743 31H578Q565 31 565 18V1"/>
-    <path d="M330 8l5-7 5 7M445 8l5-7 5 7M560 8l5-7 5 7"/>
-  </svg>
-  <div class="steps">
-    <details id="slices">
-      <summary>
-        <span class="eyebrow">Geometry · §§2.4–2.5</span>
-        <img src="../assets/projects/slices.svg" width="240" height="112" alt="Coordinates on a transverse slice">
-        <span class="step-title">Coordinates on each slice</span>
-        <span class="description">A translation, a change of the cone’s link and a small remainder describe the surface near its singular set.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Start with the singular graph and the decay estimates from Simon’s cylindrical theorem. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=18">Proposition 2.6 ↗</a><a href="analyticity-lean.html#simon">Lean →</a></span></li>
-        <li>Choose the center and link on each slice so the remainder is orthogonal to the corresponding modes. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=20">Lemma 2.7 ↗</a><a href="analyticity-lean.html#slice">Lean →</a></span></li>
-        <li>Project the stationarity equation onto these modes and their complement. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=24">Proposition 2.9 ↗</a><a href="analyticity-lean.html#system">Lean →</a></span></li>
-      </ol>
-    </details>
-    <details id="estimates">
-      <summary>
-        <span class="eyebrow">Estimates · §§2, 4–5</span>
-        <img src="../assets/projects/estimates.svg" width="240" height="112" alt="Nested domains along the spine">
-        <span class="step-title">Tangential derivatives</span>
-        <span class="description">Weighted Schauder estimates control derivatives along the spine of the cylinder, even close to the singular set.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Combine estimates for the four groups of modes on a fixed cylinder. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=25">Proposition 2.10 ↗</a><a href="analyticity-lean.html#fixed">Lean →</a></span></li>
-        <li>Pass to a smaller domain to estimate one more derivative along the spine. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=26">Lemma 2.11 ↗</a><a href="analyticity-lean.html#localize">Lean →</a></span></li>
-        <li>Iterate to bound derivatives of order <i>m</i> by <i>C L</i><sup>m</sup> <i>m</i>!, the growth rate needed for analyticity. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=27">§2.7.1 ↗</a><a href="analyticity-lean.html#factorial">Lean →</a></span></li>
-      </ol>
-    </details>
-    <details id="traces">
-      <summary>
-        <span class="eyebrow">Recovery · §2.7.2</span>
-        <img src="../assets/projects/stratum.svg" width="240" height="112" alt="Transverse cones along a singular curve">
-        <span class="step-title">Tangent cylinders</span>
-        <span class="description">The graph determines the tilt of the tangent cylinder. Its cross-section can carry additional information.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Let the radius tend to zero. The translation converges to the graphing function, which inherits the analytic bounds. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=29">§2.7.2 ↗</a><a href="analyticity-lean.html#traces">Lean →</a></span></li>
-        <li>Undo the tilt of the limiting slice and recover the link from its area moments. <span class="line-links"><a href="../files/papers/analyticity.pdf#page=30">Figure 2.12 ↗</a><a href="analyticity-lean.html#recovery">Lean →</a></span></li>
-      </ol>
-    </details>
-  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
 </section>
 
 <section class="companion">
