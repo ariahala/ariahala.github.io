@@ -12,6 +12,8 @@
   <script src="/js/theme.js?v=20261015-toggle"></script>
   <link rel="stylesheet" href="../css/r9.css">
   <link rel="stylesheet" href="../css/preprints.css">
+  <link rel="stylesheet" href="../css/proof-map.css">
+  <script defer src="../js/proof-map.js?v=2"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261215-phone">
   <script defer src="/js/navigation.js?v=20261215-sitemap"></script>
 </head>
@@ -49,62 +51,124 @@
     <a href="#ai-disclosure">Use of AI ↓</a>
   </p>
 </div>
-
-<section class="proof-map" aria-label="Interactive proof map">
-  <div class="theorem">
-    <p class="eyebrow">Main result · Theorem 1.1</p>
-    <h2>Isolated singularities can accumulate</h2>
-    <p>In a smooth conformally Euclidean metric near the origin in ℝ⁹, we construct a minimal hypersurface with isolated singular points converging to the origin. Each has tangent cone <i>C</i><sub>4,3</sub>. At the origin the tangent cone is the cylinder <i>C</i><sub>3,3</sub> × ℝ.</p>
-    <a class="source" href="../files/papers/Cylindrical-singularities.pdf#page=2">Theorem statement · pp. 2–3 ↗</a>
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="../files/papers/Cylindrical-singularities.pdf#page=5">Construction · pp. 5–7</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
   </div>
-  <svg class="branches" viewBox="0 0 900 56" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M144 56V44Q144 31 157 31H322Q335 31 335 18V1M450 56V1M756 56V44Q756 31 743 31H578Q565 31 565 18V1"/>
-    <path d="M330 8l5-7 5 7M445 8l5-7 5 7M560 8l5-7 5 7"/>
-  </svg>
-  <div class="steps">
-    <details id="connector">
-      <summary>
-        <span class="eyebrow">Theorem 1.2 · §§2–4</span>
-        <img src="../assets/projects/connector.svg" width="240" height="112" alt="From a cone at the origin to a cylinder at infinity">
-        <span class="step-title">The connector</span>
-        <span class="description">We construct a stationary hypersurface in Euclidean ℝ⁹ with tangent cone <i>C</i><sub>4,3</sub> at zero and <i>C</i><sub>3,3</sub> × ℝ at infinity.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Find a hypersurface that connects the two cones. <a href="../files/papers/Cylindrical-singularities.pdf#page=3">Theorem 1.2 ↗</a></li>
-        <li>Solve a family of symmetric boundary value problems and classify the possible singularities. <a href="../files/papers/Cylindrical-singularities.pdf#page=9">Propositions 2.1–2.2 · pp. 9–10 ↗</a></li>
-        <li>Rescale at an intermediate density. The limit has a single conical singularity and a cylindrical blow-down. <a href="../files/papers/Cylindrical-singularities.pdf#page=10">§2.2 · p. 10 ↗</a></li>
-      </ol>
-    </details>
-    <details id="end">
-      <summary>
-        <span class="eyebrow">Estimates · §5</span>
-        <img src="../assets/projects/leaves.svg" width="240" height="112" alt="Comparison leaves approaching the cone">
-        <span class="step-title">Control near the spine</span>
-        <span class="description">The sizes of the rounded slices determine how a small copy of the connector fits into the surrounding surface.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Compare the connector with the Hardt–Simon leaves to determine how the smoothing radius grows. <a href="../files/papers/Cylindrical-singularities.pdf#page=28">§5.1 ↗</a></li>
-        <li>At each point, divide the axial derivative by the positive dilation Jacobi field of the leaf through that point. Weighted estimates then control derivatives along the axis. <a href="../files/papers/Cylindrical-singularities.pdf#page=35">§5.2 ↗</a></li>
-        <li>Estimate the difference between the connector and a leaf with the same smoothing radius. <a href="../files/papers/Cylindrical-singularities.pdf#page=54">Appendix A.4 ↗</a></li>
-      </ol>
-    </details>
-    <details id="gluing">
-      <summary>
-        <span class="eyebrow">Construction · §6</span>
-        <img src="../assets/projects/accumulation.svg" width="240" height="112" alt="Conical singularities accumulating at the origin">
-        <span class="step-title">Gluing at smaller scales</span>
-        <span class="description">Each scaled copy contributes one isolated singularity. Their centers approach the origin along the axis.</span>
-        <span class="toggle">Proof steps</span>
-      </summary>
-      <ol>
-        <li>Insert the copies in disjoint balls and match the smoothing radii near each gluing region. <a href="../files/papers/Cylindrical-singularities.pdf#page=39">§6.2 ↗</a></li>
-        <li>Correct the background slices to reduce the mean curvature error before interpolation. <a href="../files/papers/Cylindrical-singularities.pdf#page=41">§6.3 ↗</a></li>
-        <li>Increase the order of correction toward the origin so a smooth conformal change of metric cancels the remaining error. <a href="../files/papers/Cylindrical-singularities.pdf#page=44">§6.4 ↗</a></li>
-      </ol>
-    </details>
+  <p class="hint">Select a step for an explanation and a link to the paper. Arrows show the order of the construction.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph cylindrical-map" data-map="proof" data-default="theorem-1-1" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node" style="grid-area: boundary" href="#boundary">
+          <span class="ref">Props. 2.1–2.2</span>
+          <span class="node-title">Symmetric boundary problems</span>
+        </a>
+        <a class="node" style="grid-area: rescale" href="#rescale">
+          <span class="ref">§2.2</span>
+          <span class="node-title">Rescaling at intermediate density</span>
+        </a>
+        <a class="node" style="grid-area: connector" href="#connector">
+          <span class="ref">Theorem 1.2</span>
+          <img class="drawing" src="../assets/projects/connector.svg" width="240" height="112" alt="From a cone at the origin to a cylinder at infinity">
+          <span class="node-title">The connector</span>
+        </a>
+        <a class="node" style="grid-area: end" href="#end">
+          <span class="ref">§5.1</span>
+          <img class="drawing" src="../assets/projects/leaves.svg" width="240" height="112" alt="Comparison leaves approaching the cone">
+          <span class="node-title">Control near the spine</span>
+        </a>
+        <a class="node" style="grid-area: axial" href="#axial">
+          <span class="ref">§5.2</span>
+          <span class="node-title">Axial derivatives</span>
+        </a>
+        <a class="node" style="grid-area: comparison" href="#comparison">
+          <span class="ref">Appendix A.4</span>
+          <span class="node-title">Comparison with a leaf</span>
+        </a>
+        <a class="node" style="grid-area: gluing" href="#gluing">
+          <span class="ref">§6.2</span>
+          <img class="drawing" src="../assets/projects/accumulation.svg" width="240" height="112" alt="Conical singularities accumulating at the origin">
+          <span class="node-title">Gluing at smaller scales</span>
+        </a>
+        <a class="node" style="grid-area: correction" href="#correction">
+          <span class="ref">§6.3</span>
+          <span class="node-title">Correcting the background</span>
+        </a>
+        <a class="node" style="grid-area: metric" href="#metric">
+          <span class="ref">§6.4</span>
+          <span class="node-title">A smooth conformal metric</span>
+        </a>
+        <a class="node result" style="grid-area: theorem-1-1" href="#theorem-1-1">
+          <span class="ref">Theorem 1.1</span>
+          <span class="node-title">Isolated singularities can accumulate</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="boundary" data-uses="">
+          <div class="labelpair"><span class="overline">Propositions 2.1–2.2</span><a href="../files/papers/Cylindrical-singularities.pdf#page=9" target="_blank" rel="noopener">Paper pp. 9–10 ↗</a></div>
+          <h2 tabindex="-1">Symmetric boundary problems</h2>
+          <p>Solve a family of symmetric boundary value problems and classify the possible singularities.</p>
+        </article>
+        <article id="rescale" data-uses="boundary">
+          <div class="labelpair"><span class="overline">§2.2</span><a href="../files/papers/Cylindrical-singularities.pdf#page=10" target="_blank" rel="noopener">Paper p. 10 ↗</a></div>
+          <h2 tabindex="-1">Rescaling at intermediate density</h2>
+          <p>Rescale at an intermediate density. The limit has a single conical singularity and a cylindrical blow-down.</p>
+        </article>
+        <article id="connector" data-uses="rescale">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/papers/Cylindrical-singularities.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">The connector</h2>
+          <p>We construct a stationary hypersurface in Euclidean ℝ⁹ with tangent cone <i>C</i><sub>4,3</sub> at zero and <i>C</i><sub>3,3</sub> × ℝ at infinity.</p>
+        </article>
+        <article id="end" data-uses="connector">
+          <div class="labelpair"><span class="overline">§5.1</span><a href="../files/papers/Cylindrical-singularities.pdf#page=28" target="_blank" rel="noopener">Paper p. 28 ↗</a></div>
+          <h2 tabindex="-1">Control near the spine</h2>
+          <p>The sizes of the rounded slices determine how a small copy of the connector fits into the surrounding surface.</p>
+          <p>Compare the connector with the Hardt–Simon leaves to determine how the smoothing radius grows.</p>
+        </article>
+        <article id="axial" data-uses="end">
+          <div class="labelpair"><span class="overline">§5.2</span><a href="../files/papers/Cylindrical-singularities.pdf#page=35" target="_blank" rel="noopener">Paper p. 35 ↗</a></div>
+          <h2 tabindex="-1">Axial derivatives</h2>
+          <p>At each point, divide the axial derivative by the positive dilation Jacobi field of the leaf through that point. Weighted estimates then control derivatives along the axis.</p>
+        </article>
+        <article id="comparison" data-uses="axial">
+          <div class="labelpair"><span class="overline">Appendix A.4</span><a href="../files/papers/Cylindrical-singularities.pdf#page=54" target="_blank" rel="noopener">Paper p. 54 ↗</a></div>
+          <h2 tabindex="-1">Comparison with a leaf</h2>
+          <p>Estimate the difference between the connector and a leaf with the same smoothing radius.</p>
+        </article>
+        <article id="gluing" data-uses="comparison">
+          <div class="labelpair"><span class="overline">§6.2</span><a href="../files/papers/Cylindrical-singularities.pdf#page=39" target="_blank" rel="noopener">Paper p. 39 ↗</a></div>
+          <h2 tabindex="-1">Gluing at smaller scales</h2>
+          <p>Each scaled copy contributes one isolated singularity. Their centers approach the origin along the axis.</p>
+          <p>Insert the copies in disjoint balls and match the smoothing radii near each gluing region.</p>
+        </article>
+        <article id="correction" data-uses="gluing">
+          <div class="labelpair"><span class="overline">§6.3</span><a href="../files/papers/Cylindrical-singularities.pdf#page=41" target="_blank" rel="noopener">Paper p. 41 ↗</a></div>
+          <h2 tabindex="-1">Correcting the background</h2>
+          <p>Correct the background slices to reduce the mean curvature error before interpolation.</p>
+        </article>
+        <article id="metric" data-uses="correction">
+          <div class="labelpair"><span class="overline">§6.4</span><a href="../files/papers/Cylindrical-singularities.pdf#page=44" target="_blank" rel="noopener">Paper p. 44 ↗</a></div>
+          <h2 tabindex="-1">A smooth conformal metric</h2>
+          <p>Increase the order of correction toward the origin so a smooth conformal change of metric cancels the remaining error.</p>
+        </article>
+        <article id="theorem-1-1" data-uses="metric">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/papers/Cylindrical-singularities.pdf#page=2" target="_blank" rel="noopener">Paper pp. 2–3 ↗</a></div>
+          <h2 tabindex="-1">Isolated singularities can accumulate</h2>
+          <p>In a smooth conformally Euclidean metric near the origin in ℝ⁹, we construct a minimal hypersurface with isolated singular points converging to the origin. Each has tangent cone <i>C</i><sub>4,3</sub>. At the origin the tangent cone is the cylinder <i>C</i><sub>3,3</sub> × ℝ.</p>
+        </article>
+      </div>
+    </div>
   </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
 </section>
 
 <section class="companion">

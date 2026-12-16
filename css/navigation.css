@@ -72,7 +72,7 @@ body nav.nav-main { position: relative; z-index: 40; }
 .trail { display: flex; align-items: baseline; flex-wrap: wrap; font: 500 .85rem/1.6 var(--sans); }
 .trail > span { display: inline; color: var(--muted); font-weight: 400; }
 .trail a::after { content: "/"; display: inline-block; margin-inline: .65em; color: var(--rule); }
-.joint .inspector, .joint .explanation { top: 82px; }
+.joint .inspector { top: 82px; }
 html:has(body.joint) { scroll-padding-top: 78px; }
 
 /* Projects is a single disclosure, including its label and chevron. */

@@ -1,5 +1,3 @@
-/* Shared proof maps for the Halavati–Spolaor preprints. Typography, theme and
-   navigation follow r9.css. The three branches open independently. */
 .paper-title { margin-bottom: 32px; }
 .paper-title h1 { font-size: clamp(2.15rem, 4vw, 3.05rem); line-height: 1.08; }
 .paper-title .line-links { margin: 16px 0 0; }
@@ -12,87 +10,31 @@
   margin-bottom: 7px;
 }
 .preprint h2 { font-size: clamp(1.75rem, 3vw, 2.2rem); margin-bottom: 10px; }
-.preprint .source, .steps li a, .disclosure a {
+.preprint .source, .disclosure a {
   font-size: .87rem;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--rule);
 }
-.preprint .source:hover, .steps li a:hover, .disclosure a:hover { text-decoration-color: currentColor; }
-.theorem, .steps details, .companion {
+.preprint .source:hover, .disclosure a:hover { text-decoration-color: currentColor; }
+.companion {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 12px;
 }
-.theorem {
-  width: 80%;
-  margin: auto;
-  padding: 22px 4%;
-  text-align: center;
-  text-wrap: pretty;
-  background: var(--main);
-  border-color: color-mix(in srgb, var(--blue) 40%, var(--surface));
-}
-.theorem p:not(.eyebrow), .companion p:not(.eyebrow):not(:last-child) { margin-bottom: 10px; }
-.theorem p, .companion p { font-size: .94rem; line-height: 1.55; }
-.theorem .eyebrow { color: var(--link); }
-.branches { display: block; width: 100%; height: 54px; fill: none; stroke: var(--link); stroke-width: 1.5; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2%; align-items: start; }
-.steps details { font-size: .91rem; line-height: 1.55; transition: border-color .2s; }
-.steps summary {
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  list-style: none;
-  padding: 20px;
-  border-radius: inherit;
-}
-.steps summary::-webkit-details-marker { display: none; }
-.steps details:hover, .steps details[open] { border-color: var(--link); }
-.steps img { display: block; width: 100%; height: 110px; object-fit: contain; margin: 4px auto 14px; }
-.step-title { font: 1.73rem/1.1 var(--serif); color: var(--blue); text-wrap: balance; letter-spacing: -.02em; }
-.steps .description { margin: 10px 0 16px; text-wrap: pretty; }
-.steps .toggle { display: flex; align-items: center; gap: .55rem; color: var(--link); font-size: .87rem; font-weight: 500; }
-.steps .toggle::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: translateY(-2px) rotate(45deg);
-}
-.steps details[open] .toggle::before { transform: translateY(2px) rotate(225deg); }
-.steps ol { margin: 0 20px 20px; padding: 14px 0 0 20px; border-top: 1px solid var(--rule); }
-.steps li + li { margin-top: 14px; }
-.steps li::marker { color: var(--pin); }
-.steps li a { display: block; margin-top: 4px; }
+.companion p:not(.eyebrow):not(:last-child) { margin-bottom: 10px; }
+.companion p { font-size: .94rem; line-height: 1.55; }
 .companion { margin-top: 22px; padding: 22px 26px; }
 .companion h2 { font-size: 1.82rem; }
 .disclosure { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .91rem; }
 .disclosure h2 { font-size: 1.55rem; }
 .preprint .related { margin-top: 24px; padding-top: 18px; }
-@media (min-width: 841px) {
-  .steps:not(:has(details[open])) { align-items: stretch; }
-  .steps details:not([open]) summary { height: 100%; }
-  .steps .toggle { margin-top: auto; }
-}
-@media (max-width: 840px) {
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .steps summary { display: grid; grid-template-columns: minmax(0, 1fr) 32%; column-gap: 12px; }
-  .steps img { grid-area: 1 / 2 / 5 / 3; margin: auto; }
-  .theorem { width: 100%; margin-bottom: 14px; }
-  .branches { display: none; }
-}
 @media (max-width: 620px) {
   .preprint .line-links { gap: .5rem 1rem; }
-  .theorem, .companion { padding: 18px; text-align: left; }
-  .steps summary { display: flex; }
-  .steps img { margin: 0 auto 12px; height: 94px; }
+  .companion { padding: 18px; text-align: left; }
 }
 @media print {
-  .branches, .steps .toggle, .preprint .related { display: none; }
-  .steps { display: block; }
-  .steps details, .companion, .theorem { break-inside: avoid; margin-bottom: 10px; }
-  .steps details::details-content { content-visibility: visible; }
+  .preprint .related { display: none; }
+  .companion { break-inside: avoid; margin-bottom: 10px; }
 }

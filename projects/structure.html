@@ -10,7 +10,9 @@
   <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
   <script src="/js/theme.js?v=20261015-toggle"></script>
   <link rel="stylesheet" href="../css/r9.css">
-  <script defer src="../js/r9.js"></script><script defer src="../js/proof-map.js"></script>
+  <script defer src="../js/r9.js"></script>
+  <link rel="stylesheet" href="../css/proof-map.css">
+  <script defer src="../js/proof-map.js?v=2"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261215-phone">
   <script defer src="/js/navigation.js?v=20261215-sitemap"></script>
 </head>
@@ -37,44 +39,168 @@
 <p>Let <i>M</i> be a perimeter-minimizing boundary near a closed ball of radius 2<i>R</i> in ℝ⁹. For some <i>R</i> &lt; <i>t</i> &lt; 3<i>R</i>/2, its singular set in the concentric ball of radius <i>t</i> consists of isolated points, finitely many embedded real-analytic curves and finitely many exceptional points.</p>
 <p>A dimensional constant <i>C</i> bounds the combined number of curves and exceptional points. The total length is at most <i>CR</i>, and at most <i>C</i> arcs meet at each exceptional point.</p>
 <p><strong>What remains open?</strong> Isolated points may accumulate only at exceptional points. We have no bound on their total number. We do not know whether exceptional points can occur or whether their tangents are unique.</p>
-    <div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=2">Theorem 1.1 · p. 2 ↗</a><a href="#proof">Proof map ↓</a><a href="r9.html#files">Files and data</a></div></header><section class="proof" id="proof">
-    <div class="proof-title"><h2>Proof map</h2><a href="../files/r9/singular-set-R9.pdf#page=7">Figure 1.5.1 · p. 7</a></div>
-    <p class="hint">Select a step for an explanation and a link to the proof in the paper.</p>
-    <div class="reader">
-    <div class="scroll"><div class="diagram">
-    <img src="../assets/r9/proof-map.svg" alt="Proof diagram for Theorem 1.1. Each box links to a step described below.">
-    <a class="target" aria-label="1. The opening along the axis" title="The opening along the axis" href="#step-1" style="left:2.6429%;top:12.4588%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="2. An isolated point or an arc" title="An isolated point or an arc" href="#step-2" style="left:2.6429%;top:29.7218%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="3. Matching the axes" title="Matching the axes" href="#step-3" style="left:2.6429%;top:46.9849%;width:28.569%;height:11.1375%"></a>
-<a class="target" aria-label="4. The transverse cone" title="The transverse cone" href="#step-4" style="left:35.7034%;top:12.4588%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="5. Two cylindrical models" title="Two cylindrical models" href="#step-5" style="left:35.7034%;top:29.7218%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="6. Separating singular rays" title="Separating singular rays" href="#step-6" style="left:35.7034%;top:46.9849%;width:28.569%;height:11.1375%"></a>
-<a class="target" aria-label="7. The cubic flux" title="The cubic flux" href="#step-7" style="left:68.7639%;top:12.4588%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="8. Decay at infinity" title="Decay at infinity" href="#step-8" style="left:68.7639%;top:29.7218%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="9. Entire limits" title="Entire limits" href="#step-9" style="left:68.7639%;top:46.9849%;width:28.569%;height:11.1375%"></a>
-<a class="target" aria-label="10. The first departure" title="The first departure" href="#step-10" style="left:68.7639%;top:68.146%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="11. Counting points outside the models" title="Counting points outside the models" href="#step-11" style="left:35.7034%;top:68.146%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="12. Arcs at an exceptional point" title="Arcs at an exceptional point" href="#step-12" style="left:2.6429%;top:68.146%;width:28.569%;height:11.1374%"></a>
-<a class="target" aria-label="13. Counting and measuring curves" title="Counting and measuring curves" href="#step-13" style="left:2.6429%;top:85.9659%;width:28.569%;height:11.1375%"></a>
-<a class="target" aria-label="14. The singular set in ℝ⁹" title="The singular set in ℝ⁹" href="#step-14" style="left:43.4823%;top:85.9659%;width:46.072%;height:11.1375%"></a>
-</div></div>
-    <aside class="explanation" aria-label="Proof steps">
-    <div class="controls" hidden><button type="button" data-shift="-1" aria-label="Previous step">←</button><select aria-label="Choose a proof step"><option value="1">1. The opening along the axis</option><option value="2">2. An isolated point or an arc</option><option value="3">3. Matching the axes</option><option value="4">4. The transverse cone</option><option value="5">5. Two cylindrical models</option><option value="6">6. Separating singular rays</option><option value="7">7. The cubic flux</option><option value="8">8. Decay at infinity</option><option value="9">9. Entire limits</option><option value="10">10. The first departure</option><option value="11">11. Counting points outside the models</option><option value="12">12. Arcs at an exceptional point</option><option value="13">13. Counting and measuring curves</option><option value="14">14. The singular set in ℝ⁹</option></select><button type="button" data-shift="1" aria-label="Next step">→</button></div>
-    <div aria-live="polite"><section id="step-1" class="step"><h3>The opening along the axis</h3><p>Take slices perpendicular to the cylinder axis. A scalar opening measures how far a slice is from retaining the singularity. Analytic approximations at successive scales make it possible to test when this opening vanishes.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=16">Proposition 2.2 · p. 16 ↗</a></div></section>
-<section id="step-2" class="step"><h3>An isolated point or an arc</h3><p>If singular heights accumulate, unique continuation forces a whole interval of singular heights. Their locations trace one real-analytic arc.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=3">Theorem 1.2 · p. 3 ↗</a><a href="szekelyhidi.html">The analytic alternative →</a></div></section>
-<section id="step-3" class="step"><h3>Matching the axes</h3><p>Compare the singular directions at two scales. Where the cylindrical description persists, it identifies the axis that a nearby singular point must follow.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=51">Lemma 12.2 · p. 51 ↗</a></div></section>
-<section id="step-4" class="step"><h3>The transverse cone</h3><p>At a singular point away from the vertex of a cone, a further blow-up splits off the radial line. The factor transverse to this line is a minimizing boundary cone in eight dimensions.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=42">Theorem 11.1 · p. 42 ↗</a><a href="cones.html">Minimizing cones in ℝ⁸ →</a></div></section>
-<section id="step-5" class="step"><h3>Two cylindrical models</h3><p>A flat factor would make the point regular. The two remaining transverse factors give C₃,₃ × ℝ and C₂,₄ × ℝ. This describes the further blow-up, and leaves open whether the original cone splits.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=49">§12 · p. 49 ↗</a></div></section>
-<section id="step-6" class="step"><h3>Separating singular rays</h3><p>Distinct singular directions must stay a definite angle apart. Otherwise, a rescaling would produce singular points incompatible with the local cylindrical description.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=49">Lemma 12.1 · p. 49 ↗</a></div></section>
-<section id="step-7" class="step"><h3>The cubic flux</h3><p>A flux identity measures the cubic mode of a perturbation of a cylinder. Its sign controls a mode that linear decay estimates alone do not eliminate.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=60">Lemma 15.1 · p. 60 ↗</a></div></section>
-<section id="step-8" class="step"><h3>Decay at infinity</h3><p>Quantitative decay fixes the cylinder at infinity. It also makes the asymptotic expansion precise enough to distinguish the possible entire limits.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=63">Theorem 15.4 · p. 63 ↗</a></div></section>
-<section id="step-9" class="step"><h3>Entire limits</h3><p>Classify stationary limits at the Simons cylinder. At the other cylinder the proof uses a separate rigidity result for minimizers with a marked singular point.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=54">Theorem 13.2 · p. 54 ↗</a><a href="foliation.html">Classification at infinity →</a></div></section>
-<section id="step-10" class="step"><h3>The first departure</h3><p>Rescale at the first scale where the cylindrical description breaks down. The marked singular point rules out smooth models. In the Simons case the only remaining noncylindrical model is the Halavati–Spolaor connector.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=54">Proposition 13.1 · p. 54 ↗</a></div></section>
-<section id="step-11" class="step"><h3>Counting points outside the models</h3><p>Let ℬ consist of singular points where no tangent is a rotation of any of the four distinguished cones. The counting argument bounds the number of these points in the smaller ball.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=153">Theorem 33.1 · p. 153 ↗</a><a href="exceptional.html">Exceptional points →</a></div></section>
-<section id="step-12" class="step"><h3>Arcs at an exceptional point</h3><p>An exceptional point belongs to ℬ and is a limit of other singular points. The incident arcs give distinct singular rays in a limiting cone, so the separation estimate bounds how many arcs can arrive.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=154">Proposition 34.1 · p. 154 ↗</a><a href="exceptional.html">Exceptional points →</a></div></section>
-<section id="step-13" class="step"><h3>Counting and measuring curves</h3><p>The estimates bound total length. Choosing a radius between R and 3R/2 also controls the number of pieces a sphere cuts out of the curves.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=155">Proposition 34.2 · p. 155 ↗</a></div></section>
-<section id="step-14" class="step"><h3>The singular set in ℝ⁹</h3><p>Combine the arc description, counting estimate and length bound. Isolated points may accumulate only at exceptional points. Whether such exceptional points occur remains open.</p><div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=2">Theorem 1.1 · p. 2 ↗</a></div></section>
-</div></aside></div></section><section class="explain"><h2 id="types">Which points are isolated?</h2>
+    <div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=2">Theorem 1.1 · p. 2 ↗</a><a href="#proof">Proof map ↓</a><a href="r9.html#files">Files and data</a></div></header>
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="../files/r9/singular-set-R9.pdf#page=7">Figure 1.5.1 · p. 7</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
+  </div>
+  <p class="hint">Select a step for an explanation and a link to the paper. Arrows point to the results that use it.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph structure-map" data-map="proof" data-default="step-14" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node" style="grid-area: step-1" href="#step-1">
+          <span class="ref">Prop. 2.2</span>
+          <span class="node-title">The opening along the axis</span>
+        </a>
+        <a class="node" style="grid-area: step-2" href="#step-2">
+          <span class="ref">Theorem 1.2</span>
+          <span class="node-title">An isolated point or an arc</span>
+        </a>
+        <a class="node" style="grid-area: step-3" href="#step-3">
+          <span class="ref">Lemma 12.2</span>
+          <span class="node-title">Matching the axes</span>
+        </a>
+        <a class="node" style="grid-area: step-4" href="#step-4">
+          <span class="ref">Theorem 11.1</span>
+          <span class="node-title">The transverse cone</span>
+        </a>
+        <a class="node" style="grid-area: step-5" href="#step-5">
+          <span class="ref">§12</span>
+          <span class="node-title">Two cylindrical models</span>
+        </a>
+        <a class="node" style="grid-area: step-6" href="#step-6">
+          <span class="ref">Lemma 12.1</span>
+          <span class="node-title">Separating singular rays</span>
+        </a>
+        <a class="node" style="grid-area: step-7" href="#step-7">
+          <span class="ref">Lemma 15.1</span>
+          <span class="node-title">The cubic flux</span>
+        </a>
+        <a class="node" style="grid-area: step-8" href="#step-8">
+          <span class="ref">Theorem 15.4</span>
+          <span class="node-title">Decay at infinity</span>
+        </a>
+        <a class="node" style="grid-area: step-9" href="#step-9">
+          <span class="ref">Theorem 13.2</span>
+          <span class="node-title">Entire limits</span>
+        </a>
+        <a class="node" style="grid-area: step-10" href="#step-10">
+          <span class="ref">Prop. 13.1</span>
+          <span class="node-title">The first departure</span>
+        </a>
+        <a class="node" style="grid-area: step-11" href="#step-11">
+          <span class="ref">Theorem 33.1</span>
+          <span class="node-title">Counting points outside the models</span>
+        </a>
+        <a class="node" style="grid-area: step-12" href="#step-12">
+          <span class="ref">Prop. 34.1</span>
+          <span class="node-title">Arcs at an exceptional point</span>
+        </a>
+        <a class="node" style="grid-area: step-13" href="#step-13">
+          <span class="ref">Prop. 34.2</span>
+          <span class="node-title">Counting and measuring curves</span>
+        </a>
+        <a class="node result" style="grid-area: step-14" href="#step-14">
+          <span class="ref">Theorem 1.1</span>
+          <img class="drawing" src="../assets/projects/singular-set.svg" width="240" height="112" alt="">
+          <span class="node-title">The singular set in ℝ⁹</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="step-1" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 2.2</span><a href="../files/r9/singular-set-R9.pdf#page=16" target="_blank" rel="noopener">Paper p. 16 ↗</a></div>
+          <h2 tabindex="-1">The opening along the axis</h2>
+          <p>Take slices perpendicular to the cylinder axis. A scalar opening measures how far a slice is from retaining the singularity. Analytic approximations at successive scales make it possible to test when this opening vanishes.</p>
+        </article>
+        <article id="step-2" data-uses="step-1">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/r9/singular-set-R9.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">An isolated point or an arc</h2>
+          <p>If singular heights accumulate, unique continuation forces a whole interval of singular heights. Their locations trace one real-analytic arc.</p>
+          <div class="line-links"><a href="szekelyhidi.html">The analytic alternative →</a></div>
+        </article>
+        <article id="step-3" data-uses="step-2">
+          <div class="labelpair"><span class="overline">Lemma 12.2</span><a href="../files/r9/singular-set-R9.pdf#page=51" target="_blank" rel="noopener">Paper p. 51 ↗</a></div>
+          <h2 tabindex="-1">Matching the axes</h2>
+          <p>Compare the singular directions at two scales. Where the cylindrical description persists, it identifies the axis that a nearby singular point must follow.</p>
+        </article>
+        <article id="step-4" data-uses="">
+          <div class="labelpair"><span class="overline">Theorem 11.1</span><a href="../files/r9/singular-set-R9.pdf#page=42" target="_blank" rel="noopener">Paper p. 42 ↗</a></div>
+          <h2 tabindex="-1">The transverse cone</h2>
+          <p>At a singular point away from the vertex of a cone, a further blow-up splits off the radial line. The factor transverse to this line is a minimizing boundary cone in eight dimensions.</p>
+          <div class="line-links"><a href="cones.html">Minimizing cones in ℝ⁸ →</a></div>
+        </article>
+        <article id="step-5" data-uses="step-4">
+          <div class="labelpair"><span class="overline">§12</span><a href="../files/r9/singular-set-R9.pdf#page=49" target="_blank" rel="noopener">Paper p. 49 ↗</a></div>
+          <h2 tabindex="-1">Two cylindrical models</h2>
+          <p>A flat factor would make the point regular. The two remaining transverse factors give C₃,₃ × ℝ and C₂,₄ × ℝ. This describes the further blow-up, and leaves open whether the original cone splits.</p>
+        </article>
+        <article id="step-6" data-uses="step-5">
+          <div class="labelpair"><span class="overline">Lemma 12.1</span><a href="../files/r9/singular-set-R9.pdf#page=49" target="_blank" rel="noopener">Paper p. 49 ↗</a></div>
+          <h2 tabindex="-1">Separating singular rays</h2>
+          <p>Distinct singular directions must stay a definite angle apart. Otherwise, a rescaling would produce singular points incompatible with the local cylindrical description.</p>
+        </article>
+        <article id="step-7" data-uses="">
+          <div class="labelpair"><span class="overline">Lemma 15.1</span><a href="../files/r9/singular-set-R9.pdf#page=60" target="_blank" rel="noopener">Paper p. 60 ↗</a></div>
+          <h2 tabindex="-1">The cubic flux</h2>
+          <p>A flux identity measures the cubic mode of a perturbation of a cylinder. Its sign controls a mode that linear decay estimates alone do not eliminate.</p>
+        </article>
+        <article id="step-8" data-uses="step-7">
+          <div class="labelpair"><span class="overline">Theorem 15.4</span><a href="../files/r9/singular-set-R9.pdf#page=63" target="_blank" rel="noopener">Paper p. 63 ↗</a></div>
+          <h2 tabindex="-1">Decay at infinity</h2>
+          <p>Quantitative decay fixes the cylinder at infinity. It also makes the asymptotic expansion precise enough to distinguish the possible entire limits.</p>
+        </article>
+        <article id="step-9" data-uses="step-8">
+          <div class="labelpair"><span class="overline">Theorem 13.2</span><a href="../files/r9/singular-set-R9.pdf#page=54" target="_blank" rel="noopener">Paper p. 54 ↗</a></div>
+          <h2 tabindex="-1">Entire limits</h2>
+          <p>Classify stationary limits at the Simons cylinder. At the other cylinder the proof uses a separate rigidity result for minimizers with a marked singular point.</p>
+          <div class="line-links"><a href="foliation.html">Classification at infinity →</a></div>
+        </article>
+        <article id="step-10" data-uses="step-9">
+          <div class="labelpair"><span class="overline">Proposition 13.1</span><a href="../files/r9/singular-set-R9.pdf#page=54" target="_blank" rel="noopener">Paper p. 54 ↗</a></div>
+          <h2 tabindex="-1">The first departure</h2>
+          <p>Rescale at the first scale where the cylindrical description breaks down. The marked singular point rules out smooth models. In the Simons case the only remaining noncylindrical model is the Halavati–Spolaor connector.</p>
+        </article>
+        <article id="step-11" data-uses="step-6 step-10">
+          <div class="labelpair"><span class="overline">Theorem 33.1</span><a href="../files/r9/singular-set-R9.pdf#page=153" target="_blank" rel="noopener">Paper p. 153 ↗</a></div>
+          <h2 tabindex="-1">Counting points outside the models</h2>
+          <p>Let ℬ consist of singular points where no tangent is a rotation of any of the four distinguished cones. The counting argument bounds the number of these points in the smaller ball.</p>
+          <div class="line-links"><a href="exceptional.html">Exceptional points →</a></div>
+        </article>
+        <article id="step-12" data-uses="step-3 step-10">
+          <div class="labelpair"><span class="overline">Proposition 34.1</span><a href="../files/r9/singular-set-R9.pdf#page=154" target="_blank" rel="noopener">Paper p. 154 ↗</a></div>
+          <h2 tabindex="-1">Arcs at an exceptional point</h2>
+          <p>An exceptional point belongs to ℬ and is a limit of other singular points. The incident arcs give distinct singular rays in a limiting cone, so the separation estimate bounds how many arcs can arrive.</p>
+          <div class="line-links"><a href="exceptional.html">Exceptional points →</a></div>
+        </article>
+        <article id="step-13" data-uses="step-12">
+          <div class="labelpair"><span class="overline">Proposition 34.2</span><a href="../files/r9/singular-set-R9.pdf#page=155" target="_blank" rel="noopener">Paper p. 155 ↗</a></div>
+          <h2 tabindex="-1">Counting and measuring curves</h2>
+          <p>The estimates bound total length. Choosing a radius between R and 3R/2 also controls the number of pieces a sphere cuts out of the curves.</p>
+        </article>
+        <article id="step-14" data-uses="step-10 step-11 step-13">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/r9/singular-set-R9.pdf#page=2" target="_blank" rel="noopener">Paper p. 2 ↗</a></div>
+          <h2 tabindex="-1">The singular set in ℝ⁹</h2>
+          <p>Combine the arc description, counting estimate and length bound. Isolated points may accumulate only at exceptional points. Whether such exceptional points occur remains open.</p>
+        </article>
+        <div class="step-controls" hidden>
+          <button type="button" data-shift="-1">← Previous step</button>
+          <button type="button" data-shift="1">Next step →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+</section>
+<section class="explain"><h2 id="types">Which points are isolated?</h2>
 <dl><dt>Strongly isolated</dt><dd>A tangent cone smooth away from its vertex forces isolation and uniqueness of the tangent. The cones <i>C</i><sub>3,4</sub> and <i>C</i><sub>2,5</sub> are two such models.</dd>
 <dt>Cylindrical</dt><dd>An entire line can be singular in the tangent cone even if the point is isolated on the hypersurface. At <a href="szekelyhidi.html">either of the two cylinders</a>, accumulation instead gives a single real-analytic arc.</dd>
 <dt>Outside the four models</dt><dd>Theorem 33.1 bounds the number of singular points with none of the four distinguished tangents. These form the set ℬ. Its isolated members may include other smooth links. The proof also leaves open an isolated point whose tangents all have singular rays but no line factor.</dd>
