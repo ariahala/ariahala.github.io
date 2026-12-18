@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Separation between nearby graphical sheets</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g fill="currentColor" fill-opacity=".09">
+    <path d="M20 31C48 31 73 54 102 54S154 38 184 38L218 16C188 16 165 32 136 32S82 9 54 9Z"/>
+    <path d="M20 100C48 100 73 85 102 85S154 101 184 101L218 79C188 79 165 63 136 63S82 78 54 78Z"/>
+  </g>
+  <g opacity=".45" stroke-width="1">
+    <path d="M37 20C65 20 90 43 119 43S171 27 201 27M37 89C65 89 90 74 119 74S171 90 201 90"/>
+    <path d="M40.6 34.6l34-22M60.6 42.5l34-22M81 50.4l34-22M102 54l34-22M123 51.5l34-22M142.3 46l34-22M162.5 40.5l34-22"/>
+    <path d="M40.6 97.7l34-22M60.6 92.5l34-22M81 87.3l34-22M102 85l34-22M123 87.5l34-22M142.3 93l34-22M162.5 98.5l34-22"/>
+  </g>
+  <g class="mark">
+    <path d="M102 54V85M96 54h12M96 85h12" stroke-width="2.2"/>
+    <text x="88" y="69" font-family="Georgia,serif" font-size="17" font-style="italic" fill="currentColor" stroke="none">s</text>
+  </g>
+</svg>

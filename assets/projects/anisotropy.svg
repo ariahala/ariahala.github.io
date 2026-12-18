@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+  <title>Surface normals on a stretched catenoid</title>
+  <style>
+    svg { color: #214f7e; }
+    .normal { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .normal { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="meridian" d="M130-72C78-48 62-24 62 0S78 48 130 72"/>
+    <g id="mesh">
+      <use href="#meridian" transform="matrix(.966 .052 0 1 0 0)"/>
+      <use href="#meridian" transform="matrix(.866 .1 0 1 0 0)"/>
+      <use href="#meridian" transform="matrix(.707 .141 0 1 0 0)"/>
+      <use href="#meridian" transform="matrix(.5 .173 0 1 0 0)"/>
+      <use href="#meridian" transform="matrix(.259 .193 0 1 0 0)"/>
+    </g>
+    <g id="normal" class="normal" stroke-width="2.6">
+      <circle r="3.6" fill="currentColor" stroke="none"/>
+      <path d="M0 0H44M35-5 44 0 35 5"/>
+    </g>
+  </defs>
+  <g transform="translate(180 108) rotate(-8)">
+    <path d="M0-106V106" opacity=".45" stroke-dasharray="3 5"/>
+    <path d="M-130-72a130 26 0 0 1 260 0C78-48 62-24 62 0S78 48 130 72a130 26 0 0 1-260 0C-78 48-62 24-62 0S-78-48-130-72Z" fill="currentColor" fill-opacity=".08"/>
+    <ellipse cy="-72" rx="130" ry="26" fill="currentColor" fill-opacity=".09"/>
+    <path d="M-130 72a130 26 0 0 1 260 0" opacity=".5" stroke-dasharray="3 4" stroke-width="1.1"/>
+    <g stroke-width="1" opacity=".6">
+      <use href="#mesh"/>
+      <use href="#mesh" transform="scale(-1 1)"/>
+      <path d="M0-46V98"/>
+      <path d="M-107-60a107 21.4 0 0 0 214 0M-89-48a89 17.8 0 0 0 178 0M-77-36a77 15.4 0 0 0 154 0M-68-24a68 13.6 0 0 0 136 0M-63.5-12a63.5 12.7 0 0 0 127 0M-62 0a62 12.4 0 0 0 124 0M-63.5 12a63.5 12.7 0 0 0 127 0M-68 24a68 13.6 0 0 0 136 0M-77 36a77 15.4 0 0 0 154 0M-89 48a89 17.8 0 0 0 178 0M-107 60a107 21.4 0 0 0 214 0"/>
+    </g>
+    <use href="#normal" transform="translate(-89 -48) rotate(130)"/>
+    <use href="#normal" transform="translate(62 0)"/>
+    <use href="#normal" transform="translate(-77 36) rotate(219)"/>
+  </g>
+</svg>

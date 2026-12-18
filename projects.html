@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="/js/theme.js?v=20261015-toggle"></script>
-    <meta name="description" content="Three joint projects on singularities of minimal surfaces, with illustrated proof maps, papers and notes on the use of AI.">
+    <meta name="description" content="Aria Halavati’s research on cylindrical singularities and anisotropic minimal surfaces, with papers, illustrated proof maps and an interactive model.">
     <title>Projects · Aria Halavati</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
     <link rel="stylesheet" href="/css/style.css?v=20261002-fix">
     <link rel="stylesheet" href="/css/minimal-surfaces.css?v=20261215-phone">
-    <link rel="stylesheet" href="/css/navigation.css?v=20261215-phone">
+    <link rel="stylesheet" href="/css/navigation.css?v=20261218-topics">
     <link rel="stylesheet" href="/css/resources.css?v=20261015-theme-fix">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" title="Aria Halavati" href="/atom.xml">
-    <script src="/js/navigation.js?v=20261215-sitemap" defer></script>
+    <script src="/js/navigation.js?v=20261218-topics" defer></script>
     <link rel="stylesheet" href="/css/theme.css?v=20261015-toggle">
-    <link rel="stylesheet" href="/css/projects.css?v=20261215">
+    <link rel="stylesheet" href="/css/projects.css?v=20261218">
   </head>
   <body class="resources-landing project-site">
     <nav class="nav-main" aria-label="Main navigation">
@@ -40,64 +40,115 @@
     </nav>
     <div class="container content">
       <main id="main-content">
-        <!-- The index and diagrams follow Luca Spolaor’s illustrated project index. -->
         <h1>Projects</h1>
-        <p class="lede">When do the singularities of a minimal surface lie on a curve? Can isolated singularities accumulate?</p>
+        <details class="project-group" id="cylindrical-singularities">
+          <summary>
+            <h2>Cylindrical singularities</h2>
+            <span class="question">When do the singularities of a minimal surface lie on a curve? Can isolated singularities accumulate?</span>
+            <span class="paper-count">3 papers &amp; proof maps</span>
+            <img src="/assets/projects/cylinder.svg" width="360" height="216" alt="">
+          </summary>
 
-        <article id="r9">
-          <a class="illustration" href="/projects/r9.html">
-            <img src="/assets/projects/singular-set.svg" width="240" height="112" alt="Analytic arcs and isolated points inside a ball.">
-          </a>
-          <div>
-            <p class="eyebrow">Research draft · December 2026</p>
-            <h2><a href="/projects/r9.html">The singular set of an area minimizing hypersurface in nine dimensions</a></h2>
-            <p class="authors">Aria Halavati · Zachary Lihn · Luca Spolaor</p>
-            <p>The draft describes the singular set in ℝ⁹ in terms of isolated points, real-analytic curves and a locally finite set of exceptional points.</p>
-            <p class="review">We used Astra 6.3 extensively to draft the paper. The proofs await independent review. <a href="/projects/r9.html#ai-disclosure">AI disclosure</a></p>
-            <p class="links">
-              <a href="/projects/r9.html">Project &amp; proof maps →</a>
-              <a href="/files/r9/singular-set-R9.pdf">PDF</a>
-              <a href="https://github.com/ariahala/Minimizing-hypersurfaces-in-R9">GitHub</a>
-              <a href="/projects/r9.html#files">Files</a>
-            </p>
-          </div>
-        </article>
+          <!-- The singularity entries and diagrams follow Luca Spolaor’s illustrated project index. -->
+          <article id="r9">
+            <a class="illustration" href="/projects/r9.html">
+              <img src="/assets/projects/singular-set.svg" width="240" height="112" alt="Analytic arcs and isolated points inside a ball.">
+            </a>
+            <div>
+              <p class="eyebrow">Research draft · December 2026</p>
+              <h3><a href="/projects/r9.html">The singular set of an area minimizing hypersurface in nine dimensions</a></h3>
+              <p class="authors">Aria Halavati · Zachary Lihn · Luca Spolaor</p>
+              <p>The draft describes the singular set in ℝ⁹ in terms of isolated points, real-analytic curves and a locally finite set of exceptional points.</p>
+              <p class="review">We used Astra 6.3 extensively to draft the paper. The proofs await independent review. <a href="/projects/r9.html#ai-disclosure">AI disclosure</a></p>
+              <p class="links">
+                <a href="/projects/r9.html">Project &amp; proof maps →</a>
+                <a href="/files/r9/singular-set-R9.pdf">PDF</a>
+                <a href="https://github.com/ariahala/Minimizing-hypersurfaces-in-R9">GitHub</a>
+                <a href="/projects/r9.html#files">Files</a>
+              </p>
+            </div>
+          </article>
 
-        <article id="halavati-spolaor-analyticity">
-          <a class="illustration" href="/projects/analyticity.html">
-            <img src="/assets/projects/stratum.svg" width="240" height="112" alt="Tangent cones varying along a smooth singular curve.">
-          </a>
-          <div>
-            <p class="eyebrow">Preprint · December 2026</p>
-            <h2><a href="/projects/analyticity.html">Higher regularity and analyticity of C<sup>1,α</sup> singular strata</a></h2>
-            <p class="authors">Aria Halavati · Luca Spolaor</p>
-            <p>How smoothly can a tangent cylinder vary along a singular set? Under Simon’s hypotheses, both the singular graph and its tangent cylinders are real analytic.</p>
-            <p class="links">
-              <a href="/projects/analyticity.html">Project &amp; proof map →</a>
-              <a href="/projects/analyticity-lean.html">Lean proof map</a>
-              <a href="/files/papers/analyticity.pdf">PDF</a>
-              <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/tree/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548">Lean 4</a>
-              <a href="https://arxiv.org/abs/2612.20558">arXiv</a>
-            </p>
-          </div>
-        </article>
+          <article id="halavati-spolaor-analyticity">
+            <a class="illustration" href="/projects/analyticity.html">
+              <img src="/assets/projects/stratum.svg" width="240" height="112" alt="Tangent cones varying along a smooth singular curve.">
+            </a>
+            <div>
+              <p class="eyebrow">Preprint · December 2026</p>
+              <h3><a href="/projects/analyticity.html">Higher regularity and analyticity of C<sup>1,α</sup> singular strata</a></h3>
+              <p class="authors">Aria Halavati · Luca Spolaor</p>
+              <p>How smoothly can a tangent cylinder vary along a singular set? Under Simon’s hypotheses, both the singular graph and its tangent cylinders are real analytic.</p>
+              <p class="links">
+                <a href="/projects/analyticity.html">Project &amp; proof map →</a>
+                <a href="/projects/analyticity-lean.html">Lean proof map</a>
+                <a href="/files/papers/analyticity.pdf">PDF</a>
+                <a href="https://github.com/ariahala/analytic-cylinderical-singular-set/tree/c6143a4b3d3a3aeaed42ddca23126f7ca52ad548">Lean 4</a>
+                <a href="https://arxiv.org/abs/2612.20558">arXiv</a>
+              </p>
+            </div>
+          </article>
 
-        <article id="halavati-spolaor-cylindrical">
-          <a class="illustration" href="/projects/cylindrical.html">
-            <img src="/assets/projects/accumulation.svg" width="240" height="112" alt="Isolated conical singularities at successively smaller distances from the origin.">
-          </a>
-          <div>
-            <p class="eyebrow">Preprint · October 2026</p>
-            <h2><a href="/projects/cylindrical.html">On cylindrical singularities of minimal hypersurfaces</a></h2>
-            <p class="authors">Aria Halavati · Luca Spolaor</p>
-            <p>We construct a minimal hypersurface whose isolated singularities accumulate at a cylindrical singularity. The ambient metric is smooth and conformally Euclidean.</p>
-            <p class="links">
-              <a href="/projects/cylindrical.html">Project &amp; proof map →</a>
-              <a href="/files/papers/Cylindrical-singularities.pdf">PDF</a>
-              <a href="https://arxiv.org/abs/2610.10754">arXiv</a>
-            </p>
-          </div>
-        </article>
+          <article id="halavati-spolaor-cylindrical">
+            <a class="illustration" href="/projects/cylindrical.html">
+              <img src="/assets/projects/accumulation.svg" width="240" height="112" alt="Isolated conical singularities at successively smaller distances from the origin.">
+            </a>
+            <div>
+              <p class="eyebrow">Preprint · October 2026</p>
+              <h3><a href="/projects/cylindrical.html">On cylindrical singularities of minimal hypersurfaces</a></h3>
+              <p class="authors">Aria Halavati · Luca Spolaor</p>
+              <p>We construct a minimal hypersurface whose isolated singularities accumulate at a cylindrical singularity. The ambient metric is smooth and conformally Euclidean.</p>
+              <p class="links">
+                <a href="/projects/cylindrical.html">Project &amp; proof map →</a>
+                <a href="/files/papers/Cylindrical-singularities.pdf">PDF</a>
+                <a href="https://arxiv.org/abs/2610.10754">arXiv</a>
+              </p>
+            </div>
+          </article>
+        </details>
+
+        <details class="project-group" id="anisotropic-minimal-surfaces">
+          <summary>
+            <h2>Anisotropic minimal surfaces</h2>
+            <span class="question">When surface energy depends on direction, can we control the genus of minimal surfaces? How are their tangent planes distributed?</span>
+            <span class="paper-count">2 papers &amp; proof maps</span>
+            <img src="/assets/projects/anisotropy.svg" width="360" height="216" alt="">
+          </summary>
+
+          <article id="anisotropic-weyl">
+            <a class="illustration" href="/projects/anisotropic-weyl.html">
+              <img src="/assets/projects/weyl-planes.svg" width="240" height="112" alt="Tangent planes at three points on a curved surface.">
+            </a>
+            <div>
+              <p class="eyebrow">Preprint · October 2026</p>
+              <h3><a href="/projects/anisotropic-weyl.html">The anisotropic Weyl law and Grassmannian equidistribution</a></h3>
+              <p class="authors">Antonio De Rosa · Aria Halavati</p>
+              <p>We prove an anisotropic Weyl law and use it to construct hypersurfaces that become equidistributed in both position and tangent plane. The ambient metric stays fixed.</p>
+              <p class="links">
+                <a href="/projects/anisotropic-weyl.html">Project &amp; proof map →</a>
+                <a href="/files/papers/Anisotropic-Weyl.pdf">PDF</a>
+                <a href="https://arxiv.org/abs/2610.18599">arXiv</a>
+                <a href="/cube-to-slab.html">Cube-to-slab model</a>
+              </p>
+            </div>
+          </article>
+
+          <article id="anisotropic-genus">
+            <a class="illustration" href="/projects/anisotropic-genus.html">
+              <img src="/assets/projects/genus-loops.svg" width="240" height="112" alt="A meridian and a longitude meeting at a single point on a torus.">
+            </a>
+            <div>
+              <p class="eyebrow">Preprint · June 2026</p>
+              <h3><a href="/projects/anisotropic-genus.html">Min-Max construction of anisotropic minimal surfaces with genus bound</a></h3>
+              <p class="authors">Antonio De Rosa · Aria Halavati · Ling Wang</p>
+              <p>We extend the Meeks–Simon–Yau theorem to anisotropic energies. Under either of two conditions on the energy, we obtain a sharp genus bound for the Simon–Smith min–max construction in closed three-manifolds.</p>
+              <p class="links">
+                <a href="/projects/anisotropic-genus.html">Project &amp; proof map →</a>
+                <a href="/files/papers/anisotropic_Meeks_Simon_Yau.pdf">PDF</a>
+                <a href="https://arxiv.org/abs/2606.30098">arXiv</a>
+              </p>
+            </div>
+          </article>
+        </details>
       </main>
     </div>
   </body>

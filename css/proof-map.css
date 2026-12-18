@@ -83,6 +83,21 @@
     "gluing correction metric"
     "theorem-1-1 theorem-1-1 theorem-1-1";
 }
+.weyl-map {
+  grid-template-areas:
+    "lower slabs replacements"
+    "weyl-law weyl-law realization"
+    "averages collections derivatives"
+    "equidistribution equidistribution equidistribution";
+}
+.genus-map {
+  grid-template-areas:
+    "disks isotopy sequence"
+    "replacements replacements sequence"
+    "regularity regularity removability"
+    "smooth smooth smooth"
+    "lifting theorem-2-6 theorem-2-6";
+}
 .analyticity {
   grid-template-areas:
     "links simon estimates"
@@ -289,6 +304,24 @@ body:has(dialog[open]) { overflow: hidden; }
       "axial comparison"
       "correction gluing"
       "metric theorem-1-1";
+  }
+  .weyl-map {
+    grid-template-areas:
+      "lower slabs"
+      "weyl-law replacements"
+      "averages realization"
+      "averages derivatives"
+      "collections collections"
+      "equidistribution equidistribution";
+  }
+  .genus-map {
+    grid-template-areas:
+      "disks sequence"
+      "isotopy sequence"
+      "replacements replacements"
+      "regularity removability"
+      "smooth smooth"
+      "lifting theorem-2-6";
   }
   .proof .toolbar { justify-content: space-between; font-size: .92rem; }
   .toolbar > a { font-size: .76rem; text-align: center; }

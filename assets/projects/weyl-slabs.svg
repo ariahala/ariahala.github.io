@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Scaling a planar filling and translating the two halves into a slab</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+    .filling { fill: currentColor; fill-opacity: .18; }
+  </style>
+  <defs>
+    <g id="left">
+      <path class="filling" d="M0 36C14 12 23 14 40 40V80H0Z" stroke="none"/>
+      <path d="M0 36C14 12 23 14 40 40" stroke-width="2.7"/>
+      <path d="M40 0H0V80H40"/>
+    </g>
+    <g id="right">
+      <path class="filling" d="M0 40C17 66 26 68 40 44V80H0Z" stroke="none"/>
+      <path d="M0 40C17 66 26 68 40 44" stroke-width="2.7"/>
+      <path d="M0 0H40V80H0"/>
+    </g>
+    <path id="arrow" d="M0 0h18m-5-5 5 5-5 5"/>
+  </defs>
+  <use href="#left" x="9" y="16"/>
+  <use href="#right" x="49" y="16"/>
+  <path class="mark" d="M49 10V102" stroke-dasharray="3 4" stroke-width="2"/>
+  <use href="#arrow" x="97" y="56"/>
+  <g stroke-width="2.5">
+    <use href="#left" transform="translate(124 46) scale(.5)"/>
+    <use href="#right" transform="translate(151 26) scale(.5)"/>
+    <use href="#right" transform="translate(207 16) scale(.5)"/>
+    <use href="#left" transform="translate(207 56) scale(.5)"/>
+  </g>
+  <path class="mark" d="M144 46V86M151 26V66" stroke-dasharray="3 3"/>
+  <use href="#arrow" x="180" y="56"/>
+  <path d="M207 16V56M227 56V96"/>
+  <path class="mark" d="M207 56H227" stroke-width="2.5"/>
+</svg>

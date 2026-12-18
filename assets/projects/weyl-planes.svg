@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Tangent planes at three points on a curved surface</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; fill: currentColor; fill-opacity: .18; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="section" d="M24 66C88-29 152 141 216 46"/>
+    <path id="ruling" d="M-8 20 8-20"/>
+  </defs>
+  <path d="M16 86C80-9 144 161 208 66l16-40C160 121 96-49 32 46Z" fill="currentColor" fill-opacity=".08"/>
+  <g stroke-width="1" opacity=".58">
+    <use href="#section" x="-4" y="10"/>
+    <use href="#section"/>
+    <use href="#section" x="4" y="-10"/>
+    <use href="#ruling" x="40" y="47.5"/>
+    <use href="#ruling" x="56" y="38.1"/>
+    <use href="#ruling" x="72" y="36.2"/>
+    <use href="#ruling" x="88" y="39.7"/>
+    <use href="#ruling" x="104" y="46.9"/>
+    <use href="#ruling" x="120" y="56"/>
+    <use href="#ruling" x="136" y="65.1"/>
+    <use href="#ruling" x="152" y="72.3"/>
+    <use href="#ruling" x="168" y="75.8"/>
+    <use href="#ruling" x="184" y="73.9"/>
+    <use href="#ruling" x="200" y="64.5"/>
+  </g>
+  <g class="mark">
+    <path d="M10 92.8l38-32.6 22-55-38 32.6Z"/>
+    <path d="M90 72.4l38 22.2 22-55-38-22.2Z"/>
+    <path d="M154 107.7l38-12.6 22-55-38 12.6Z"/>
+    <g fill-opacity="1" stroke="none">
+      <circle cx="40" cy="47.5" r="3.3"/>
+      <circle cx="120" cy="56" r="3.3"/>
+      <circle cx="184" cy="73.9" r="3.3"/>
+    </g>
+  </g>
+</svg>

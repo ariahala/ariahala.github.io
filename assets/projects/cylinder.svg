@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+  <title>Conical sections along the axis of a cylindrical tangent cone</title>
+  <style>
+    svg { color: #214f7e; }
+    .axis { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .axis { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="rim" d="M-44.1-62.4a45 13 0 0 0 88.2 0M-44.1 62.4a45 13 0 1 0 88.2 0"/>
+    <g id="rulings">
+      <path d="M-41-59.7 0 0-41 70.4M-34-56.5 0 0-34 73.5M-24-54 0 0-24 76M-12-52.5 0 0-12 77.5"/>
+    </g>
+    <g id="section">
+      <path d="M-44.1-62.4 44.1 62.4a45 13 0 1 1-88.2 0L44.1-62.4a45 13 0 1 0-88.2 0Z" fill="currentColor" fill-opacity=".08"/>
+      <ellipse cy="-65" rx="45" ry="13" fill="currentColor" fill-opacity=".1"/>
+      <path d="M-44.1 62.4a45 13 0 0 1 88.2 0" opacity=".55" stroke-dasharray="3 4" stroke-width="1.1"/>
+      <g stroke-width="1" opacity=".58">
+        <use href="#rim" transform="scale(.86)"/>
+        <use href="#rim" transform="scale(.72)"/>
+        <use href="#rim" transform="scale(.58)"/>
+        <use href="#rim" transform="scale(.44)"/>
+        <use href="#rim" transform="scale(.3)"/>
+        <use href="#rulings"/>
+        <use href="#rulings" transform="scale(-1 1)"/>
+        <path d="M0-52V78"/>
+      </g>
+      <circle class="axis" r="4.5" fill="currentColor" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M14 139 346 77" stroke-dasharray="3 5" opacity=".55"/>
+  <path class="axis" d="M35 135 325 81" stroke-width="2.6"/>
+  <use href="#section" transform="translate(68 129)"/>
+  <use href="#section" transform="translate(180 108)"/>
+  <use href="#section" transform="translate(292 87)"/>
+</svg>

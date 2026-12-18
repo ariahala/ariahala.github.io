@@ -7,6 +7,7 @@
   const tab = nav.querySelector('a[href="/projects.html"]').parentElement;
   tab.className = 'nav-projects';
   const sitemap = `
+    <a class="project-topic" href="/projects.html#cylindrical-singularities">Cylindrical singularities <span aria-hidden="true">→</span></a>
     <div class="project-tree">
       <div>
         <a class="project-root" href="/projects/r9.html">
@@ -42,12 +43,39 @@
       <div>
         <a class="project-root" href="/projects/cylindrical.html">
           <img src="/assets/projects/accumulation.svg" alt="" width="120" height="56">
-          Cylindrical singularities
+          Accumulating singularities
         </a>
         <ul>
           <li><a href="/projects/cylindrical.html#connector">The connector</a></li>
           <li><a href="/projects/cylindrical.html#end">Control near the spine</a></li>
           <li><a href="/projects/cylindrical.html#gluing">Gluing at smaller scales</a></li>
+        </ul>
+      </div>
+    </div>
+    <a class="project-topic" href="/projects.html#anisotropic-minimal-surfaces">Anisotropic minimal surfaces <span aria-hidden="true">→</span></a>
+    <div class="project-tree">
+      <div>
+        <a class="project-root" href="/projects/anisotropic-weyl.html">
+          <img src="/assets/projects/weyl-planes.svg" alt="" width="120" height="56">
+          The anisotropic Weyl law
+        </a>
+        <ul>
+          <li><a href="/projects/anisotropic-weyl.html#weyl-law">The Weyl law</a></li>
+          <li><a href="/projects/anisotropic-weyl.html#realization">Smooth realization</a></li>
+          <li><a href="/projects/anisotropic-weyl.html#equidistribution">Grassmannian equidistribution</a></li>
+          <li><a href="/cube-to-slab.html">Cube-to-slab model</a></li>
+        </ul>
+      </div>
+      <div>
+        <a class="project-root" href="/projects/anisotropic-genus.html">
+          <img src="/assets/projects/genus-loops.svg" alt="" width="120" height="56">
+          Min–max with genus bound
+        </a>
+        <ul>
+          <li><a href="/projects/anisotropic-genus.html#replacements">Replacements in annuli</a></li>
+          <li><a href="/projects/anisotropic-genus.html#removability">Removing the last singularity</a></li>
+          <li><a href="/projects/anisotropic-genus.html#lifting">Lifting closed curves</a></li>
+          <li><a href="/projects/anisotropic-genus.html#theorem-2-6">Optimal genus bound</a></li>
         </ul>
       </div>
     </div>`;
@@ -63,10 +91,39 @@
   const resources = nav.querySelector('.resource-menu');
   const group = resources.closest('.nav-resources');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  const intro = document.querySelector('.project-site .lede');
-  if (intro) {
-    intro.insertAdjacentHTML('afterend', `<details class="inline-sitemap">
+  const indexTitle = document.querySelector('.project-site h1');
+  if (indexTitle) {
+    indexTitle.insertAdjacentHTML('afterend', `<details class="inline-sitemap">
       <summary>Project sitemap</summary>${sitemap}</details>`);
+
+    // Both topic links and existing paper bookmarks should open their group.
+    function revealGroup() {
+      const target = document.getElementById(location.hash.slice(1));
+      const group = target?.closest('.project-group');
+      if (group && !group.open) {
+        group.open = true;
+        target.scrollIntoView();
+      }
+    }
+    revealGroup();
+    window.addEventListener('hashchange', revealGroup);
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a.project-topic');
+      if (link && link.hash === location.hash) revealGroup();
+    });
+  }
+
+  // On phones, keep the five papers in view and let readers unfold their links.
+  for (const root of document.querySelectorAll('.project-tree .project-root')) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'branch-toggle';
+    toggle.setAttribute('aria-label', 'Links for ' + root.textContent.trim());
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    root.after(toggle);
   }
 
   // On individual Lean steps, identify the map that contains the selection.
@@ -91,6 +148,7 @@
     markLocation();
     const panel = projects.querySelector('.project-panel');
     const current = panel.querySelector('[aria-current]');
+    current?.closest('.project-tree > div')?.querySelector('.branch-toggle').setAttribute('aria-expanded', 'true');
     panel.scrollTop = 0;
     if (current && current.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom) {
       panel.scrollTop = current.getBoundingClientRect().top -

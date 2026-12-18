@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>A local replacement between two concentric spheres</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g transform="translate(120 54) rotate(-5)">
+    <g stroke-dasharray="3 4" opacity=".55" stroke-width="1.2">
+      <circle r="49"/>
+      <circle r="24"/>
+    </g>
+    <path d="M-89-16.3Q0-41.7 89-16.3V41.7Q0 16.3-89 41.7Z" fill="currentColor" fill-opacity=".08"/>
+    <g opacity=".43" stroke-width="1">
+      <path d="M-89-1.8Q0-27.2 89-1.8M-89 12.7Q0-12.7 89 12.7M-89 27.2Q0 1.8 89 27.2"/>
+      <path d="M-71-21v58M-53-24.5v58M-35-27v58M-17-28.5v58M0-29v58M17-28.5v58M35-27v58M53-24.5v58M71-21v58"/>
+    </g>
+    <path class="mark" fill="currentColor" fill-opacity=".15" fill-rule="evenodd" stroke-width="2"
+      d="M-49 3.8C-49-8.1-27-21.6 0-21.6S49-8.1 49 3.8 27 21.6 0 21.6-49 15.7-49 3.8Z
+         M-24 .9C-24-4.9-13.3-10.6 0-10.6S24-4.9 24 .9 13.3 10.6 0 10.6-24 6.7-24 .9Z"/>
+    <circle r="2.8" fill="currentColor" stroke="none"/>
+  </g>
+</svg>
