@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A subproject of Vortex stability. An illustrated proof map of Aria Halavati’s weighted Poincaré and elliptic inequalities and their application to Hodge decomposition.">
+  <meta name="author" content="Aria Halavati">
+  <meta name="referrer" content="no-referrer">
+  <title>New weighted inequalities on two-manifolds · Vortex stability · Aria Halavati</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/vortex-stability/weighted-inequalities.html">
+  <link rel="icon" href="/assets/r9/sign.svg" type="image/svg+xml">
+  <script src="/js/theme.js?v=20261015-toggle"></script>
+  <link rel="stylesheet" href="/css/r9.css">
+  <link rel="stylesheet" href="/css/preprints.css">
+  <link rel="stylesheet" href="/css/proof-map.css?v=20261218-weighted">
+  <script defer src="/js/proof-map.js?v=3"></script>
+  <link rel="stylesheet" href="/css/navigation.css?v=20261218-weighted">
+  <script defer src="/js/navigation.js?v=20261218-weighted"></script>
+</head>
+<body class="joint preprint">
+    <nav class="nav-main" aria-label="Main navigation">
+      <ul>
+        <li class="hvr-underline-reveal"><a href="/talks.html">Talks</a></li>
+        <li class="hvr-underline-reveal"><a href="/papers.html">Papers</a></li>
+        <li class="logo"><a class="hvr-ripple-out" href="/" aria-label="Aria Halavati home">A</a></li>
+        <li class="nav-resources">
+          <a href="/resources.html">Resources</a>
+          <details class="resource-menu">
+            <summary aria-label="Resources submenu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+            <ul class="resource-dropdown">
+              <li><a href="/geometric-measure-theory.html">Geometric Measure Theory</a></li>
+              <li><a href="/ginzburg-landau.html">Ginzburg Landau</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
+      </ul>
+    </nav>
+<main>
+<nav class="project-path" aria-label="Breadcrumb">
+  <div class="trail">
+    <a href="/projects.html">Projects</a>
+    <a href="/projects.html#diffuse-approximations">Diffuse approximations</a>
+    <a href="/projects/vortex-stability.html">Vortex stability</a>
+    <span aria-current="page">Weighted inequalities</span>
+  </div>
+</nav>
+
+<div class="paper-title">
+  <p class="eyebrow">Rend. Sem. Mat. Univ. Padova · Online First 2026</p>
+  <h1>New weighted inequalities on two-manifolds</h1>
+  <p class="authors"><span>Aria Halavati</span></p>
+  <p class="line-links">
+    <a href="/files/papers/inequalities.pdf">Paper (PDF)</a>
+    <a href="https://ems.press/journals/rsmup/articles/14299943">Journal</a>
+    <a href="https://arxiv.org/abs/2310.04868">arXiv:2310.04868</a>
+    <a href="https://cvgmt.sns.it/paper/6236/">cvGMT</a>
+  </p>
+</div>
+
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="/files/papers/inequalities.pdf#page=5">Main results · pp. 5–6</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
+  </div>
+  <p class="hint">Select a step for an explanation and a link to the paper. Arrows point to the results that use it.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph weighted-map" data-map="proof" data-default="comparison" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node" style="grid-area: admissible" href="#admissible">
+          <span class="ref">Definition 2.1</span>
+          <img class="drawing" src="/assets/projects/weighted-distance.svg" width="240" height="112" alt="Paths on a surface joining a point to three zeros of a weight">
+          <span class="node-title">Weights with several zeros</span>
+        </a>
+        <a class="node" style="grid-area: poincare" href="#poincare">
+          <span class="ref">Theorem 1.1</span>
+          <img class="drawing" src="/assets/projects/weighted-poincare.svg" width="240" height="112" alt="The radial weight |x|² vanishing at the origin">
+          <span class="node-title">Weighted Poincaré inequality</span>
+        </a>
+        <a class="node" style="grid-area: cancellation" href="#cancellation">
+          <span class="ref">Lemma 2.2</span>
+          <span class="node-title">Cancellation in two dimensions</span>
+        </a>
+        <a class="node" style="grid-area: homogeneous" href="#homogeneous">
+          <span class="ref">Theorem 1.2</span>
+          <span class="node-title">A first elliptic estimate</span>
+        </a>
+        <a class="node" style="grid-area: epsilon" href="#epsilon">
+          <span class="ref">Eq. (2.9)</span>
+          <span class="node-title">An extra power of ω</span>
+        </a>
+        <a class="node" style="grid-area: potentials" href="#potentials">
+          <span class="ref">Eq. (2.12)</span>
+          <img class="drawing" src="/assets/projects/weighted-hodge.svg" width="240" height="112" alt="A spiral field split into a rotated gradient and a gradient">
+          <span class="node-title">Two Hodge decompositions</span>
+        </a>
+        <a class="node" style="grid-area: elliptic" href="#elliptic">
+          <span class="ref">Theorem 1.3</span>
+          <span class="node-title">The weighted gradient estimate</span>
+        </a>
+        <a class="node result" style="grid-area: comparison" href="#comparison">
+          <span class="ref">Corollary 1.4</span>
+          <span class="node-title">Comparing the Hodge potentials</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="admissible" data-uses="">
+          <div class="labelpair"><span class="overline">Definition 2.1</span><a href="/files/papers/inequalities.pdf#page=6" target="_blank" rel="noopener">Paper p. 6 ↗</a></div>
+          <h2 tabindex="-1">Weights with several zeros</h2>
+          <p>In the plane, multiply positive powers of the distances to finitely many points. On a surface, Green’s functions give weights comparable to these products.</p>
+          <p>The weak equation Δ(ω²) = 4|∇ω|² − 2κω² makes sense even at the zeros. For the weights used in vortex stability, κ = 0.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=4" target="_blank" rel="noopener">Examples (1.7)–(1.8) ↗</a><a href="/projects/vortex-stability.html#weights">Weights near vortex zeros →</a></div>
+        </article>
+        <article id="poincare" data-uses="admissible">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="/files/papers/inequalities.pdf#page=5" target="_blank" rel="noopener">Paper p. 5 ↗</a></div>
+          <h2 tabindex="-1">Weighted Poincaré inequality</h2>
+          <p>Expand the integral of |∇(ω<i>f</i>)|² for a smooth compactly supported function <i>f</i>. Integrating the cross term by parts brings in the weak equation for ω².</p>
+          <p>If κ is at most the first Dirichlet eigenvalue, the result is ‖<i>f</i>∇ω‖₂ ≤ ‖ω∇<i>f</i>‖₂. The constant stays the same as the zeros move together.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=7" target="_blank" rel="noopener">Proof · p. 7 ↗</a></div>
+        </article>
+        <article id="cancellation" data-uses="admissible">
+          <div class="labelpair"><span class="overline">Lemma 2.2</span><a href="/files/papers/inequalities.pdf#page=8" target="_blank" rel="noopener">Paper pp. 8–9 ↗</a></div>
+          <h2 tabindex="-1">Cancellation in two dimensions</h2>
+          <p>When κ = 0, the symmetric tensor ω² Hess(log ω) has trace zero away from the zeros. Integration by parts produces three terms involving this tensor.</p>
+          <p>In two dimensions their combination is a multiple of the trace. All three terms cancel, leaving a derivative of <i>f</i> along the gradient of ω.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=9" target="_blank" rel="noopener">Cancellation in (2.5) ↗</a></div>
+        </article>
+        <article id="homogeneous" data-uses="poincare">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="/files/papers/inequalities.pdf#page=5" target="_blank" rel="noopener">Paper p. 5 ↗</a></div>
+          <h2 tabindex="-1">A first elliptic estimate</h2>
+          <p>Expand a square involving Δ<i>f</i> and <i>f</i>. Integrating the cross term by parts produces the weighted gradient energy. The Poincaré bound controls the contribution from κ under the hypotheses of Theorem 1.2.</p>
+          <p>The resulting estimate still has a term involving ‖<i>f</i>∇ω‖₂ on the right. To compare Hodge potentials, we need a bound using only the Laplacian.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=7" target="_blank" rel="noopener">Proof · p. 7 ↗</a></div>
+        </article>
+        <article id="epsilon" data-uses="cancellation">
+          <div class="labelpair"><span class="overline">Equation (2.9)</span><a href="/files/papers/inequalities.pdf#page=9" target="_blank" rel="noopener">Paper pp. 9–10 ↗</a></div>
+          <h2 tabindex="-1">An extra power of ω</h2>
+          <p>For κ = 0, the weight ω<sup>1+ε</sup> satisfies the same weak equation as ω. Compare the squares obtained from these two weights for ε &gt; 0.</p>
+          <p>The difference (1 + ε)² − (1 + 2ε) = ε² gives a positive multiple of ‖ω<sup>ε</sup><i>f</i>∇ω‖₂². Dividing by ε² explains the cost of removing the lower-order term.</p>
+        </article>
+        <article id="potentials" data-uses="poincare">
+          <div class="labelpair"><span class="overline">Equation (2.12)</span><a href="/files/papers/inequalities.pdf#page=11" target="_blank" rel="noopener">Paper p. 11 ↗</a></div>
+          <h2 tabindex="-1">Two Hodge decompositions</h2>
+          <p>On a disk, approximate the same one-form <i>A</i> by a rotated gradient twice. Minimize the squared error first with ordinary area and then with area weighted by ω².</p>
+          <p>The Poincaré inequality controls the weighted potential. The two minimizers give <i>A</i> = ⋆dξ₁ + dξ₂ and ω<i>A</i> = ω⋆dφ₁ + ω<sup>−1</sup>dφ₂.</p>
+          <div class="line-links"><a href="/files/papers/Stability-YMH.pdf#page=36" target="_blank" rel="noopener">Weighted minimization · Appendix B ↗</a></div>
+        </article>
+        <article id="elliptic" data-uses="homogeneous epsilon">
+          <div class="labelpair"><span class="overline">Theorem 1.3</span><a href="/files/papers/inequalities.pdf#page=5" target="_blank" rel="noopener">Paper p. 5 ↗</a></div>
+          <h2 tabindex="-1">The weighted gradient estimate</h2>
+          <p>Apply Theorem 1.2 to ω<sup>1+ε</sup> with κ = 0 and τ = 2. Equation (2.9) bounds the remaining lower-order term by a weighted integral of |Δ<i>f</i>|².</p>
+          <p>For a weight normalized by sup ω = 1, the bound for ‖ω<sup>1+ε</sup>∇<i>f</i>‖₂² costs a factor of order ε<sup>−2</sup> as ε tends to zero.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=10" target="_blank" rel="noopener">End of the proof · p. 10 ↗</a></div>
+        </article>
+        <article id="comparison" data-uses="potentials elliptic">
+          <div class="labelpair"><span class="overline">Corollary 1.4</span><a href="/files/papers/inequalities.pdf#page=6" target="_blank" rel="noopener">Paper p. 6 ↗</a></div>
+          <h2 tabindex="-1">Comparing the Hodge potentials</h2>
+          <p>How much does the rotated gradient change when we introduce a weight? Subtract the ordinary and weighted decompositions of the same one-form and take the exterior derivative.</p>
+          <p>Theorem 1.3 now bounds ‖ω<sup>1+ε</sup>d(ξ₁ − φ₁)‖₂ in terms of the weighted remainder ‖ω<sup>−1</sup>dφ₂‖₂. For fixed ε &gt; 0 and sup ω = 1, the bound is independent of the locations of the zeros.</p>
+          <div class="line-links"><a href="/files/papers/inequalities.pdf#page=11" target="_blank" rel="noopener">Proof · p. 11 ↗</a><a href="/projects/vortex-stability.html#hodge">Vortex stability · Proposition B.2 →</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+</section>
+
+<section class="companion">
+  <p class="eyebrow">Vortex stability · Proposition 3.2</p>
+  <h2>Where does the comparison enter the stability proof?</h2>
+  <p>Near the vortex zeros, the first equation measures the connection error with a weight. The second measures its curl without one. The error in the first equation controls the weighted remainder, so Corollary 1.4 lets us use the two estimates together.</p>
+  <div class="line-links">
+    <a class="source" href="/projects/vortex-stability.html#local">Local estimate near the zeros →</a>
+    <a class="source" href="/files/papers/Stability-YMH.pdf#page=14">Stability paper · (3.1)–(3.3) ↗</a>
+  </div>
+</section>
+
+<nav class="related" aria-label="Parent project">
+  <a href="/projects/vortex-stability.html">← Vortex stability</a>
+  <a href="/projects.html#weighted-inequalities">All projects</a>
+</nav>
+</main>
+</body>
+</html>

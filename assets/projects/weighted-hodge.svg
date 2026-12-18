@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+  <title>A spiral field decomposed into a rotated gradient and a gradient</title>
+  <style>
+    svg { color: #214f7e; }
+    .operators { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .operators { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <g id="disk">
+      <circle r="33" fill="currentColor" fill-opacity=".05" stroke-opacity=".45" stroke-width="1"/>
+      <circle r="18" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+      <circle r="2" fill="currentColor" stroke="none"/>
+    </g>
+    <path id="spiral" d="M18 0l11-11m-5.3.7 5.3-.7-.7 5.3"/>
+    <path id="rotated" d="M18 0v-11m-3.2 4.4 3.2-4.4 3.2 4.4"/>
+    <path id="radial" d="M18 0h11m-4.4-3.2 4.4 3.2-4.4 3.2"/>
+  </defs>
+  <g transform="translate(36 56)">
+    <use href="#disk"/>
+    <use href="#spiral"/>
+    <use href="#spiral" transform="rotate(45)"/>
+    <use href="#spiral" transform="rotate(90)"/>
+    <use href="#spiral" transform="rotate(135)"/>
+    <use href="#spiral" transform="rotate(180)"/>
+    <use href="#spiral" transform="rotate(225)"/>
+    <use href="#spiral" transform="rotate(270)"/>
+    <use href="#spiral" transform="rotate(315)"/>
+    <g transform="translate(84)">
+      <use href="#disk"/>
+      <use href="#rotated"/>
+      <use href="#rotated" transform="rotate(45)"/>
+      <use href="#rotated" transform="rotate(90)"/>
+      <use href="#rotated" transform="rotate(135)"/>
+      <use href="#rotated" transform="rotate(180)"/>
+      <use href="#rotated" transform="rotate(225)"/>
+      <use href="#rotated" transform="rotate(270)"/>
+      <use href="#rotated" transform="rotate(315)"/>
+    </g>
+    <g transform="translate(168)">
+      <use href="#disk"/>
+      <use href="#radial"/>
+      <use href="#radial" transform="rotate(45)"/>
+      <use href="#radial" transform="rotate(90)"/>
+      <use href="#radial" transform="rotate(135)"/>
+      <use href="#radial" transform="rotate(180)"/>
+      <use href="#radial" transform="rotate(225)"/>
+      <use href="#radial" transform="rotate(270)"/>
+      <use href="#radial" transform="rotate(315)"/>
+    </g>
+    <path class="operators" d="M37-2.5H47M37 2.5H47M121 0H131M126-5V5" stroke-width="2.1"/>
+  </g>
+</svg>

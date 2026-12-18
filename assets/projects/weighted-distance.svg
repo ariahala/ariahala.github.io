@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <title>Distances from a point on a surface to three poles of a weight</title>
+  <style>
+    svg { color: #214f7e; }
+    .poles { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .poles { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="row" d="M7 33Q98-15 189 33"/>
+    <path id="column" d="M0 0l44 70"/>
+    <g id="pole">
+      <circle r="7" stroke="none" fill="currentColor" opacity=".18"/>
+      <circle r="3.6" stroke="none" fill="currentColor"/>
+    </g>
+  </defs>
+  <path d="M7 33Q98-15 189 33l44 70Q142 55 51 103Z" fill="currentColor" fill-opacity=".06"/>
+  <g stroke-width="1" opacity=".48">
+    <use href="#row" x="5.5" y="8.75"/>
+    <use href="#row" x="11" y="17.5"/>
+    <use href="#row" x="16.5" y="26.25"/>
+    <use href="#row" x="22" y="35"/>
+    <use href="#row" x="27.5" y="43.75"/>
+    <use href="#row" x="33" y="52.5"/>
+    <use href="#row" x="38.5" y="61.25"/>
+    <use href="#column" x="25.2" y="24.36"/>
+    <use href="#column" x="43.4" y="17.64"/>
+    <use href="#column" x="61.6" y="12.84"/>
+    <use href="#column" x="79.8" y="9.96"/>
+    <use href="#column" x="98" y="9"/>
+    <use href="#column" x="116.2" y="9.96"/>
+    <use href="#column" x="134.4" y="12.84"/>
+    <use href="#column" x="152.6" y="17.64"/>
+    <use href="#column" x="170.8" y="24.36"/>
+  </g>
+  <g class="poles">
+    <path d="M43 34Q81.5 36 120 50Q150 34 180 38M120 50Q107.5 60.8 95 76" stroke-width="2.4"/>
+    <use href="#pole" x="43" y="34"/>
+    <use href="#pole" x="180" y="38"/>
+    <use href="#pole" x="95" y="76"/>
+  </g>
+  <circle cx="120" cy="50" r="4.3" fill="currentColor" stroke="none"/>
+</svg>

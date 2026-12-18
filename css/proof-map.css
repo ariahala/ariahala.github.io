@@ -114,6 +114,27 @@
     "tilt-decay tilt-decay strong-decay"
     "blow-down rigidity rigidity";
 }
+.subproject-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  margin: 14px 0 0 6px;
+  color: var(--blue);
+  font: 1.48rem/1.1 var(--serif);
+}
+.subproject-link::before {
+  content: "";
+  align-self: flex-start;
+  width: 26px;
+  height: 34px;
+  border: solid var(--rule);
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 10px;
+}
+.subproject-link img { max-width: 21%; object-fit: contain; }
+.subproject-link .eyebrow { display: block; margin-bottom: 4px; }
+.subproject-link .more { margin: 0; font-family: var(--sans); white-space: nowrap; }
 .vortex-map {
   grid-template-areas:
     "deficit deficit deficit"
@@ -121,6 +142,14 @@
     "local local smoothing"
     "regular regular selection"
     "stability stability stability";
+}
+.weighted-map {
+  grid-template-areas:
+    "admissible admissible admissible"
+    "poincare poincare cancellation"
+    "potentials homogeneous epsilon"
+    "potentials elliptic elliptic"
+    "comparison comparison comparison";
 }
 .analyticity {
   grid-template-areas:
@@ -372,6 +401,18 @@ body:has(dialog[open]) { overflow: hidden; }
       "local smoothing"
       "regular selection"
       "stability stability";
+  }
+  .subproject-link { gap: 8px; font-size: 1.27rem; }
+  .subproject-link::before { width: 15px; flex-shrink: 0; }
+  .subproject-link .more { display: none; }
+  .weighted-map {
+    margin-left: 8px;
+    grid-template-areas:
+      "admissible admissible"
+      "poincare cancellation"
+      "homogeneous epsilon"
+      "potentials elliptic"
+      "comparison comparison";
   }
   .proof .toolbar { justify-content: space-between; font-size: .92rem; }
   .toolbar > a { font-size: .76rem; text-align: center; }

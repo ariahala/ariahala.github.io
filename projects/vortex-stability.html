@@ -12,10 +12,10 @@
   <script src="/js/theme.js?v=20261015-toggle"></script>
   <link rel="stylesheet" href="../css/r9.css">
   <link rel="stylesheet" href="../css/preprints.css">
-  <link rel="stylesheet" href="../css/proof-map.css?v=20261218-diffuse">
+  <link rel="stylesheet" href="../css/proof-map.css?v=20261218-weighted">
   <script defer src="../js/proof-map.js?v=2"></script>
-  <link rel="stylesheet" href="/css/navigation.css?v=20261218-diffuse">
-  <script defer src="/js/navigation.js?v=20261218-diffuse"></script>
+  <link rel="stylesheet" href="/css/navigation.css?v=20261218-weighted">
+  <script defer src="/js/navigation.js?v=20261218-weighted"></script>
 </head>
 <body class="joint preprint">
     <nav class="nav-main" aria-label="Main navigation">
@@ -50,6 +50,11 @@
     <a href="https://cvgmt.sns.it/paper/6237/">cvGMT</a>
     <a href="../files/presentations/YMH_stability_slides.pdf">Slides (PDF)</a>
   </p>
+  <a class="subproject-link" id="weighted-inequalities" href="vortex-stability/weighted-inequalities.html">
+    <img src="../assets/projects/weighted-distance.svg" width="144" height="67" alt="">
+    <span><span class="eyebrow">Subproject</span>New weighted inequalities on two-manifolds</span>
+    <span class="more">Proof map →</span>
+  </a>
 </div>
 <section class="proof" id="proof" aria-label="Interactive proof map">
   <div class="toolbar">
@@ -75,6 +80,7 @@
         </a>
         <a class="node" style="grid-area: hodge" href="#hodge">
           <span class="ref">Prop. B.2</span>
+          <img class="drawing" src="../assets/projects/weighted-hodge.svg" width="240" height="112" alt="A one-form split into a rotated gradient and a gradient">
           <span class="node-title">Weighted Hodge decomposition</span>
         </a>
         <a class="node" style="grid-area: local" href="#local">
@@ -125,7 +131,10 @@
           <h2 tabindex="-1">Weighted Hodge decomposition</h2>
           <p>In the first vortex equation, the connection error carries a weight that vanishes at the zeros. In the second equation, its curl appears without a weight.</p>
           <p>Decompose the same one-form twice, once with the product of distances as weight and once without it. A weighted elliptic inequality compares the two potentials, so the estimates can be used together.</p>
-          <div class="line-links"><a href="../files/papers/inequalities.pdf#page=6" target="_blank" rel="noopener">New weighted inequalities on two-manifolds · Corollary 1.4 ↗</a></div>
+          <div class="line-links">
+            <a href="vortex-stability/weighted-inequalities.html#comparison">Weighted inequalities · Subproject proof map →</a>
+            <a href="../files/papers/inequalities.pdf#page=6" target="_blank" rel="noopener">Corollary 1.4 · PDF p. 6 ↗</a>
+          </div>
         </article>
         <article id="local" data-uses="hodge">
           <div class="labelpair"><span class="overline">Proposition 3.2</span><a href="../files/papers/Stability-YMH.pdf#page=13" target="_blank" rel="noopener">Paper pp. 13–16 ↗</a></div>

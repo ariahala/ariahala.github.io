@@ -206,7 +206,7 @@ body .project-tree li a {
   color: var(--site-ink);
   text-decoration: none;
 }
-body .project-tree .lean-branch > a { font-weight: 600; color: var(--site-blue); }
+body .project-tree .subproject-branch > a { font-weight: 600; color: var(--site-blue); }
 body .project-tree a:is(:hover, :focus-visible) { background: var(--site-panel); color: var(--site-blue); text-decoration: underline; }
 body .project-tree a[aria-current] {
   background: var(--site-panel);

@@ -23,7 +23,7 @@
   font-optical-sizing: auto;
   color: var(--text);
 }
-.project-site main :is(h1, h2, h3) {
+.project-site main :is(h1, h2, h3, h4) {
   font-family: var(--project-serif);
   color: var(--title);
   font-weight: 600;
@@ -34,9 +34,10 @@
 .project-site main h1 { font-size: 36px; line-height: 1.15; margin-bottom: 24px; }
 .project-site main h2 { font-size: clamp(26px, 3.5vw, 30px); line-height: 1.18; margin: 0; }
 .project-site main h3 { font-size: 25px; line-height: 1.18; }
+.project-site main h4 { font-size: 22px; line-height: 1.18; }
 .project-site main sup { font-size: .64em; line-height: 0; }
 .project-site main a { color: var(--project-link); text-underline-offset: 3px; }
-.project-site main h3 a { color: inherit; }
+.project-site main :is(h3, h4) a { color: inherit; }
 .project-site main a:hover { text-decoration: underline; }
 .project-site main p { margin: 0 0 14px; }
 .project-group { border-top: 1px solid var(--site-rule); scroll-margin-top: 18px; }
@@ -76,7 +77,7 @@
 }
 .project-group[open] .paper-count::after { transform: translateY(2px) rotate(225deg); }
 .project-group > summary:is(:hover, :focus-visible) .paper-count { text-decoration: underline; text-underline-offset: 3px; }
-.project-site article {
+.project-site :is(article, .subproject) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 29%;
   align-items: center;
@@ -87,9 +88,28 @@
   border-top: 1px solid var(--site-rule);
   scroll-margin-top: 18px;
 }
+.project-site .subproject {
+  position: relative;
+  grid-column: 1 / -1;
+  margin-left: clamp(24px, 6vw, 56px);
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+}
+.project-site .subproject::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -14px;
+  width: clamp(12px, 4vw, 38px);
+  height: 23px;
+  border: solid var(--site-rule);
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 10px;
+}
 .project-site .illustration { display: block; grid-column: 2; grid-row: 1; }
 .project-site .illustration img { width: 100%; height: auto; margin: 0; display: block; }
-.project-site article > div { grid-column: 1; grid-row: 1; }
+.project-site :is(article, .subproject) > div { grid-column: 1; grid-row: 1; }
 .project-site main .eyebrow {
   font: 600 11px/1.5 var(--project-sans);
   color: var(--label);
@@ -122,7 +142,9 @@
   .project-group > summary { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
   .project-group > summary img { grid-area: 2 / 1; width: min(215px, 75%); justify-self: center; }
   .project-group .question { font-size: 17px; }
-  .project-site article { display: flex; flex-direction: column; align-items: stretch; gap: 15px; }
+  .project-site :is(article, .subproject) { display: flex; flex-direction: column; align-items: stretch; gap: 15px; }
+  .project-site .subproject { margin-top: 12px; }
+  .project-site .subproject .illustration { order: 1; }
   .project-site .illustration { width: min(200px, 100%); margin: 0 auto; }
   .project-site main .links { gap: 6px 14px; }
 }

@@ -5,6 +5,11 @@ const { test } = require('node:test');
 
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const weightedPage = 'vortex-stability/weighted-inequalities.html';
+const weighted = 'projects/' + weightedPage;
+const weightedSteps = [
+  'proof', 'admissible', 'poincare', 'homogeneous', 'potentials', 'cancellation', 'epsilon', 'elliptic', 'comparison',
+];
 
 // Other sites link directly to the joint projects, independent of our own menu.
 test('published project pages and bookmarks still exist', () => {
@@ -12,7 +17,7 @@ test('published project pages and bookmarks still exist', () => {
     'projects.html': [
       'cylindrical-singularities', 'r9', 'halavati-spolaor-analyticity', 'halavati-spolaor-cylindrical',
       'anisotropic-minimal-surfaces', 'anisotropic-weyl', 'anisotropic-genus',
-      'diffuse-approximations', 'geodesic-limits', 'excess-decay', 'vortex-stability',
+      'diffuse-approximations', 'geodesic-limits', 'excess-decay', 'vortex-stability', 'weighted-inequalities',
     ],
     'projects/r9.html': ['files', 'ai-disclosure'],
     'projects/analyticity.html': ['proof', 'slices', 'estimates', 'traces', 'ai-disclosure'],
@@ -22,7 +27,8 @@ test('published project pages and bookmarks still exist', () => {
     'projects/anisotropic-weyl.html': ['proof', 'weyl-law', 'realization', 'equidistribution', 'ai-disclosure'],
     'projects/geodesic-limits.html': ['proof', 'discrepancy', 'turning', 'pairing', 'theorem-a', 'ai-disclosure'],
     'projects/excess-decay.html': ['proof', 'tilt-decay', 'blow-down', 'rigidity'],
-    'projects/vortex-stability.html': ['proof', 'weights', 'selection', 'stability'],
+    'projects/vortex-stability.html': ['proof', 'weights', 'selection', 'stability', 'weighted-inequalities'],
+    [weighted]: weightedSteps,
   };
   for (const [file, ids] of Object.entries(bookmarks)) {
     const html = read(file);
@@ -30,9 +36,29 @@ test('published project pages and bookmarks still exist', () => {
   }
 });
 
+test('weighted inequalities is a subproject of Vortex stability', () => {
+  const vortex = read('projects.html').match(/<article\b[^>]*\sid="vortex-stability".*?<\/article>/s)?.[0] || '';
+  const section = vortex.match(/<section\b[^>]*\sid="weighted-inequalities".*?<\/section>/s)?.[0] || '';
+  assert.ok(section.includes(`href="/${weighted}"`), 'subproject link inside the Vortex stability article');
+
+  const parent = read('projects/vortex-stability.html');
+  for (const hash of ['', '#comparison']) {
+    assert.ok(parent.includes(`href="${weightedPage}${hash}"`), 'Vortex stability → ' + weighted + hash);
+  }
+
+  const menu = read('js/navigation.js').match(/href="\/projects\/vortex-stability\.html".*?<\/div>/s)?.[0] || '';
+  for (const hash of ['', '#poincare', '#comparison']) {
+    assert.ok(menu.includes(`href="/${weighted}${hash}"`), 'Vortex stability submenu → ' + weighted + hash);
+  }
+  const subproject = read(weighted);
+  assert.ok(subproject.includes('href="/projects/vortex-stability.html"'), 'back to Vortex stability');
+  assert.ok(subproject.includes('href="/projects.html#weighted-inequalities"'), 'back to the subproject listing');
+  for (const id of weightedSteps) assert.ok(subproject.includes(`href="#${id}"`), 'proof map → #' + id);
+});
+
 test('project links, diagrams, and proof steps have local targets', () => {
-  const pages = fs.readdirSync(path.join(root, 'projects'))
-    .filter(file => file.endsWith('.html')).map(file => 'projects/' + file);
+  const pages = fs.readdirSync(path.join(root, 'projects'), { recursive: true })
+    .filter(file => file.endsWith('.html')).map(file => 'projects/' + file.replaceAll(path.sep, '/'));
   const origin = 'https://ariahala.github.io';
   for (const file of ['projects.html', 'papers.html', 'ginzburg-landau.html', 'js/navigation.js', ...pages]) {
     for (const [, href] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) {

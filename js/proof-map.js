@@ -167,6 +167,9 @@
     const middle = (a.bottom + b.top)/2;
 
     // Follow the paper's cross-branch arrows through the gaps between rows.
+    if (small && from === 'poincare' && to === 'potentials') {
+      return `M${a.left} ${a.y}h-12V${b.y}H${b.left}${right}`;
+    }
     if (map.classList.contains('structure-map')) {
       if (small && (from === 'step-3' || from === 'step-6')) {
         const west = from === 'step-3';

@@ -32,7 +32,7 @@
           <li><a href="/projects/analyticity.html#slices">Slice coordinates</a></li>
           <li><a href="/projects/analyticity.html#estimates">Tangential derivatives</a></li>
           <li><a href="/projects/analyticity.html#traces">Tangent cylinders</a></li>
-          <li class="lean-branch"><a href="/projects/analyticity-lean.html">Lean proof map</a>
+          <li class="subproject-branch"><a href="/projects/analyticity-lean.html">Lean proof map</a>
             <ul>
               <li><a href="/projects/analyticity-lean.html#analyticity">Analyticity · Theorem A</a></li>
               <li><a href="/projects/analyticity-lean.html#schauder">Schauder estimates</a></li>
@@ -110,6 +110,12 @@
         </a>
         <ul>
           <li><a href="/projects/vortex-stability.html#weights">Weights near vortex zeros</a></li>
+          <li class="subproject-branch"><a href="/projects/vortex-stability/weighted-inequalities.html">Weighted inequalities</a>
+            <ul>
+              <li><a href="/projects/vortex-stability/weighted-inequalities.html#poincare">Weighted Poincaré inequality</a></li>
+              <li><a href="/projects/vortex-stability/weighted-inequalities.html#comparison">Hodge comparison</a></li>
+            </ul>
+          </li>
           <li><a href="/projects/vortex-stability.html#selection">The selection principle</a></li>
           <li><a href="/projects/vortex-stability.html#stability">Quadratic stability</a></li>
         </ul>
