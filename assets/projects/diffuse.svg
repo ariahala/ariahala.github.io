@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+  <title>Energy density concentrating around two vortex cores</title>
+  <style>
+    svg { color: #214f7e; }
+    .core { color: #b35227; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .core { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="profile" d="M0-108C18-108 22-26 38-10Q48 0 70 0"/>
+    <g id="mesh">
+      <use href="#profile" transform="matrix(.966 .101 0 1 0 0)"/>
+      <use href="#profile" transform="matrix(.866 .195 0 1 0 0)"/>
+      <use href="#profile" transform="matrix(.707 .276 0 1 0 0)"/>
+      <use href="#profile" transform="matrix(.5 .338 0 1 0 0)"/>
+      <use href="#profile" transform="matrix(.259 .377 0 1 0 0)"/>
+    </g>
+    <g id="peak">
+      <path d="M-70 0Q-48 0-38-10C-22-26-18-108 0-108S22-26 38-10Q48 0 70 0a70 27.3 0 0 1-140 0Z" fill="currentColor" fill-opacity=".09"/>
+      <path d="M-70 0a70 27.3 0 0 1 140 0" opacity=".45" stroke-dasharray="3 5"/>
+      <g stroke-width="1.05" opacity=".68">
+        <use href="#mesh"/>
+        <use href="#mesh" transform="scale(-1 1)"/>
+        <path d="M-8-101.9a8 3.1 0 0 0 16 0M-14.3-86.1a14.3 5.6 0 0 0 28.6 0M-17.1-76a17.1 6.7 0 0 0 34.2 0M-19.8-65a19.8 7.7 0 0 0 39.6 0M-22.4-53.7a22.4 8.7 0 0 0 44.8 0M-25-42.5a25 9.8 0 0 0 50 0M-27.8-32.1a27.8 10.9 0 0 0 55.6 0M-30.9-22.8a30.9 12 0 0 0 61.8 0M-34.2-15.3a34.2 13.4 0 0 0 68.4 0M-38-10a38 14.8 0 0 0 76 0M-45-4.9a45 17.6 0 0 0 90 0M-55-1.5a55 21.5 0 0 0 110 0"/>
+      </g>
+      <path class="core" stroke-width="2.4" d="M0-108V0" stroke-dasharray="3 5"/>
+      <circle class="core" r="4.3" fill="currentColor" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M8 149 130 77 351 130 229 202Z" fill="currentColor" fill-opacity=".04" stroke-opacity=".5" stroke-width="1.2"/>
+  <use href="#peak" transform="translate(111 123)"/>
+  <use href="#peak" transform="translate(247 156) scale(1 .82)"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Opposite directions at a geodesic crossing</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <g id="arms">
+      <path d="M0 0 32 7Q63 14 95 8M0 0 18 28Q24 38 25 46.5" stroke-width="2.1"/>
+      <path d="M0 0 32 7Q63 14 95 8M0 0 18 28Q24 38 25 46.5" stroke-width="8" opacity=".09"/>
+      <path class="mark" d="M0 0 68-34M27-19 35-17.5 31-10" stroke-width="2.5"/>
+      <circle class="mark" cx="68" cy="-34" r="2.9" fill="currentColor" stroke="none"/>
+    </g>
+  </defs>
+  <g transform="translate(120 56) rotate(-8)">
+    <ellipse rx="96" ry="48" stroke-opacity=".5" fill="currentColor" fill-opacity=".035"/>
+    <ellipse rx="54" ry="27" stroke-dasharray="3 4" opacity=".55" stroke-width="1.2"/>
+    <use href="#arms"/>
+    <use href="#arms" transform="rotate(180)"/>
+    <circle r="3.6" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

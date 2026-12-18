@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aria Halavati’s proof of quantitative stability for planar Yang–Mills–Higgs vortices, with a guide to weighted estimates and the selection principle.">
+  <meta name="author" content="Aria Halavati">
+  <meta name="referrer" content="no-referrer">
+  <title>Quantitative stability for Yang–Mills–Higgs instantons in two dimensions · Aria Halavati</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/vortex-stability.html">
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="/js/theme.js?v=20261015-toggle"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <link rel="stylesheet" href="../css/preprints.css">
+  <link rel="stylesheet" href="../css/proof-map.css?v=20261218-diffuse">
+  <script defer src="../js/proof-map.js?v=2"></script>
+  <link rel="stylesheet" href="/css/navigation.css?v=20261218-diffuse">
+  <script defer src="/js/navigation.js?v=20261218-diffuse"></script>
+</head>
+<body class="joint preprint">
+    <nav class="nav-main" aria-label="Main navigation">
+      <ul>
+        <li class="hvr-underline-reveal"><a href="/talks.html">Talks</a></li>
+        <li class="hvr-underline-reveal"><a href="/papers.html">Papers</a></li>
+        <li class="logo"><a class="hvr-ripple-out" href="/" aria-label="Aria Halavati home">A</a></li>
+        <li class="nav-resources">
+          <a href="/resources.html">Resources</a>
+          <details class="resource-menu">
+            <summary aria-label="Resources submenu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+            <ul class="resource-dropdown">
+              <li><a href="/geometric-measure-theory.html">Geometric Measure Theory</a></li>
+              <li><a href="/ginzburg-landau.html">Ginzburg Landau</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
+      </ul>
+    </nav>
+<main>
+<nav class="project-path" aria-label="Breadcrumb"><div class="trail"><a href="/projects.html">Projects</a><a href="/projects.html#diffuse-approximations">Diffuse approximations</a><span aria-current="page">Vortex stability</span></div></nav>
+
+<div class="paper-title">
+  <p class="eyebrow">Arch. Ration. Mech. Anal. · 248, 88</p>
+  <h1>Quantitative stability for Yang–Mills–Higgs instantons in two dimensions</h1>
+  <p class="authors"><span>Aria Halavati</span></p>
+  <p class="line-links">
+    <a href="../files/papers/Stability-YMH.pdf">Paper (PDF)</a>
+    <a href="https://doi.org/10.1007/s00205-024-02035-2">Journal</a>
+    <a href="https://arxiv.org/abs/2310.04866">arXiv:2310.04866</a>
+    <a href="https://cvgmt.sns.it/paper/6237/">cvGMT</a>
+    <a href="../files/presentations/YMH_stability_slides.pdf">Slides (PDF)</a>
+  </p>
+</div>
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="../files/papers/Stability-YMH.pdf#page=6">Proof outline · pp. 6–7</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
+  </div>
+  <p class="hint">Select a step for an explanation and a link to the paper. Arrows point to the results that use it.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph vortex-map" data-map="proof" data-default="stability" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node" style="grid-area: deficit" href="#deficit">
+          <span class="ref">Lemma 2.1</span>
+          <span class="node-title">The energy deficit</span>
+        </a>
+        <a class="node" style="grid-area: weights" href="#weights">
+          <span class="ref">Prop. 2.3</span>
+          <img class="drawing" src="../assets/projects/vortex-zeros.svg" width="240" height="112" alt="Contours of the field magnitude around three vortex zeros">
+          <span class="node-title">Weights near vortex zeros</span>
+        </a>
+        <a class="node" style="grid-area: hodge" href="#hodge">
+          <span class="ref">Prop. B.2</span>
+          <span class="node-title">Weighted Hodge decomposition</span>
+        </a>
+        <a class="node" style="grid-area: local" href="#local">
+          <span class="ref">Prop. 3.2</span>
+          <span class="node-title">A local estimate near the zeros</span>
+        </a>
+        <a class="node" style="grid-area: regular" href="#regular">
+          <span class="ref">Theorem 3.1</span>
+          <img class="drawing" src="../assets/projects/vortex-annuli.svg" width="240" height="112" alt="Two disjoint annuli where the near and far estimates overlap">
+          <span class="node-title">Stability for regular pairs</span>
+        </a>
+        <a class="node" style="grid-area: penalty" href="#penalty">
+          <span class="ref">Lemma 4.2</span>
+          <img class="drawing" src="../assets/projects/vortex-penalty.svg" width="240" height="112" alt="Adding a quadratic penalty shifts the minimum toward the original pair">
+          <span class="node-title">Penalized minimization</span>
+        </a>
+        <a class="node" style="grid-area: smoothing" href="#smoothing">
+          <span class="ref">Lemma 4.4</span>
+          <span class="node-title">Gaining a derivative</span>
+        </a>
+        <a class="node" style="grid-area: selection" href="#selection">
+          <span class="ref">Theorem 4.1</span>
+          <span class="node-title">The selection principle</span>
+        </a>
+        <a class="node result" style="grid-area: stability" href="#stability">
+          <span class="ref">Theorem 1.1</span>
+          <span class="node-title">Quadratic stability</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="deficit" data-uses="">
+          <div class="labelpair"><span class="overline">Lemma 2.1</span><a href="../files/papers/Stability-YMH.pdf#page=9" target="_blank" rel="noopener">Paper pp. 9–10 ↗</a></div>
+          <h2 tabindex="-1">The energy deficit</h2>
+          <p>Every finite-energy pair on the plane has an integer degree <i>N</i>. The Bogomolny decomposition writes the energy above 2π|<i>N</i>| as the sum of two squared L² norms.</p>
+          <p>These measure the errors in the two first-order vortex equations. Both vanish for a minimizer. How close must a pair be to a minimizer when both errors are small?</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=10" target="_blank" rel="noopener">Completing the squares · p. 10 ↗</a></div>
+        </article>
+        <article id="weights" data-uses="deficit">
+          <div class="labelpair"><span class="overline">Proposition 2.3</span><a href="../files/papers/Stability-YMH.pdf#page=11" target="_blank" rel="noopener">Paper pp. 11–12 ↗</a></div>
+          <h2 tabindex="-1">Weights near vortex zeros</h2>
+          <p>Take a solution of the vortex equations. Cover the region where the magnitude of the section is small by disks that remain disjoint when doubled.</p>
+          <p>On each doubled disk, the magnitude is comparable to the product of the distances to the zeros inside, counted with multiplicity. The comparison constants depend only on the degree, even as zeros come together.</p>
+        </article>
+        <article id="hodge" data-uses="weights">
+          <div class="labelpair"><span class="overline">Proposition B.2</span><a href="../files/papers/Stability-YMH.pdf#page=35" target="_blank" rel="noopener">Paper pp. 35–36 ↗</a></div>
+          <h2 tabindex="-1">Weighted Hodge decomposition</h2>
+          <p>In the first vortex equation, the connection error carries a weight that vanishes at the zeros. In the second equation, its curl appears without a weight.</p>
+          <p>Decompose the same one-form twice, once with the product of distances as weight and once without it. A weighted elliptic inequality compares the two potentials, so the estimates can be used together.</p>
+          <div class="line-links"><a href="../files/papers/inequalities.pdf#page=6" target="_blank" rel="noopener">New weighted inequalities on two-manifolds · Corollary 1.4 ↗</a></div>
+        </article>
+        <article id="local" data-uses="hodge">
+          <div class="labelpair"><span class="overline">Proposition 3.2</span><a href="../files/papers/Stability-YMH.pdf#page=13" target="_blank" rel="noopener">Paper pp. 13–16 ↗</a></div>
+          <h2 tabindex="-1">A local estimate near the zeros</h2>
+          <p>Write <i>h</i> for the logarithm of the ratio of the two section magnitudes. On a disk, the goal is to control the weighted L² norm of <i>h</i> by the two errors in the linearized equations.</p>
+          <p>If the estimate failed, one could normalize this norm to one while the errors tend to zero. The Hodge estimates give compactness, but the limiting equation forces the limit to vanish.</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=16" target="_blank" rel="noopener">Gradient estimate · Corollary 3.3 ↗</a></div>
+        </article>
+        <article id="regular" data-uses="local">
+          <div class="labelpair"><span class="overline">Theorem 3.1</span><a href="../files/papers/Stability-YMH.pdf#page=12" target="_blank" rel="noopener">Paper pp. 12–13 ↗</a></div>
+          <h2 tabindex="-1">Stability for regular pairs</h2>
+          <p>First assume the phase has the prescribed winding at each zero and the section magnitude is comparable to that of a minimizing vortex with those zeros.</p>
+          <p>Use the weighted estimate near the zeros and ordinary elliptic estimates farther away. A compactness argument rules out concentration in the annuli where they overlap. This bounds the squared L² errors in the magnitude and curvature by the energy deficit.</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=16" target="_blank" rel="noopener">Combining the estimates · pp. 16–19 ↗</a></div>
+        </article>
+        <article id="penalty" data-uses="deficit">
+          <div class="labelpair"><span class="overline">Lemma 4.2</span><a href="../files/papers/Stability-YMH.pdf#page=22" target="_blank" rel="noopener">Paper pp. 22–23 ↗</a></div>
+          <h2 tabindex="-1">Penalized minimization</h2>
+          <p>For a general pair, the behavior at the zeros is unknown. Minimize the energy plus a penalty for changing the section and the connection one-form, measured by their squared L² distances from the original pair.</p>
+          <p>A minimizer exists in the same degree. Comparing it with the original pair shows that the energy cannot increase and that the original deficit bounds the penalty.</p>
+        </article>
+        <article id="smoothing" data-uses="penalty">
+          <div class="labelpair"><span class="overline">Lemma 4.4</span><a href="../files/papers/Stability-YMH.pdf#page=24" target="_blank" rel="noopener">Paper pp. 24–26 ↗</a></div>
+          <h2 tabindex="-1">Gaining a derivative</h2>
+          <p>After bounding the magnitude of the initial section by truncation, choose a local Coulomb gauge. The equations for the penalized minimizer now yield bounds on its first derivatives in Hölder spaces.</p>
+          <p>Each further minimization gains another derivative. After |<i>N</i>| steps for nonzero degree, there is enough regularity to study even a zero of multiplicity |<i>N</i>|.</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=26" target="_blank" rel="noopener">Iteration · p. 26 ↗</a></div>
+        </article>
+        <article id="selection" data-uses="smoothing">
+          <div class="labelpair"><span class="overline">Theorem 4.1</span><a href="../files/papers/Stability-YMH.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
+          <h2 tabindex="-1">The selection principle</h2>
+          <p>Near a cluster of zeros, the smoothed section is a small perturbation of a vortex solution. After dividing by a nonvanishing factor, the comparison reduces to a perturbation of a complex polynomial.</p>
+          <p>Allowing the roots to move gives a new polynomial of comparable magnitude. The selected pair now meets the hypotheses for regular pairs, and the original deficit controls its squared distance from the starting pair.</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=27" target="_blank" rel="noopener">Choosing the zeros · p. 27 ↗</a><a href="../files/papers/Stability-YMH.pdf#page=34" target="_blank" rel="noopener">Polynomial perturbations · Lemma A.1 ↗</a></div>
+        </article>
+        <article id="stability" data-uses="regular selection">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/papers/Stability-YMH.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">Quadratic stability</h2>
+          <p>Suppose a degree-<i>N</i> pair on the plane has energy 2π|<i>N</i>| + δ, with δ sufficiently small. There is a minimizing vortex for which the sum of the squared L² distances between the sections and between the curvatures is at most <i>C</i><sub>|<i>N</i>|</sub>δ.</p>
+          <p>Apply the regular estimate to the selected pair, match the phase by a gauge transformation and use the triangle inequality to return to the original pair.</p>
+          <div class="line-links"><a href="../files/papers/Stability-YMH.pdf#page=28" target="_blank" rel="noopener">Proof and optimal exponent · p. 28 ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+</section>
+
+<section class="companion">
+  <p class="eyebrow">Theorem 1.4 · Compact surfaces</p>
+  <h2>What changes on a compact surface?</h2>
+  <p>For a Hermitian line bundle of degree <i>d</i> over a compact Riemann surface of area at least 4π|<i>d</i>|, the same quadratic estimate holds near the minimum 2π|<i>d</i>|. Green’s functions give local weights comparable to products of geodesic distances to the vortex zeros.</p>
+  <a class="source" href="../files/papers/Stability-YMH.pdf#page=5">Theorem 1.4 · p. 5 ↗</a>
+  <a class="source" href="../files/papers/Stability-YMH.pdf#page=28">Compact surface argument · §5 ↗</a>
+</section>
+
+<nav class="related" aria-label="Related projects">
+  <a href="../projects.html#vortex-stability">← All projects</a>
+  <a href="excess-decay.html">Decay of excess</a>
+  <a href="geodesic-limits.html">Geodesic limits →</a>
+</nav>
+</main>
+</body>
+</html>

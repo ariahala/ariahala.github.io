@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <title>Projection along a straight vortex line onto the plane of a degree-one vortex</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .core { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .core { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <path id="vector" d="M15 0H31m-5-3 5 3-5 3"/>
+    <g id="vortex">
+      <circle r="39" fill="currentColor" fill-opacity=".065"/>
+      <circle r="23" opacity=".45" stroke-dasharray="3 4"/>
+      <use href="#vector"/>
+      <use href="#vector" transform="rotate(45)"/>
+      <use href="#vector" transform="rotate(90)"/>
+      <use href="#vector" transform="rotate(135)"/>
+      <use href="#vector" transform="rotate(180)"/>
+      <use href="#vector" transform="rotate(225)"/>
+      <use href="#vector" transform="rotate(270)"/>
+      <use href="#vector" transform="rotate(315)"/>
+      <circle class="core" r="3.5" fill="currentColor" stroke="none"/>
+    </g>
+  </defs>
+  <g transform="translate(67 56) rotate(-9)">
+    <path d="M-41-39H41A21.45 39 0 0 1 41 39H-41A21.45 39 0 0 1-41-39Z" fill="currentColor" fill-opacity=".05"/>
+    <path d="M-41-39A21.45 39 0 0 1-41 39M0-39A21.45 39 0 0 1 0 39" stroke-dasharray="3 4" opacity=".45"/>
+    <path d="M0-39A21.45 39 0 0 0 0 39" opacity=".7"/>
+    <path class="core" d="M-41 0H41" stroke-width="2.5"/>
+    <use href="#vortex" transform="translate(41 0) scale(.55 1)" stroke-width="2"/>
+  </g>
+  <path d="M132 56H150m-5-5 5 5-5 5"/>
+  <use href="#vortex" x="195" y="56"/>
+</svg>

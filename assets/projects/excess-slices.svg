@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <title>Transverse slices through a vortex core</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .core { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .core { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <g id="slice">
+      <ellipse rx="23" ry="38" fill="currentColor" fill-opacity=".06"/>
+      <g opacity=".5" stroke-width="1">
+        <ellipse rx="17.25" ry="28.5"/>
+        <ellipse rx="11.5" ry="19"/>
+        <ellipse rx="5.75" ry="9.5"/>
+      </g>
+      <path d="M0-38V38M-23 0H23" stroke-dasharray="3 4" opacity=".45"/>
+    </g>
+    <path id="line" d="M-112 14Q-94 10-74 3C-45-7-27-12 0-5S47 12 74 3Q94-4 112-14"/>
+    <circle id="point" r="3.5" fill="currentColor" stroke="none"/>
+  </defs>
+  <g transform="translate(120 56) rotate(-8)">
+    <use href="#slice" x="-74" y="3"/>
+    <use href="#slice" y="-5"/>
+    <use href="#slice" x="74" y="3"/>
+    <g class="core">
+      <use href="#line" opacity=".12" stroke-width="11"/>
+      <use href="#line" stroke-width="2.3"/>
+      <use href="#point" x="-74" y="3"/>
+      <use href="#point" y="-5"/>
+      <use href="#point" x="74" y="3"/>
+    </g>
+  </g>
+</svg>

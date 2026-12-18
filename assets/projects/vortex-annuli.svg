@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Overlap annuli around two groups of zeros</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <g id="disks">
+      <circle r="48" stroke-dasharray="3 4" opacity=".65"/>
+      <circle r="24" fill="currentColor" fill-opacity=".08"/>
+      <g class="mark">
+        <circle r="36" opacity=".2" stroke-width="8"/>
+        <circle r="32"/>
+        <circle r="40"/>
+      </g>
+      <path d="M0 0L42-23.24" stroke-width="1" opacity=".55"/>
+    </g>
+  </defs>
+  <use href="#disks" transform="translate(68 59)"/>
+  <use href="#disks" transform="translate(175 46) scale(.8)" stroke-width="1.9"/>
+  <g fill="currentColor" stroke="none">
+    <circle cx="57" cy="65" r="3.3"/>
+    <circle cx="79" cy="53" r="3.3"/>
+    <circle cx="175" cy="46" r="3.3"/>
+  </g>
+</svg>

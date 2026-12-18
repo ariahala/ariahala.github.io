@@ -98,6 +98,30 @@
     "smooth smooth smooth"
     "lifting theorem-2-6 theorem-2-6";
 }
+.geodesic-map {
+  grid-template-areas:
+    "coercivity stability compactness"
+    "discrepancy discrepancy compactness"
+    "defect defect defect"
+    "turning mass mass"
+    "tests tests pairing"
+    "theorem-a theorem-a theorem-a";
+}
+.excess-map {
+  grid-template-areas:
+    "excess multiplicity slices"
+    "harmonic harmonic competitors"
+    "tilt-decay tilt-decay strong-decay"
+    "blow-down rigidity rigidity";
+}
+.vortex-map {
+  grid-template-areas:
+    "deficit deficit deficit"
+    "weights hodge penalty"
+    "local local smoothing"
+    "regular regular selection"
+    "stability stability stability";
+}
 .analyticity {
   grid-template-areas:
     "links simon estimates"
@@ -322,6 +346,32 @@ body:has(dialog[open]) { overflow: hidden; }
       "regularity removability"
       "smooth smooth"
       "lifting theorem-2-6";
+  }
+  .geodesic-map {
+    grid-template-areas:
+      "coercivity stability"
+      "discrepancy compactness"
+      "defect defect"
+      "turning mass"
+      "tests pairing"
+      "theorem-a theorem-a";
+  }
+  .excess-map {
+    grid-template-areas:
+      "excess multiplicity"
+      "slices slices"
+      "harmonic competitors"
+      "tilt-decay strong-decay"
+      "blow-down rigidity";
+  }
+  .vortex-map {
+    grid-template-areas:
+      "deficit deficit"
+      "weights penalty"
+      "hodge smoothing"
+      "local smoothing"
+      "regular selection"
+      "stability stability";
   }
   .proof .toolbar { justify-content: space-between; font-size: .92rem; }
   .toolbar > a { font-size: .76rem; text-align: center; }

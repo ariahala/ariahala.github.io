@@ -220,9 +220,21 @@ body .project-tree a[aria-current] {
   .joint .nav-main { font-size: 15px; }
   .joint .nav-main > ul { gap: 23px; min-height: 62px; padding: 8px 16px; }
   .nav-main .project-panel { width: min(440px, 96vw); padding: 14px 18px; }
-  .project-tree { grid-auto-flow: row; gap: 12px; overflow-wrap: anywhere; }
-  .project-tree > div { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; }
-  .project-tree > div + div { border: 0; border-top: 1px solid var(--site-rule); padding: 12px 0 0; }
+  .project-tree { grid-auto-flow: row; gap: 6px; overflow-wrap: anywhere; }
+  .project-tree > div + div { border: 0; border-top: 1px solid var(--site-rule); padding: 6px 0 0; }
+  .project-tree .project-root img { width: 65px; height: 32px; margin: 0; }
+  body .project-tree ul { margin-left: 34px; }
+  body .project-tree ul ul { margin-left: 15px; }
+  body .project-tree li a { padding-block: 8px; }
+  .project-tree li::after { height: 18px; }
+}
+@media (max-width: 760px), (max-height: 920px) {
+  .project-tree > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    align-content: start;
+  }
   .project-tree .branch-toggle {
     display: grid;
     place-items: center;
@@ -242,11 +254,14 @@ body .project-tree a[aria-current] {
   }
   .branch-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
   body .project-tree .branch-toggle[aria-expanded="false"] + ul { display: none; }
-  .project-tree .project-root img { width: 65px; height: 32px; margin: 0; }
-  body .project-tree ul { grid-column: 1 / -1; margin-left: 34px; }
-  body .project-tree ul ul { margin-left: 15px; }
-  body .project-tree li a { padding-block: 8px; }
-  .project-tree li::after { height: 18px; }
+  .project-tree > div > ul { grid-column: 1 / -1; }
+}
+@media (min-width: 761px) and (max-width: 920px), (min-width: 761px) and (max-height: 920px) {
+  .project-tree { gap: 10px; }
+  .project-tree > div + div { padding-left: 10px; }
+  .project-tree > div { grid-template-columns: minmax(0, 1fr) 32px; }
+  body .project-tree .project-root { gap: 6px; font-size: 16px; }
+  .project-tree .project-root img { width: clamp(40px, 32vw - 204px, 64px); }
 }
 @media (max-width: 460px) {
   body nav.nav-main > ul, .joint nav.nav-main > ul { gap: clamp(5px, calc(14vw - 39px), 20px); padding-inline: 5px; }

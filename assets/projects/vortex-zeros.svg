@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+  <title>Level curves around three vortex zeros</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g fill="currentColor" fill-opacity=".06">
+    <path d="M17 61C22 30 55 27 79 15S131 3 154 18 215 26 222 57 202 108 171 105C147 104 132 89 107 93S69 111 42 100Q12 90 17 61Z"/>
+    <path d="M29 62C32 37 61 39 85 23S127 13 145 27C171 46 197 29 209 58S200 98 175 96C150 94 138 73 105 82 78 89 70 101 48 93Q25 84 29 62Z"/>
+    <path d="M40 64C43 44 66 50 91 31S134 21 135 41C136 63 108 60 93 71S64 94 50 84Q38 77 40 64Z"/>
+    <path d="M151 64C153 47 172 43 187 49S205 76 189 85 149 81 151 64Z"/>
+  </g>
+  <g class="mark" fill="currentColor" fill-opacity=".12" stroke-width="2">
+    <ellipse cx="64" cy="67" rx="13" ry="11" transform="rotate(-24 64 67)"/>
+    <ellipse cx="111" cy="41" rx="14" ry="10" transform="rotate(-22 111 41)"/>
+    <ellipse cx="175" cy="67" rx="11" ry="10" transform="rotate(18 175 67)"/>
+    <g fill-opacity="1" stroke="none">
+      <circle cx="63" cy="67" r="3.3"/>
+      <circle cx="112" cy="40" r="3.3"/>
+      <circle cx="176" cy="67" r="3.3"/>
+    </g>
+  </g>
+</svg>

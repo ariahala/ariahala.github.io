@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+  <title>Tilting the reference plane on a smaller ball</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .core { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .core { color: #ffac7a; }
+    }
+  </style>
+  <defs>
+    <circle id="ball" r="44" fill="currentColor" fill-opacity=".04" stroke-opacity=".6"/>
+    <clipPath id="frame"><circle r="44"/></clipPath>
+    <path id="arc" d="M-50 45Q0-25 50 5"/>
+    <path id="detail" d="M-50 26.25Q0-6.25 50-13.75"/>
+  </defs>
+  <g transform="translate(55 56)">
+    <use href="#ball"/>
+    <path d="M-51 0H51" stroke-dasharray="4 3"/>
+    <g clip-path="url(#frame)" class="core">
+      <use href="#arc" stroke-width="9" opacity=".12"/>
+      <use href="#arc" stroke-width="2.3"/>
+    </g>
+    <circle r="11"/>
+  </g>
+  <path d="M108 56h24m-6-5 6 5-6 5"/>
+  <g transform="translate(185 56)">
+    <use href="#ball"/>
+    <path d="M-47 18.8 47-18.8" stroke-dasharray="4 3"/>
+    <g clip-path="url(#frame)" class="core">
+      <use href="#detail" stroke-width="9" opacity=".12"/>
+      <use href="#detail" stroke-width="2.3"/>
+    </g>
+  </g>
+</svg>

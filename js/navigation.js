@@ -78,6 +78,42 @@
           <li><a href="/projects/anisotropic-genus.html#theorem-2-6">Optimal genus bound</a></li>
         </ul>
       </div>
+    </div>
+    <a class="project-topic" href="/projects.html#diffuse-approximations">Diffuse approximations <span aria-hidden="true">→</span></a>
+    <div class="project-tree">
+      <div>
+        <a class="project-root" href="/projects/geodesic-limits.html">
+          <img src="/assets/projects/geodesic-pairing.svg" alt="" width="120" height="56">
+          Geodesic limits
+        </a>
+        <ul>
+          <li><a href="/projects/geodesic-limits.html#discrepancy">Discrepancy estimate</a></li>
+          <li><a href="/projects/geodesic-limits.html#turning">Turning near vortex cores</a></li>
+          <li><a href="/projects/geodesic-limits.html#pairing">Opposite directions at a vertex</a></li>
+        </ul>
+      </div>
+      <div>
+        <a class="project-root" href="/projects/excess-decay.html">
+          <img src="/assets/projects/excess-slices.svg" alt="" width="120" height="56">
+          Decay of excess
+        </a>
+        <ul>
+          <li><a href="/projects/excess-decay.html#tilt-decay">Tilt-excess decay</a></li>
+          <li><a href="/projects/excess-decay.html#blow-down">Uniqueness of the blow-down</a></li>
+          <li><a href="/projects/excess-decay.html#rigidity">Two-dimensional rigidity</a></li>
+        </ul>
+      </div>
+      <div>
+        <a class="project-root" href="/projects/vortex-stability.html">
+          <img src="/assets/projects/vortex-zeros.svg" alt="" width="120" height="56">
+          Vortex stability
+        </a>
+        <ul>
+          <li><a href="/projects/vortex-stability.html#weights">Weights near vortex zeros</a></li>
+          <li><a href="/projects/vortex-stability.html#selection">The selection principle</a></li>
+          <li><a href="/projects/vortex-stability.html#stability">Quadratic stability</a></li>
+        </ul>
+      </div>
     </div>`;
   tab.innerHTML = `
     <details class="project-menu">
@@ -113,7 +149,7 @@
     });
   }
 
-  // On phones, keep the five papers in view and let readers unfold their links.
+  // On smaller screens, keep the paper titles in view and let readers unfold their links.
   for (const root of document.querySelectorAll('.project-tree .project-root')) {
     const toggle = document.createElement('button');
     toggle.type = 'button';
