@@ -3,23 +3,24 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/js/theme.js?v=20261015-toggle"></script>
+    <script src="/js/theme.js?v=20261015-toggle"></script>
     <title>Drawing in motion — Aria Halavati</title>
+    <meta name="description" content="Turn a suspended sphere threaded with moving filaments and compare the animation with Aria Halavati’s original pencil drawing.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700,400italic|Source+Code+Pro:400,700" type="text/css">
     <link rel="stylesheet" href="/css/font-awesome.min.css?v=20261002-fix" type="text/css">
     <link rel="stylesheet" href="/css/style.css?v=20261002-fix" type="text/css">
-    <link rel="stylesheet" href="/css/minimal-surfaces.css?v=20261215-phone">
-    <script src="/js/drawing-surfaces.js?v=20261002-crowded" defer></script>
-    <script src="/js/minimal-surfaces.js?v=20261114-background-toggle" defer></script>
+    <script src="/js/drawing-surfaces.js?v=20261218-threads" defer></script>
+    <script src="/js/drawing.js?v=20261218-threads" defer></script>
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/apple-touch-icon.png">
     <link rel="alternate" type="application/atom+xml" title="Aria Halavati" href="/atom.xml">
     <link rel="stylesheet" href="/css/navigation.css?v=20261218-weighted">
-  <script src="/js/navigation.js?v=20261218-weighted" defer></script>
-  <link rel="stylesheet" href="/css/theme.css?v=20261015-toggle">
-</head>
-  <body class="drawing-artwork" data-surface="sketch-constellation" data-surface-display="artwork">
+    <script src="/js/navigation.js?v=20261218-weighted" defer></script>
+    <link rel="stylesheet" href="/css/theme.css?v=20261015-toggle">
+    <link rel="stylesheet" href="/css/drawing.css?v=20261218-threads">
+  </head>
+  <body class="drawing-artwork">
     <nav class="nav-main" aria-label="Main navigation">
       <ul>
         <li class="hvr-underline-reveal"><a href="/talks.html">Talks</a></li>
@@ -39,17 +40,38 @@
       </ul>
     </nav>
 
-    <div class="container content">
-      <main>
-        <article class="drawing-caption">
+    <main>
+      <div class="art-stage">
+        <img id="original-sketch" src="/files/images/Drawing.JPG" alt="The original pencil drawing of a sphere threaded through its center, surrounded by coils and suspended beads.">
+        <canvas id="drawing" hidden tabindex="0" aria-label="A revolving sphere of fine threads, surrounded by suspended beads. Drag or use the arrow keys to turn it. Press Space to pause or play, P to pluck a thread, and Home to reset the view."></canvas>
+      </div>
+      <div class="art-bar">
+        <header>
           <h1>Drawing in motion</h1>
-          <p>A sphere, drifting beads, and twisting threads.</p>
-          <div class="drawing-controls">
-            <button id="surface-motion-toggle" type="button" aria-pressed="false">Pause motion</button>
-            <a href="/?surface=sketch-constellation">View on the website</a>
-          </div>
-        </article>
-      </main>
-    </div>
+          <p><span id="gesture-hint" hidden></span><a href="/?surface=sketch-constellation">Preview on homepage ↗</a></p>
+        </header>
+        <div class="playback" hidden>
+          <button type="button" id="surface-motion-toggle" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+              <path class="play" d="M7 4 20 12 7 20z"/>
+            </svg>
+          </button>
+          <label for="motion-speed">Speed</label>
+          <input type="range" id="motion-speed" min="0.25" max="2" step="0.25" value="1">
+          <output for="motion-speed">1×</output>
+        </div>
+        <button type="button" id="show-sketch" hidden aria-pressed="false">
+          <img src="/files/images/Drawing.JPG" width="32" height="40" alt="">
+          <span>Original sketch</span>
+        </button>
+        <button type="button" id="expand-art" hidden aria-label="Enter fullscreen" title="Enter fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            <path class="collapse" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+          </svg>
+        </button>
+      </div>
+    </main>
   </body>
 </html>
