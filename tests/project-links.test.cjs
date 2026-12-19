@@ -89,3 +89,16 @@ test('project links, diagrams, and proof steps have local targets', () => {
     }
   }
 });
+
+test('research drafts and papers share one descending sequence', () => {
+  const lists = [...read('papers.html').matchAll(/<ol class="paper-list"([^>]*)>(.*?)<\/ol>/gs)];
+  assert.equal(lists.length, 2);
+  const counts = lists.map(([, , html]) => (html.match(/<li class="paper-entry"/g) || []).length);
+  let next = counts[0] + counts[1];
+  for (const [i, [, attrs]] of lists.entries()) {
+    assert.match(attrs, /\breversed\b/);
+    const start = attrs.match(/\bstart="(\d+)"/)?.[1];
+    assert.equal(Number(start ?? counts[i]), next, 'Keep the first list’s start equal to the total entry count');
+    next -= counts[i];
+  }
+});

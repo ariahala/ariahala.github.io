@@ -1,5 +1,50 @@
+body nav.nav-main {
+  position: relative;
+  z-index: 40;
+  margin: 0;
+  font: 16px/1.58 "Source Sans Pro", Arial, sans-serif;
+}
+
+/* The middle column stays on the page axis regardless of link widths. */
+body nav.nav-main > ul {
+  display: grid;
+  grid-template-columns: 5em 6em 30px 6em 5em;
+  justify-content: center;
+  place-items: center;
+  gap: clamp(4px, 24vw - 88px, 26px);
+  min-height: 70px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-bottom: 1px solid var(--site-rule);
+}
+body nav.nav-main li.logo a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #0a3b76;
+  color: #fff;
+  font: bold 20px/1 Arial, sans-serif;
+  text-decoration: none;
+}
+[data-theme=dark] .nav-main li.logo a {
+  background: #9fbfe8;
+  color: #171b22;
+}
+.nav-main li.logo a:focus-visible { outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-main li.logo a:is(:hover, :focus-visible) { animation: home-ring .5s ease-out; }
+  @keyframes home-ring {
+    from { box-shadow: 0 0 0 0 var(--site-blue); }
+    to { box-shadow: 0 0 0 10px transparent; }
+  }
+}
+
 /* Resources remains a link; the adjacent disclosure opens the two guides. */
-body nav.nav-main { position: relative; z-index: 40; }
 .nav-main .nav-resources { position: relative; display: inline-flex; align-items: center; vertical-align: middle; }
 .nav-main .nav-resources > a { padding-right: .15rem; }
 .resource-menu summary { display: flex; align-items: center; justify-content: center; width: 2rem; min-height: 44px; color: #263663; cursor: pointer; list-style: none; }
@@ -12,51 +57,17 @@ body nav.nav-main { position: relative; z-index: 40; }
 .nav-main .resource-dropdown a:hover, .nav-main .resource-dropdown a:focus-visible { background: #f0f4f8; }
 .nav-main [aria-current="page"] { color: #0a3b76; font-weight: 700; }
 .nav-main a:focus-visible, .resource-menu summary:focus-visible { outline: 2px solid #365f92; outline-offset: -3px; }
-@media (max-width: 38rem) {
-  .nav-main > ul { display: flex; align-items: center; justify-content: center; }
-  .nav-main > ul > li > a { padding-left: clamp(.35rem, 2vw, .8rem); padding-right: clamp(.35rem, 2vw, .8rem); }
-  .nav-main .nav-resources > a { padding-right: 0; }
-  .resource-menu summary { width: 1.65rem; }
-}
 @media (prefers-reduced-motion: reduce) { .resource-menu summary svg { transition: none; } }
 
-/* Leave room for the Projects link at small widths. */
-@media (max-width: 425px) {
-  body nav.nav-main > ul { gap: clamp(8px, calc(12vw - 30px), 20px); padding-inline: 8px; }
-  body nav.nav-main .resource-menu summary { width: 18px; }
-}
-
 /* The joint project pages have their own typography and colour palette. */
+.joint { border-top-width: 4px; }
 .joint .nav-main {
   position: sticky;
   top: 0;
   background: var(--paper);
-  font: 16px/1.58 "Source Sans Pro", Arial, sans-serif;
   --site-panel: var(--wash);
 }
-.joint .nav-main > ul {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  min-height: 66px;
-  padding: 8px 20px;
-  border-bottom: 1px solid var(--rule);
-  list-style: none;
-  margin: 0;
-}
 .joint .nav-main > ul > li > a { display: block; padding: 7px 0; color: var(--blue); }
-.joint .nav-main li.logo a {
-  width: 30px;
-  height: 30px;
-  background: var(--blue);
-  color: var(--paper);
-  border-radius: 50%;
-  font: bold 20px/30px Arial, sans-serif;
-  text-align: center;
-  padding: 0;
-  text-decoration: none;
-}
 .joint .resource-menu summary { color: var(--blue); width: 22px; }
 .joint .nav-main .resource-dropdown {
   background: var(--surface);
@@ -217,8 +228,8 @@ body .project-tree a[aria-current] {
 .project-site .inline-sitemap { margin: -10px 0 22px; }
 .inline-sitemap summary { color: var(--site-blue); font: 600 16px/2 var(--project-sans); cursor: pointer; }
 @media (max-width: 760px) {
-  .joint .nav-main { font-size: 15px; }
-  .joint .nav-main > ul { gap: 23px; min-height: 62px; padding: 8px 16px; }
+  body nav.nav-main { font-size: 15px; }
+  body nav.nav-main > ul { min-height: 62px; }
   .nav-main .project-panel { width: min(440px, 96vw); padding: 14px 18px; }
   .project-tree { grid-auto-flow: row; gap: 6px; overflow-wrap: anywhere; }
   .project-tree > div + div { border: 0; border-top: 1px solid var(--site-rule); padding: 6px 0 0; }
@@ -264,16 +275,14 @@ body .project-tree a[aria-current] {
   .project-tree .project-root img { width: clamp(40px, 32vw - 204px, 64px); }
 }
 @media (max-width: 460px) {
-  body nav.nav-main > ul, .joint nav.nav-main > ul { gap: clamp(5px, calc(14vw - 39px), 20px); padding-inline: 5px; }
+  body nav.nav-main { font-size: clamp(12px, 3.6vw, 15px); }
+  body nav.nav-main > ul { padding-inline: 4px; }
   body nav.nav-main .resource-menu summary { width: 16px; }
   .nav-main .nav-resources { position: static; }
   body .nav-main .resource-dropdown { right: 12px; }
   .project-menu summary { gap: 2px; }
   .joint .bar { gap: 6px 20px; }
   .trail { font-size: .79rem; }
-}
-@media (max-width: 370px) {
-  body nav.nav-main, .joint nav.nav-main { font-size: 13px; }
 }
 @media print {
   .joint .nav-main, .inline-sitemap { display: none; }

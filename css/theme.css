@@ -48,48 +48,12 @@ blockquote { color: var(--site-muted); }
   outline-offset: 4px;
 }
 
-/* Keep the logo and its expanding ring outside any clipping context. */
-body .nav-main {
-  position: relative;
-  z-index: 10;
-  margin: 0;
-  font: 16px/1.58 "Source Sans Pro", Arial, sans-serif;
-}
 .resources-landing .nav-main, .resource-guide .nav-main { margin-bottom: 0; }
-body .nav-main > ul {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  min-height: 70px;
-  margin: 0;
-  padding: 10px 24px;
-  border: 0;
-  border-bottom: 1px solid var(--site-rule);
-  list-style: none;
-}
 body .nav-main > ul > li { margin: 0; padding: 0; }
 body .nav-main > ul > li > a {
   padding: 7px 0;
   color: var(--site-blue);
 }
-body .nav-main li.logo { overflow: visible; }
-body .nav-main li.logo a {
-  position: relative;
-  display: block;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  padding: 0;
-  border-radius: 50%;
-  background: var(--site-blue);
-  color: var(--site-paper);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 30px;
-  text-align: center;
-}
-.hvr-ripple-out::before { border-color: var(--site-blue); }
 .hvr-underline-reveal::before { background: var(--site-blue); }
 body .nav-main .nav-resources > a { padding-right: 0; }
 body .resource-menu summary { width: 22px; color: var(--site-blue); }
@@ -208,16 +172,12 @@ body:where(:not(.resource-guide):not(.resources-landing):not(.drawing-artwork)) 
   }
   .drawing-caption { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   h1, .page-title, .resources-heading h1, .guide-header h1 { font-size: 34px; }
-  body .nav-main { font-size: 15px; }
-  body .nav-main > ul { gap: 23px; min-height: 62px; padding: 8px 16px; }
   body > .container.content { padding: 32px 24px; }
   body:where(:not(.resource-guide):not(.resources-landing):not(.drawing-artwork)) > .container.content {
     padding: 32px 24px;
   }
 }
 @media (max-width: 370px) {
-  body .nav-main { font-size: 14px; }
-  body .nav-main > ul { gap: 14px; }
   body > .container.content,
   body:where(:not(.resource-guide):not(.resources-landing):not(.drawing-artwork)) > .container.content {
     padding: 28px 19px;

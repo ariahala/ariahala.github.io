@@ -7,6 +7,16 @@
   margin-bottom: 1.5rem;
 }
 
+.paper-section {
+  margin: 0 0 1rem;
+}
+
+.paper-list + .paper-section {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--site-rule);
+}
+
 .paper-list {
   padding-left: 1.4rem;
   margin-bottom: 0;
