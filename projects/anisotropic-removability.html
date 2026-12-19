@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How a weight built from gaps between sheets removes a puncture on a stable anisotropic minimal surface. An illustrated proof map with a separate argument for finite genus.">
+  <meta name="author" content="Antonio De Rosa, Aria Halavati and Ling Wang">
+  <meta name="referrer" content="no-referrer">
+  <title>Removable Singularities for Anisotropic Minimal Surfaces · De Rosa, Halavati and Wang</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/anisotropic-removability.html">
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="/js/theme.js?v=20261015-toggle"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <link rel="stylesheet" href="../css/preprints.css">
+  <link rel="stylesheet" href="../css/proof-map.css?v=20261218">
+  <link rel="stylesheet" href="../css/anisotropic-removability.css">
+  <script defer src="../js/proof-map.js?v=2"></script>
+  <script defer src="../js/anisotropic-removability.js"></script>
+  <link rel="stylesheet" href="/css/navigation.css?v=20261218-weighted">
+  <script defer src="/js/navigation.js?v=20261218-weighted"></script>
+</head>
+<body class="joint preprint">
+    <nav class="nav-main" aria-label="Main navigation">
+      <ul>
+        <li class="hvr-underline-reveal"><a href="/talks.html">Talks</a></li>
+        <li class="hvr-underline-reveal"><a href="/papers.html">Papers</a></li>
+        <li class="logo"><a class="hvr-ripple-out" href="/" aria-label="Aria Halavati home">A</a></li>
+        <li class="nav-resources">
+          <a href="/resources.html">Resources</a>
+          <details class="resource-menu">
+            <summary aria-label="Resources submenu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+            <ul class="resource-dropdown">
+              <li><a href="/geometric-measure-theory.html">Geometric Measure Theory</a></li>
+              <li><a href="/ginzburg-landau.html">Ginzburg Landau</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
+      </ul>
+    </nav>
+<main>
+<nav class="project-path" aria-label="Breadcrumb"><div class="trail"><a href="/projects.html">Projects</a><a href="/projects.html#anisotropic-minimal-surfaces">Anisotropic minimal surfaces</a><span aria-current="page">Removable singularities</span></div></nav>
+
+<header class="mast paper-title removal-heading">
+  <div>
+    <p class="eyebrow">Research draft · December 2026</p>
+    <h1>Removable Singularities for Anisotropic Minimal Surfaces</h1>
+    <p class="authors"><span>Antonio De Rosa</span><b>·</b><span>Aria Halavati</span><b>·</b><span>Ling Wang</span></p>
+    <p class="line-links">
+      <a href="../files/papers/removable-singularities.pdf">Paper (PDF)</a>
+      <a href="../files/papers/removable-singularities/PROOF_MAP.html">Reading guides</a>
+      <a href="https://github.com/ariahala/anisotropic-removable-singularity">GitHub (private)</a>
+      <a href="#ai-disclosure">AI disclosure</a>
+    </p>
+  </div>
+  <div class="purpose"><span class="overline">Goal</span><em>understanding, reorganizing and formalizing</em></div>
+</header>
+
+<p class="removal-question">Can a surface pile up in infinitely many sheets near a missing point? For a properly embedded anisotropic minimal surface in a three-manifold, either <a href="#stable">stability</a> or <a href="#finite-genus">finite genus</a> near that point forces the surface to extend as one embedded disk. The stable proof works by changing how we count the sheets.</p>
+
+<section class="gap-model" id="gap" aria-labelledby="gap-question">
+  <div class="gap-intro">
+    <p class="eyebrow">The stable case · Two sheets</p>
+    <h2 id="gap-question">Why use the gap as a weight?</h2>
+    <p>Picture two sheets near a puncture <i>p</i>. From a point <i>x</i> at distance <i>r</i> from <i>p</i>, travel along the normal a distance <i>h</i> to the other sheet. The closer the sheets, the less weight we want to give them.</p>
+    <p class="gap-formula"><i>W</i> = <i>r</i><sup>α</sup> (<i>h</i>/<i>r</i>)<sup>α − θ</sup> = <i>r</i><sup>θ</sup> <i>h</i><sup>α − θ</sup></p>
+    <p>The area of a rescaled annulus can grow as we approach the puncture. The exponent α measures this growth. Using a smaller power θ of <i>r</i> makes the radial cutoff cheaper. The gap takes up the remaining power α − θ.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 400 151" role="img" aria-labelledby="gap-figure-title">
+      <title id="gap-figure-title">The distance from the puncture p to x is r. The normal gap between the graphs at x is h.</title>
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path id="lower-sheet" d="M75 132 C148 132 200 102 274 102 S345 121 386 112"/>
+        <use href="#lower-sheet" id="upper-sheet" transform="translate(0 -38.4)"/>
+        <path d="M34 102 H274 M274 12 V142" stroke-width="1.2" stroke-dasharray="4 5" opacity=".66"/>
+        <circle cx="34" cy="102" r="4.3" stroke="var(--pin)"/>
+        <path id="gap-segment" d="M274 102 V63.6" stroke="var(--pin)" stroke-width="2.6"/>
+      </g>
+      <g fill="var(--pin)">
+        <circle id="upper-point" cx="274" cy="63.6" r="3.7"/>
+        <circle cx="274" cy="102" r="3.7"/>
+      </g>
+      <g fill="currentColor">
+        <text x="13" y="106">p</text><text x="52" y="95">r</text>
+        <text x="255" y="124">x</text><text id="gap-label" x="286" y="89" fill="var(--pin)">h</text>
+      </g>
+    </svg>
+    <figcaption>
+      <div class="gap-control" hidden>
+        <label for="relative-gap">Gap <i>h</i>/<i>r</i></label>
+        <input type="range" min="1" max="25" value="16" id="relative-gap">
+        <output for="relative-gap" id="gap-fraction">0.16</output>
+      </div>
+      <p>For <span class="gap-power">α − θ = ½</span>, the gap multiplies the radial weight by <output id="gap-factor" for="relative-gap">0.40</output>.</p>
+    </figcaption>
+  </figure>
+  <div class="gap-estimate">
+    <h3>What does this buy us?</h3>
+    <p>To first order, <i>h</i> is a positive Jacobi field. Testing its logarithmic equation against a cutoff weight <i>w</i> controls the cost of differentiating the gap.</p>
+    <p class="gap-formula">‖∇ log <i>h</i>‖<sub><i>w</i></sub> ≤ ‖∇ log <i>w</i>‖<sub><i>w</i></sub> <span>+ lower order terms</span></p>
+    <p>Both norms use the same ellipticity tensor and weighted area. The leading constant is <strong>one</strong>. So when we test with the final weight, multiplying by α − θ &lt; 1 leaves room to absorb errors.</p>
+    <details>
+      <summary>Where does the constant one come from?</summary>
+      <p>In the linear model, dividing the Jacobi equation by <i>h</i> gives −div(<i>P</i>∇ log <i>h</i>) = <i>q</i> + |∇ log <i>h</i>|<sub><i>P</i></sub>². Here <i>P</i> is the ellipticity tensor and <i>q</i> the Jacobi potential.</p>
+      <p>Take <i>w</i> = φ² for a compactly supported test function φ. Integration by parts pairs ∇ log <i>h</i> with ∇ log <i>w</i> in the measure <i>w</i> dμ, where μ is surface area. Cauchy–Schwarz gives the coefficient one, and <i>q</i> ≥ −<i>C</i> bounds the remaining term. <a href="../files/papers/removable-singularities.pdf#page=11">Lemma 2.1</a> controls the error for actual graphs.</p>
+    </details>
+  </div>
+  <div class="gap-many">
+    <h3>What if the nearest sheet changes?</h3>
+    <p>A single tiny gap can hide how many other sheets are nearby. Grow a normal interval until it captures enough weighted mass. Average the logarithm of its length over different thresholds and positions. This gives a regularized separation scale.</p>
+    <p>The <a href="#moment">first test</a> controls the error where the graphs get small. The <a href="#contraction">weighted inequality in the second test</a> forces a positive radial derivative on average. Integration by parts rules this out, so the puncture is <a href="#stable">removable</a>.</p>
+    <a class="source" href="../files/papers/removable-singularities/guides/separation.html#gap-demo">Try the many-sheet example →</a>
+  </div>
+</section>
+
+<section class="proof" id="proof" aria-label="Interactive proof map">
+  <div class="toolbar">
+    <h2><a href="#proof">Proof map</a></h2>
+    <a href="../files/papers/removable-singularities.pdf#page=6">Proof outline · pp. 6–9</a>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+    </select>
+  </div>
+  <p class="hint">Start with <a href="#weights">the construction of <i>W</i></a>. Follow the arrows to see where each estimate is used. The <a href="#finite-genus">finite genus argument</a> is independent of stability.</p>
+  <div class="workspace">
+    <div class="maps">
+      <nav class="graph removability-map" data-map="proof" data-default="weights" aria-label="Proof steps">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node wide-node" style="grid-area: area" href="#area">
+          <span class="ref">Proposition 3.1</span>
+          <img class="drawing" src="../assets/projects/removability-wulff.svg" width="240" height="112" alt="Nested Wulff balls centered at the puncture.">
+          <span class="node-title">Area in Wulff balls</span>
+        </a>
+        <a class="node" style="grid-area: saddles" href="#saddles">
+          <span class="ref">Lemma 3.3</span>
+          <img class="drawing" src="../assets/projects/removability-saddle.svg" width="240" height="112" alt="A tangent plane cuts a saddle into four sectors.">
+          <span class="node-title">Counting saddles</span>
+        </a>
+        <a class="node" style="grid-area: capacity" href="#capacity">
+          <span class="ref">Proposition 3.4</span>
+          <span class="node-title">Why α is less than one</span>
+        </a>
+        <a class="node" style="grid-area: sheets" href="#sheets">
+          <span class="ref">Theorem 4.1</span>
+          <span class="node-title">Where can we measure a gap?</span>
+        </a>
+        <a class="node result" style="grid-area: finite-genus" href="#finite-genus">
+          <span class="ref">Theorem 1.2</span>
+          <span class="node-title">Removal under finite genus</span>
+        </a>
+        <a class="node wide-node" style="grid-area: weights" href="#weights">
+          <span class="ref">Section 6.2</span>
+          <img class="drawing" src="../assets/projects/removability-count.svg" width="240" height="112" alt="A normal interval meets several sheets with different weights.">
+          <span class="node-title">Construct the weight W</span>
+        </a>
+        <a class="node" style="grid-area: estimate" href="#estimate">
+          <span class="ref">Equation (6.9)</span>
+          <span class="node-title">The gap equation after averaging</span>
+        </a>
+        <a class="node" style="grid-area: averaging" href="#averaging">
+          <span class="ref">Lemma 6.3</span>
+          <span class="node-title">Keep the coefficient below one</span>
+        </a>
+        <a class="node" style="grid-area: flux" href="#flux">
+          <span class="ref">Proposition 5.1</span>
+          <span class="node-title">Intrinsic radial flux</span>
+        </a>
+        <a class="node" style="grid-area: moment" href="#moment">
+          <span class="ref">Proposition 6.2</span>
+          <span class="node-title">First test · Control the cutoff error</span>
+        </a>
+        <a class="node" style="grid-area: turn" href="#turn">
+          <span class="ref">Lemma 7.1</span>
+          <img class="drawing" src="../assets/projects/removability-turn.svg" width="240" height="112" alt="An almost circular path on a sphere ends close to the starting point on another sheet.">
+          <span class="node-title">One turn gives the upper bound</span>
+        </a>
+        <a class="node" style="grid-area: contraction" href="#contraction">
+          <span class="ref">Section 7.3</span>
+          <span class="node-title">Second test · Prove the weighted inequality</span>
+        </a>
+        <a class="node result wide-node" style="grid-area: stable" href="#stable">
+          <span class="ref">Theorem 1.1</span>
+          <img class="drawing" src="../assets/projects/removability-disk.svg" width="240" height="112" alt="A punctured sheet extends through its missing point as an embedded disk.">
+          <span class="node-title">Removal under stability</span>
+        </a>
+        <a class="node" style="grid-area: simon-smith" href="#simon-smith">
+          <span class="ref">Corollary 8.1</span>
+          <span class="node-title">Simon–Smith limits</span>
+        </a>
+        <a class="node" style="grid-area: compactness" href="#compactness">
+          <span class="ref">Corollary 8.3</span>
+          <span class="node-title">Compactness</span>
+        </a>
+        <a class="node" style="grid-area: widths" href="#widths">
+          <span class="ref">Theorem 8.4</span>
+          <span class="node-title">Realizing every p-width</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="area" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 3.1</span><a href="../files/papers/removable-singularities.pdf#page=16" target="_blank" rel="noopener">Paper p. 16 ↗</a></div>
+          <h2 tabindex="-1">Area in Wulff balls</h2>
+          <p>How much surface can accumulate at a missing point? Properness gives finite area in each compact annulus. To control the whole punctured ball, use the Wulff shape of the integrand frozen at its center.</p>
+          <p>A radial vector field adapted to the local energy gives the right sign at the inner boundary. Stationarity alone then bounds area by <i>Cr</i><sup>σ</sup> for some 1 &lt; σ &lt; 2. This suffices to extend stationarity across the point.</p>
+          <p>The two proofs now diverge. One counts tangencies using topology. The other controls the separation between sheets using stability.</p>
+        </article>
+        <article id="capacity" data-uses="area">
+          <div class="labelpair"><span class="overline">Proposition 3.4</span><a href="../files/papers/removable-singularities.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
+          <h2 tabindex="-1">Why α is less than one</h2>
+          <p>Divide the area in each dyadic annulus by the square of its outer radius. Let α measure the exponential growth rate of these ratios in the annulus index, using base two.</p>
+          <p>If α vanishes, testing stability with arbitrarily small powers of the radius gives finite total curvature and removes the point. The Wulff estimate gives α ≤ 2 − σ &lt; 1. Any counterexample must therefore satisfy 0 &lt; α &lt; 1.</p>
+          <p>On a long band of annuli, the starting density is proportional to <i>r</i><sup>α</sup> times a slow cutoff. Lowering α directly could concentrate the mass at the inner edge. The gap factor compensates for this.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Removal criterion · p. 18 ↗</a></div>
+        </article>
+        <article id="sheets" data-uses="">
+          <div class="labelpair"><span class="overline">Theorem 4.1</span><a href="../files/papers/removable-singularities.pdf#page=26" target="_blank" rel="noopener">Paper p. 26 ↗</a></div>
+          <h2 tabindex="-1">Where can we measure a gap?</h2>
+          <p>To measure a gap, we first need two sheets that are graphs over a common disk. Consider a stable surface on one side of a stationary graph.</p>
+          <p>Points sufficiently close to the graph lie on graphical disks of a definite size, even if the allowed area grows like a fixed power of the inverse height. This lets us follow neighboring sheets on the local curvature scale.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=50" target="_blank" rel="noopener">Lifting to a neighboring sheet · p. 50 ↗</a></div>
+        </article>
+        <article id="weights" data-uses="capacity sheets">
+          <div class="labelpair"><span class="overline">Section 6.2</span><a href="../files/papers/removable-singularities.pdf#page=52" target="_blank" rel="noopener">Paper p. 52 ↗</a></div>
+          <h2 tabindex="-1">Construct the weight W</h2>
+          <p><i>W</i> tells us how much to count each patch of surface. The weighted area <i>W</i> d<i>m</i> has mass one, where d<i>m</i> = <i>r</i><sup>−2</sup> dμ and μ is surface area.</p>
+          <p>At <i>x</i>, expand a normal interval of length <i>t r</i>. Let σ(<i>t</i>) be the sum of <i>W</i> at all intersections, including <i>x</i>. Stop at the first <i>t</i> for which σ(<i>t</i>) <i>t</i><sup>θ</sup> reaches a threshold, or at a fixed cap. Call this length in units of <i>r</i> the scale <i>t</i><sub>*</sub>.</p>
+          <p class="gap-formula"><i>W</i><sub>new</sub> ∝ <i>W</i> exp(<i>c</i>θ avg log <i>t</i><sub>*</sub>)</p>
+          <p>Average over thresholds and the position of <i>x</i> in the interval. Normalize and repeat, lowering the current radial exponent θ by <i>c</i>θ each time, starting from α.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities/guides/separation.html#gap-demo">Try the many-sheet example →</a><a href="../files/papers/removable-singularities/guides/separation.html">Work through one update →</a></div>
+        </article>
+        <article id="estimate" data-uses="weights">
+          <div class="labelpair"><span class="overline">Equation (6.9)</span><a href="../files/papers/removable-singularities.pdf#page=55" target="_blank" rel="noopener">Paper p. 55 ↗</a></div>
+          <h2 tabindex="-1">The gap equation after averaging</h2>
+          <p>Suppose the threshold is crossed just as a new sheet enters. For a fixed position of the center in the interval, <i>t</i><sub>*</sub> is then proportional to the relative gap <i>h</i>/<i>r</i>. Writing <i>D</i> = <i>r</i>∇<sub>Σ</sub>, we get</p>
+          <p class="gap-formula"><i>D</i> log <i>t</i><sub>*</sub> = <i>D</i> log <i>h</i> − <i>D</i> log <i>r</i>.</p>
+          <p>This trades a piece of the radial derivative for a gap derivative. When two sheets switch their order of entry, the principal extra term is a squared difference with the favorable sign. That is how the constant-one estimate for a single gap survives averaging.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=11" target="_blank" rel="noopener">The two-graph estimate · p. 11 ↗</a></div>
+        </article>
+        <article id="averaging" data-uses="weights">
+          <div class="labelpair"><span class="overline">Lemma 6.3</span><a href="../files/papers/removable-singularities.pdf#page=56" target="_blank" rel="noopener">Paper p. 56 ↗</a></div>
+          <h2 tabindex="-1">Keep the coefficient below one</h2>
+          <p>What if the threshold is reached between the arrivals of two sheets? The crossing length then depends on the masses already in the interval. Differentiating gives averages of derivatives from the preceding step.</p>
+          <p>Each update introduces a gap term with coefficient <i>c</i>θ. The coefficients add to α − θ<sub>N</sub> &lt; 1, where θ<sub>N</sub> is the final exponent. Repeated averaging could use up the margin below one.</p>
+          <p>Appendix A bounds the loss in each average on a line. Lemma 6.3 transfers the bounds to moving normals, all measured with the final weight.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=84" target="_blank" rel="noopener">Averages on an ordered line · p. 84 ↗</a></div>
+        </article>
+        <article id="flux" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 5.1</span><a href="../files/papers/removable-singularities.pdf#page=42" target="_blank" rel="noopener">Paper p. 42 ↗</a></div>
+          <h2 tabindex="-1">Intrinsic radial flux</h2>
+          <p>Measure distance along the surface from a family of centers, allowing a small offset at each center. A direction-dependent correction accounts for anisotropy.</p>
+          <p>Where two minimizing regions meet, both outward fluxes contribute with the same sign. The flux estimate gives control precisely where the local curvature radius becomes small.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=43" target="_blank" rel="noopener">One turn on an intrinsic level · p. 43 ↗</a></div>
+        </article>
+        <article id="moment" data-uses="flux estimate averaging">
+          <div class="labelpair"><span class="overline">Proposition 6.2</span><a href="../files/papers/removable-singularities.pdf#page=53" target="_blank" rel="noopener">Paper p. 53 ↗</a></div>
+          <h2 tabindex="-1">First test · Control the cutoff error</h2>
+          <p>Let <i>d</i><sub>0</sub> be the local curvature radius and <i>r</i> the distance to the puncture. Cutting off where <i>d</i><sub>0</sub> is small costs a factor comparable to (<i>r</i>/<i>d</i><sub>0</sub>)².</p>
+          <p>Test the averaged gap equations with an extra factor that grows as <i>d</i><sub>0</sub>/<i>r</i> shrinks. The flux estimate gives a bound for a power of <i>r</i>/<i>d</i><sub>0</sub> strictly greater than two in the weighted measure.</p>
+          <p>The extra power makes the cutoff error tend to zero. This lets us test again with just the final density, corrected for anisotropy and cut off at the edges.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=61" target="_blank" rel="noopener">Proof of the moment bound · p. 61 ↗</a></div>
+        </article>
+        <article id="contraction" data-uses="moment">
+          <div class="labelpair"><span class="overline">Section 7.3</span><a href="../files/papers/removable-singularities.pdf#page=69" target="_blank" rel="noopener">Paper p. 69 ↗</a></div>
+          <h2 tabindex="-1">Second test · Prove the weighted inequality</h2>
+          <p>Let θ be the last exponent and <i>D</i> = <i>r</i>∇<sub>Σ</sub>. A bounded angular correction <i>g</i> accounts for anisotropy. Write Γ = <i>D</i> log(<i>W</i><sub>N</sub> e<sup>θ<i>g</i></sup>) for the derivative of the corrected log weight and <i>X</i> = <i>D</i>(log <i>r</i> + <i>g</i>) for the corrected radial field.</p>
+          <p>Testing every gap equation with the final density gives the contraction</p>
+          <p class="gap-formula">‖Γ − θ<i>X</i>‖ ≤ α<sub>1</sub> ‖Γ‖ + <i>o</i>(θ).</p>
+          <p>Here α &lt; α<sub>1</sub> &lt; 1. Both norms use the tensor <i>P</i> and the same normalized, cut off measure proportional to <i>W</i><sub>N</sub> e<sup>θ<i>g</i></sup> d<i>m</i>.</p>
+          <p>It follows that ‖Γ‖ is of order at most θ. Stability and the radial identity keep ‖<i>X</i>‖ away from zero. Squaring the inequality now gives ⟨Γ, <i>X</i>⟩ ≥ <i>c</i><sub>0</sub>θ.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=71" target="_blank" rel="noopener">Figure 7.4 · p. 71 ↗</a></div>
+        </article>
+        <article id="turn" data-uses="contraction">
+          <div class="labelpair"><span class="overline">Lemma 7.1</span><a href="../files/papers/removable-singularities.pdf#page=65" target="_blank" rel="noopener">Paper p. 65 ↗</a></div>
+          <h2 tabindex="-1">One turn gives the upper bound</h2>
+          <p>Follow a level curve on a sphere around the puncture. On a plane through the center, one full turn would return to the starting point. On the surface it can end on a different sheet.</p>
+          <p>The gap to the returning sheet controls the change in normal. This makes the angular error small enough to integrate by parts in the radial direction. The main term is a negative weighted integral of the squared normal component of the radial direction.</p>
+          <p>Thus the radial pairing ⟨Γ, <i>X</i>⟩ is at most <i>o</i>(θ). The second test forces the same quantity to be at least <i>c</i><sub>0</sub>θ. This is impossible as θ decreases to zero.</p>
+        </article>
+        <article id="stable" data-uses="turn contraction">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/papers/removable-singularities.pdf#page=2" target="_blank" rel="noopener">Paper p. 2 ↗</a></div>
+          <h2 tabindex="-1">Removal under stability</h2>
+          <p>Suppose a properly embedded anisotropic minimal surface in a punctured ball approaches the center. If all components are stable in one common punctured neighborhood, the closure is a single embedded disk near the center. Stability extends across it.</p>
+          <p>The ambient three-manifold has a C⁴ metric. The energy density is positive, uniformly elliptic and C³ on unoriented two-planes. The theorem requires no area or genus bound.</p>
+          <p>The key step is to estimate one radial integral twice. The separation weight forces it to be positive, while integration by parts makes that impossible.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities/guides/stability.html">Follow the stable proof →</a><a href="../files/papers/removable-singularities.pdf#page=8" target="_blank" rel="noopener">Figure 1.1 · p. 8 ↗</a></div>
+        </article>
+        <article id="saddles" data-uses="area">
+          <div class="labelpair"><span class="overline">Lemma 3.3</span><a href="../files/papers/removable-singularities.pdf#page=19" target="_blank" rel="noopener">Paper p. 19 ↗</a></div>
+          <h2 tabindex="-1">Counting saddles</h2>
+          <p>A linear height function measures the tilt of a surface relative to parallel planes. For an energy that varies with position, the planes themselves may fail to be stationary. We perturb them into a foliation by stationary disks.</p>
+          <p>In almost every direction, interior tangencies are saddles. A barrier at the puncture forces every piece on either side of a regular level away from that point to reach the fixed outer boundary.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Finite total curvature · p. 18 ↗</a></div>
+        </article>
+        <article id="finite-genus" data-uses="saddles">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/papers/removable-singularities.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">Removal under finite genus</h2>
+          <p>Suppose a properly embedded stationary surface in a punctured ball has finite genus near the missing point. We impose no stability condition and no bound on the number of ends.</p>
+          <p>The genus and the critical points on a fixed outer boundary bound the number of saddles. Integrating this count over directions gives finite total curvature. The surface extends through the missing point as one embedded disk.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities/guides/finite-genus.html">Follow the tangency count →</a></div>
+        </article>
+        <article id="simon-smith" data-uses="stable">
+          <div class="labelpair"><span class="overline">Corollary 8.1</span><a href="../files/papers/removable-singularities.pdf#page=72" target="_blank" rel="noopener">Paper p. 72 ↗</a></div>
+          <h2 tabindex="-1">Simon–Smith limits</h2>
+          <p>The earlier anisotropic Simon–Smith construction gives a limit smooth away from at most one point. Near that point the punctured support is stable. Removing the point preserves the width and the integer multiplicity of the disk.</p>
+          <p>This extends the earlier regularity step beyond its two alternative conditions on the integrand. A genus bound with multiplicities still requires a separate argument.</p>
+          <div class="line-links"><a href="anisotropic-genus.html#removability">Earlier removal theorem →</a></div>
+        </article>
+        <article id="compactness" data-uses="stable">
+          <div class="labelpair"><span class="overline">Corollary 8.3</span><a href="../files/papers/removable-singularities.pdf#page=73" target="_blank" rel="noopener">Paper p. 73 ↗</a></div>
+          <h2 tabindex="-1">Compactness</h2>
+          <p>Assume a uniform mass bound and at most <i>I</i> separated regions of instability. After passing to a subsequence, convergence is locally graphical with multiplicity away from at most <i>I</i> points.</p>
+          <p>At each exceptional point stability passes to the limit on compact annuli. The puncture is removable, so the limiting support is smooth even where the convergence can fail to be graphical.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=73" target="_blank" rel="noopener">Stability from annuli · p. 73 ↗</a></div>
+        </article>
+        <article id="widths" data-uses="stable">
+          <div class="labelpair"><span class="overline">Theorem 8.4</span><a href="../files/papers/removable-singularities.pdf#page=75" target="_blank" rel="noopener">Paper p. 75 ↗</a></div>
+          <h2 tabindex="-1">Realizing every p-width</h2>
+          <p>On a closed connected three-manifold, every anisotropic <i>p</i>-width is realized by disjoint smooth closed embedded anisotropic minimal surfaces with positive integer multiplicities.</p>
+          <p>Select a limit that is almost minimizing in small annuli. Overlapping replacements establish regularity there. Stability then removes the center.</p>
+          <p>In ambient dimension three this extends the smooth realization theorem of the Weyl law project to the general elliptic integrands considered here, without assuming closeness to area.</p>
+          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=75" target="_blank" rel="noopener">Selecting the limit · p. 75 ↗</a><a href="anisotropic-weyl.html#realization">Smooth realization in the Weyl law →</a></div>
+        </article>
+        <div class="step-controls" hidden>
+          <button type="button" data-shift="-1">← Previous step</button>
+          <button type="button" data-shift="1">Next step →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+</section>
+
+<section class="companion">
+  <p class="eyebrow">Reading guide</p>
+  <h2>From the gap to a smooth disk</h2>
+  <p>With stability, see <a href="../files/papers/removable-singularities/guides/separation.html">how one update changes the weight</a>. Then follow <a href="../files/papers/removable-singularities/guides/stability.html">the two tests</a> to the contradiction that proves <a href="#stable">Theorem 1.1</a>.</p>
+  <p>With finite genus, the proof takes a separate route. Starting from the same <a href="#area">area estimate</a>, a <a href="../files/papers/removable-singularities/guides/finite-genus.html">count of tangencies</a> gives finite total curvature and <a href="#finite-genus">Theorem 1.2</a> without assuming stability.</p>
+  <p>The <a href="../files/papers/removable-singularities/guides/applications.html">applications</a> use the stable theorem to fill in missing points in a <a href="#simon-smith">Simon–Smith limit</a>, a <a href="#compactness">varifold limit</a> or a surface <a href="#widths">realizing a width</a>.</p>
+  <a class="source" href="../files/papers/removable-singularities/PROOF_MAP.html">Read the detailed guides and result index →</a>
+</section>
+
+<section id="ai-disclosure" class="disclosure">
+  <h2>AI disclosure</h2>
+  <p>We made extensive use of OpenAI's ChatGPT Astra 6.3 and Codex to generate this draft. We are sharing it for transparency and independent review. We will reorganize and rewrite the paper for clarity and formalize the proofs in Lean. <a href="../files/papers/removable-singularities.pdf#page=1">Paper p. 1 ↗</a></p>
+  <p><a href="../files/papers/removable-singularities.pdf.ots" download>Download the OpenTimestamps receipt for the PDF</a></p>
+</section>
+
+<nav class="related" aria-label="Related projects">
+  <a href="../projects.html#anisotropic-removability">← All projects</a>
+  <a href="anisotropic-genus.html#removability">Simon–Smith min–max with genus bound →</a>
+  <a href="anisotropic-weyl.html#realization">The anisotropic Weyl law →</a>
+</nav>
+</main>
+</body>
+</html>

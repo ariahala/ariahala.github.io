@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Nested Wulff balls centered at the puncture</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g transform="translate(120 56) rotate(-12)">
+    <path d="M-78 0C-78-30-61-45 0-45S78-30 78 0 61 45 0 45-78 30-78 0Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="M-78 0C-78-17-48-19 0-19S78-17 78 0M0-45C-30-45-36-30-36 0S-30 45 0 45" stroke-dasharray="3 4" opacity=".66"/>
+    <path d="M-78 0C-78 17-48 19 0 19S78 17 78 0M0-45C30-45 36-30 36 0S30 45 0 45"/>
+    <g class="mark">
+      <path d="M-39 0C-39-15-30-22 0-22S39-15 39 0 30 22 0 22-39 15-39 0Z" fill="currentColor" fill-opacity=".15"/>
+      <path d="M-39 0C-39 8-24 10 0 10S39 8 39 0"/>
+      <circle r="3" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

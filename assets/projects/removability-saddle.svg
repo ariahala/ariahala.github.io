@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>The tangent plane cuts a saddle into four sectors</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g transform="translate(120 58)">
+    <path d="M-107.00 -24.00Q-20.00 -55.00 67.00 -36.00Q87.00 19.00 107.00 24.00Q20.00 5.00 -67.00 36.00Q-87.00 31.00 -107.00 -24.00Z" fill="currentColor" fill-opacity=".08"/>
+    <g opacity=".5" stroke-width="1">
+      <path d="M-102.00 -11.03Q-15.00 -42.03 72.00 -23.03M-85.25 -30.97Q-65.25 24.03 -45.25 29.03"/>
+      <path d="M-97.00 0.38Q-10.00 -30.62 77.00 -11.62M-63.50 -36.38Q-43.50 18.62 -23.50 23.62"/>
+      <path d="M-92.00 10.22Q-5.00 -20.78 82.00 -1.78M-41.75 -40.22Q-21.75 14.78 -1.75 19.78"/>
+      <path d="M-87.00 18.50Q0.00 -12.50 87.00 6.50M-20.00 -42.50Q0.00 12.50 20.00 17.50"/>
+      <path d="M-82.00 25.22Q5.00 -5.78 92.00 13.22M1.75 -43.22Q21.75 11.78 41.75 16.78"/>
+      <path d="M-77.00 30.38Q10.00 -0.62 97.00 18.38M23.50 -42.38Q43.50 12.62 63.50 17.62"/>
+      <path d="M-72.00 33.97Q15.00 2.97 102.00 21.97M45.25 -39.97Q65.25 15.03 85.25 20.03"/>
+    </g>
+    <path class="mark" d="M-107.00 -24.00L107.00 24.00M-67.00 36.00L67.00 -36.00" stroke-width="2.2"/>
+    <circle class="mark" r="3.8" fill="currentColor"/>
+  </g>
+</svg>

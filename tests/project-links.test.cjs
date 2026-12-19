@@ -16,7 +16,7 @@ test('published project pages and bookmarks still exist', () => {
   const bookmarks = {
     'projects.html': [
       'cylindrical-singularities', 'r9', 'halavati-spolaor-analyticity', 'halavati-spolaor-cylindrical',
-      'anisotropic-minimal-surfaces', 'anisotropic-weyl', 'anisotropic-genus',
+      'anisotropic-minimal-surfaces', 'anisotropic-removability', 'anisotropic-weyl', 'anisotropic-genus',
       'diffuse-approximations', 'geodesic-limits', 'excess-decay', 'vortex-stability', 'weighted-inequalities',
     ],
     'projects/r9.html': ['files', 'ai-disclosure'],
@@ -25,6 +25,9 @@ test('published project pages and bookmarks still exist', () => {
     'projects/cylindrical.html': ['proof', 'connector', 'end', 'gluing', 'ai-disclosure'],
     'projects/anisotropic-genus.html': ['proof', 'replacements', 'removability', 'lifting', 'theorem-2-6'],
     'projects/anisotropic-weyl.html': ['proof', 'weyl-law', 'realization', 'equidistribution', 'ai-disclosure'],
+    'projects/anisotropic-removability.html': ['proof', 'weights', 'stable', 'finite-genus', 'simon-smith', 'widths', 'ai-disclosure'],
+    'files/papers/removable-singularities/PROOF_MAP.html': ['building-the-weight', 'the-weighted-inequality', 'what-the-estimate-rules-out', 'results-by-number'],
+    'files/papers/removable-singularities/guides/separation.html': ['gap-demo', 'gap-demo-input', 'one-update-in-section-6'],
     'projects/geodesic-limits.html': ['proof', 'discrepancy', 'turning', 'pairing', 'theorem-a', 'ai-disclosure'],
     'projects/excess-decay.html': ['proof', 'tilt-decay', 'blow-down', 'rigidity'],
     'projects/vortex-stability.html': ['proof', 'weights', 'selection', 'stability', 'weighted-inequalities'],
@@ -33,6 +36,18 @@ test('published project pages and bookmarks still exist', () => {
   for (const [file, ids] of Object.entries(bookmarks)) {
     const html = read(file);
     for (const id of ids) assert.ok(html.includes('id="' + id + '"'), file + '#' + id);
+  }
+});
+
+test('the earlier anisotropic proof maps link to the corresponding extensions', () => {
+  for (const [page, step, target] of [
+    ['genus', 'removability', 'weights'],
+    ['genus', 'removability', 'stable'],
+    ['genus', 'smooth', 'simon-smith'],
+    ['weyl', 'realization', 'widths'],
+  ]) {
+    const article = read(`projects/anisotropic-${page}.html`).split(`<article id="${step}"`)[1]?.split('</article>')[0];
+    assert.ok(article?.includes(`anisotropic-removability.html#${target}"`), `${page}#${step} → ${target}`);
   }
 });
 
@@ -57,8 +72,9 @@ test('weighted inequalities is a subproject of Vortex stability', () => {
 });
 
 test('project links, diagrams, and proof steps have local targets', () => {
-  const pages = fs.readdirSync(path.join(root, 'projects'), { recursive: true })
-    .filter(file => file.endsWith('.html')).map(file => 'projects/' + file.replaceAll(path.sep, '/'));
+  const pages = ['projects', 'files/papers/removable-singularities'].flatMap(dir =>
+    fs.readdirSync(path.join(root, dir), { recursive: true })
+      .filter(file => file.endsWith('.html')).map(file => dir + '/' + file.replaceAll(path.sep, '/')));
   const origin = 'https://ariahala.github.io';
   for (const file of ['projects.html', 'papers.html', 'ginzburg-landau.html', 'js/navigation.js', ...pages]) {
     for (const [, href] of read(file).matchAll(/\b(?:href|src)="([^"]+)"/g)) {

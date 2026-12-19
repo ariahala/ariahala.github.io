@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>A path on a sphere returns close to its starting point after a turn</title>
+  <style>
+    svg { color: #214f7e; stroke: currentColor; }
+    .mark { color: #b35227; stroke: currentColor; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #99c8ef; }
+      .mark { color: #ffac7a; }
+    }
+  </style>
+  <g transform="translate(120 56) rotate(-15)">
+    <circle r="49" fill="currentColor" fill-opacity=".055"/>
+    <g opacity=".53" stroke-width="1.1">
+      <ellipse rx="23" ry="49"/>
+      <path d="M0-49V49M-49 0H49" stroke-dasharray="3 4"/>
+      <path d="M-43-24C-30-10 30-10 43-24M-43 24C-30 38 30 38 43 24"/>
+    </g>
+    <g class="mark" stroke-width="2.3">
+      <path d="M-49 0C-49-25 49-18 49 1" stroke-dasharray="4 4"/>
+      <path d="M49 1C49 11 19 21 3 22M3 13C-17 12-49 10-49 0"/>
+      <path d="M-24 5L-31 10-25 16"/>
+      <circle cx="3" cy="13" r="2.2" fill="currentColor"/>
+      <circle cx="3" cy="22" r="2.2"/>
+    </g>
+  </g>
+</svg>

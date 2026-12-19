@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="836" viewBox="0 0 950 836" role="img" aria-labelledby="title description">
+  <title id="title">How the weight rules out a stable puncture</title>
+  <desc id="description">Assume a stable puncture cannot be filled. The gap h between two sheets suggests replacing some radial decay with a power of h. With many sheets, average the lengths needed to collect weighted mass. The first test controls cutoff errors. The next test forces a strictly positive radial pairing, in contradiction with integration by parts on spheres.</desc>
+  <defs>
+    <style>
+      text{font:20px 'DejaVu Sans',Arial,sans-serif;fill:#253d57}
+      .k{font:bold 15px 'DejaVu Sans',Arial,sans-serif;letter-spacing:1.75px;fill:#a2421f}
+      .t{font:30px Georgia,'DejaVu Serif',serif;fill:#103962}
+      .m{font:italic 27px Georgia,'DejaVu Serif',serif;fill:#133d65}
+      .small{font-size:18px}
+      .wire{stroke:#6488aa;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .sheet{stroke:#255c90;stroke-width:3;fill:none;stroke-linecap:round}
+      .pin{stroke:#b74d24;stroke-width:2.5;fill:none;stroke-linecap:round}
+      .pintext{fill:#a2421f}
+    </style>
+    <marker id="arrow" markerWidth="7" markerHeight="7" orient="auto" refX="5" refY="3">
+      <path d="M0 0 6 3 0 6Z" fill="#6488aa"/>
+    </marker>
+  </defs>
+  <rect width="950" height="836" fill="#fbfcfe"/>
+  <g text-anchor="middle">
+    <text class="k" x="475" y="33">THEOREM 1.1  /  PROOF BY CONTRADICTION</text>
+    <text class="t" x="475" y="75">Suppose the stable puncture cannot be filled.</text>
+    <text x="475" y="108">The area on rescaled annuli has growth exponent 0 &lt; α &lt; 1.</text>
+  </g>
+  <g fill="#fff" stroke="#b9ccdf" stroke-width="1.5">
+    <rect x="18" y="136" width="426" height="242" rx="12"/>
+    <rect x="506" y="136" width="426" height="242" rx="12"/>
+  </g>
+  <path class="wire" d="M451 253H498"/>
+  <g text-anchor="middle">
+    <text class="k" x="231" y="170">TWO SHEETS  /  §2</text>
+    <path class="sheet" d="M80 215Q225 181 382 220 M80 267Q225 241 382 259"/>
+    <path class="pin" d="M227 201V250 M221 209L227 201 233 209 M221 242L227 250 233 242"/>
+    <text class="m pintext" x="249" y="232">h</text>
+    <text x="231" y="308">Replace part of the radial power</text>
+    <text x="231" y="337">by a power of the gap h.</text>
+    <text class="k" x="719" y="170">MANY SHEETS  /  §6</text>
+    <rect x="703" y="197" width="32" height="66" fill="#fbe8dd"/>
+    <path class="sheet" d="M568 203Q719 219 870 201 M568 227Q719 232 870 219 M568 242Q719 247 870 235 M568 277Q719 269 870 272"/>
+    <path class="pin" d="M719 183V287" stroke-dasharray="3 5" opacity=".6"/>
+    <path class="pin" d="M719 197V263 M710 197H728 M710 263H728"/>
+    <g fill="#b74d24" stroke="white" stroke-width="1.2"><circle cx="719" cy="210.5" r="6"/><circle cx="719" cy="227.5" r="5"/><circle cx="719" cy="242.7" r="6.5"/></g>
+    <text x="719" y="308">Find intervals with enough mass.</text>
+    <text x="719" y="337">Average log lengths to update W.</text>
+  </g>
+  <path class="wire" d="M719 378V397H475V415"/>
+  <rect x="18" y="420" width="914" height="161" fill="#eaf2fa" stroke="#92b1cd" stroke-width="1.5" rx="12"/>
+  <g text-anchor="middle">
+    <text class="k" x="475" y="450">TEST THE SEPARATION EQUATION TWICE  /  §§7.1, 7.3</text>
+    <text x="475" y="484">First control the cutoff cost. Then prove, in the final weighted norm,</text>
+    <text class="m" x="475" y="524">‖Γ − θX‖ ≤ α₁ ‖Γ‖ + o(θ),   α₁ &lt; 1.</text>
+    <text class="small" x="475" y="556">Γ measures change in the corrected weight. X is the corrected radial gradient.</text>
+    <path class="wire" d="M475 581V600H232V619"/>
+    <path class="wire" d="M475 581V600H718V619"/>
+    <text class="k" x="232" y="648">SQUARE THE INEQUALITY</text>
+    <text class="k" x="718" y="648">INTEGRATE BY PARTS</text>
+    <text class="m" x="232" y="693">⟨Γ, X⟩ ≥ c θ</text>
+    <text class="m" x="718" y="693">⟨Γ, X⟩ ≤ o(θ)</text>
+    <text class="small" x="232" y="727">The radial component stays positive.</text>
+    <text class="small" x="718" y="727">One turn on a sphere cancels the error.</text>
+    <path d="M475 638V728" stroke="#b9ccdf"/>
+    <path d="M84 757H866" stroke="#b9ccdf"/>
+    <text class="t" x="475" y="803">For small θ the two bounds are incompatible.</text>
+  </g>
+</svg>

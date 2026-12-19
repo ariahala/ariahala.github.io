@@ -55,6 +55,19 @@
     <a class="project-topic" href="/projects.html#anisotropic-minimal-surfaces">Anisotropic minimal surfaces <span aria-hidden="true">→</span></a>
     <div class="project-tree">
       <div>
+        <a class="project-root" href="/projects/anisotropic-removability.html">
+          <img src="/assets/projects/removability-count.svg" alt="" width="120" height="56">
+          Removable singularities
+        </a>
+        <ul>
+          <li><a href="/projects/anisotropic-removability.html#weights">Sheet separation as a weight</a></li>
+          <li><a href="/projects/anisotropic-removability.html#stable">Removal under stability</a></li>
+          <li><a href="/projects/anisotropic-removability.html#finite-genus">Removal under finite genus</a></li>
+          <li><a href="/projects/anisotropic-removability.html#simon-smith">Simon–Smith limits</a></li>
+          <li><a href="/projects/anisotropic-removability.html#widths">Realization of all widths</a></li>
+        </ul>
+      </div>
+      <div>
         <a class="project-root" href="/projects/anisotropic-weyl.html">
           <img src="/assets/projects/weyl-planes.svg" alt="" width="120" height="56">
           The anisotropic Weyl law
