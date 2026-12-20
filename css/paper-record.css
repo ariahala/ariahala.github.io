@@ -1,0 +1,73 @@
+/* A paper's title, authors and abstract should also read well without scripts. */
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.1rem, 5vw, 2.5rem);
+}
+nav, .resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem 1.15rem;
+  font-size: .94rem;
+}
+nav {
+  margin-bottom: 1.75rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--site-rule);
+  gap: .7rem;
+}
+nav a:first-child, .resources a:first-child { font-weight: 600; }
+a { color: var(--site-blue); text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+h1 {
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  text-wrap: balance;
+  margin: 0 0 .75rem;
+}
+h2 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+p { margin: 0 0 .8rem; }
+.authors { font-size: 1.13rem; line-height: 1.4; margin-bottom: .25rem; }
+.publication, .disclosure, nav { color: var(--site-muted); }
+.publication, .disclosure { font-size: .94rem; }
+.abstract {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.06rem;
+  line-height: 1.65;
+}
+sup, sub { line-height: 0; }
+.abstract-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: .3em;
+  font-size: clamp(.87rem, 4.5vw, 1.06rem);
+  overflow-x: auto;
+  margin: .8rem 0;
+}
+.abstract-equation math { margin-block: .5rem; }
+.disclosure { margin-top: 1.15rem; }
+footer {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--site-rule);
+  overflow-wrap: anywhere;
+}
+footer h2 { margin-top: 0; }
+@media (max-width: 58rem) {
+  .theme-toggle {
+    position: absolute;
+    top: calc(clamp(1.25rem, 4vw, 2.5rem) - 5px);
+    right: clamp(1.1rem, 5vw, 2.5rem);
+    bottom: auto;
+  }
+  nav { padding-right: 85px; }
+}
+@media print {
+  nav { display: none; }
+  main { padding: 0; }
+  footer { break-inside: avoid; }
+}
