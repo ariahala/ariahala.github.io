@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How a weight built from gaps between sheets removes a puncture on a stable anisotropic minimal surface. An illustrated proof map with a separate argument for finite genus.">
+  <meta name="description" content="How a weight built from gaps between sheets removes a puncture on a stable anisotropic minimal surface. Illustrated proof maps and Lean 4 sources for the stability and finite-genus arguments.">
   <meta name="author" content="Antonio De Rosa, Aria Halavati and Ling Wang">
   <meta name="referrer" content="no-referrer">
   <title>Removable Singularities for Anisotropic Minimal Surfaces · De Rosa, Halavati and Wang</title>
@@ -14,10 +14,10 @@
   <link rel="stylesheet" href="../css/preprints.css">
   <link rel="stylesheet" href="../css/proof-map.css?v=20261218">
   <link rel="stylesheet" href="../css/anisotropic-removability.css">
-  <script defer src="../js/proof-map.js?v=2"></script>
+  <script defer src="../js/proof-map.js?v=3"></script>
   <script defer src="../js/anisotropic-removability.js"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261219-centered">
-  <script defer src="/js/navigation.js?v=20261218-weighted"></script>
+  <script defer src="/js/navigation.js?v=20261224-lean"></script>
 </head>
 <body class="joint preprint">
     <nav class="nav-main" aria-label="Main navigation">
@@ -50,11 +50,12 @@
       <a href="../files/papers/removable-singularities.pdf">Paper (PDF)</a>
       <a href="../files/papers/removable-singularities.html">Abstract &amp; citation</a>
       <a href="../files/papers/removable-singularities/PROOF_MAP.html">Reading guides</a>
-      <a href="https://github.com/ariahala/anisotropic-removable-singularity">GitHub</a>
+      <a href="https://github.com/ariahala/anisotropic-removable-singularity">Paper on GitHub</a>
+      <a href="https://github.com/lwmath/RemovableSingularity">Lean 4 on GitHub</a>
       <a href="#ai-disclosure">AI disclosure</a>
     </p>
   </div>
-  <div class="purpose"><span class="overline">Goal</span><em>understanding, reorganizing and formalizing</em></div>
+  <div class="purpose"><span class="overline">Theorems 1.1 and 1.2</span><em><a href="anisotropic-removability-lean.html">Lean proof map →</a></em></div>
 </header>
 
 <p class="removal-question">Can a surface pile up in infinitely many sheets near a missing point? For a properly embedded anisotropic minimal surface in a three-manifold, either <a href="#stable">stability</a> or <a href="#finite-genus">finite genus</a> near that point forces the surface to extend as one embedded disk. The stable proof works by changing how we count the sheets.</p>
@@ -117,7 +118,7 @@
 <section class="proof" id="proof" aria-label="Interactive proof map">
   <div class="toolbar">
     <h2><a href="#proof">Proof map</a></h2>
-    <a href="../files/papers/removable-singularities.pdf#page=6">Proof outline · pp. 6–9</a>
+    <a href="anisotropic-removability-lean.html">Lean proof map →</a>
     <select aria-label="Jump to a result" hidden>
       <option value="">Jump to a result</option>
     </select>
@@ -206,6 +207,7 @@
           <p>How much surface can accumulate at a missing point? Properness gives finite area in each compact annulus. To control the whole punctured ball, use the Wulff shape of the integrand frozen at its center.</p>
           <p>A radial vector field adapted to the local energy gives the right sign at the inner boundary. Stationarity alone then bounds area by <i>Cr</i><sup>σ</sup> for some 1 &lt; σ &lt; 2. This suffices to extend stationarity across the point.</p>
           <p>The two proofs now diverge. One counts tangencies using topology. The other controls the separation between sheets using stability.</p>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#area">View in Lean →</a></div>
         </article>
         <article id="capacity" data-uses="area">
           <div class="labelpair"><span class="overline">Proposition 3.4</span><a href="../files/papers/removable-singularities.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
@@ -213,14 +215,14 @@
           <p>Divide the area in each dyadic annulus by the square of its outer radius. Let α measure the exponential growth rate of these ratios in the annulus index, using base two.</p>
           <p>If α vanishes, testing stability with arbitrarily small powers of the radius gives finite total curvature and removes the point. The Wulff estimate gives α ≤ 2 − σ &lt; 1. Any counterexample must therefore satisfy 0 &lt; α &lt; 1.</p>
           <p>On a long band of annuli, the starting density is proportional to <i>r</i><sup>α</sup> times a slow cutoff. Lowering α directly could concentrate the mass at the inner edge. The gap factor compensates for this.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Removal criterion · p. 18 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#growth">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Removal criterion · p. 18 ↗</a></div>
         </article>
         <article id="sheets" data-uses="">
           <div class="labelpair"><span class="overline">Theorem 4.1</span><a href="../files/papers/removable-singularities.pdf#page=26" target="_blank" rel="noopener">Paper p. 26 ↗</a></div>
           <h2 tabindex="-1">Where can we measure a gap?</h2>
           <p>To measure a gap, we first need two sheets that are graphs over a common disk. Consider a stable surface on one side of a stationary graph.</p>
           <p>Points sufficiently close to the graph lie on graphical disks of a definite size, even if the allowed area grows like a fixed power of the inverse height. This lets us follow neighboring sheets on the local curvature scale.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=50" target="_blank" rel="noopener">Lifting to a neighboring sheet · p. 50 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#sheets">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=50" target="_blank" rel="noopener">Lifting to a neighboring sheet · p. 50 ↗</a></div>
         </article>
         <article id="weights" data-uses="capacity sheets">
           <div class="labelpair"><span class="overline">Section 6.2</span><a href="../files/papers/removable-singularities.pdf#page=52" target="_blank" rel="noopener">Paper p. 52 ↗</a></div>
@@ -229,7 +231,7 @@
           <p>At <i>x</i>, expand a normal interval of length <i>t r</i>. Let σ(<i>t</i>) be the sum of <i>W</i> at all intersections, including <i>x</i>. Stop at the first <i>t</i> for which σ(<i>t</i>) <i>t</i><sup>θ</sup> reaches a threshold, or at a fixed cap. Call this length in units of <i>r</i> the scale <i>t</i><sub>*</sub>.</p>
           <p class="gap-formula"><i>W</i><sub>new</sub> ∝ <i>W</i> exp(<i>c</i>θ avg log <i>t</i><sub>*</sub>)</p>
           <p>Average over thresholds and the position of <i>x</i> in the interval. Normalize and repeat, lowering the current radial exponent θ by <i>c</i>θ each time, starting from α.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities/guides/separation.html#gap-demo">Try the many-sheet example →</a><a href="../files/papers/removable-singularities/guides/separation.html">Work through one update →</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#weights">View in Lean →</a><a href="../files/papers/removable-singularities/guides/separation.html#gap-demo">Try the many-sheet example →</a><a href="../files/papers/removable-singularities/guides/separation.html">Work through one update →</a></div>
         </article>
         <article id="estimate" data-uses="weights">
           <div class="labelpair"><span class="overline">Equation (6.9)</span><a href="../files/papers/removable-singularities.pdf#page=55" target="_blank" rel="noopener">Paper p. 55 ↗</a></div>
@@ -237,7 +239,7 @@
           <p>Suppose the threshold is crossed just as a new sheet enters. For a fixed position of the center in the interval, <i>t</i><sub>*</sub> is then proportional to the relative gap <i>h</i>/<i>r</i>. Writing <i>D</i> = <i>r</i>∇<sub>Σ</sub>, we get</p>
           <p class="gap-formula"><i>D</i> log <i>t</i><sub>*</sub> = <i>D</i> log <i>h</i> − <i>D</i> log <i>r</i>.</p>
           <p>This trades a piece of the radial derivative for a gap derivative. When two sheets switch their order of entry, the principal extra term is a squared difference with the favorable sign. That is how the constant-one estimate for a single gap survives averaging.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=11" target="_blank" rel="noopener">The two-graph estimate · p. 11 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#estimate">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=11" target="_blank" rel="noopener">The two-graph estimate · p. 11 ↗</a></div>
         </article>
         <article id="averaging" data-uses="weights">
           <div class="labelpair"><span class="overline">Lemma 6.3</span><a href="../files/papers/removable-singularities.pdf#page=56" target="_blank" rel="noopener">Paper p. 56 ↗</a></div>
@@ -245,14 +247,14 @@
           <p>What if the threshold is reached between the arrivals of two sheets? The crossing length then depends on the masses already in the interval. Differentiating gives averages of derivatives from the preceding step.</p>
           <p>Each update introduces a gap term with coefficient <i>c</i>θ. The coefficients add to α − θ<sub>N</sub> &lt; 1, where θ<sub>N</sub> is the final exponent. Repeated averaging could use up the margin below one.</p>
           <p>Appendix A bounds the loss in each average on a line. Lemma 6.3 transfers the bounds to moving normals, all measured with the final weight.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=84" target="_blank" rel="noopener">Averages on an ordered line · p. 84 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#averaging">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=84" target="_blank" rel="noopener">Averages on an ordered line · p. 84 ↗</a></div>
         </article>
         <article id="flux" data-uses="">
           <div class="labelpair"><span class="overline">Proposition 5.1</span><a href="../files/papers/removable-singularities.pdf#page=42" target="_blank" rel="noopener">Paper p. 42 ↗</a></div>
           <h2 tabindex="-1">Intrinsic radial flux</h2>
           <p>Measure distance along the surface from a family of centers, allowing a small offset at each center. A direction-dependent correction accounts for anisotropy.</p>
           <p>Where two minimizing regions meet, both outward fluxes contribute with the same sign. The flux estimate gives control precisely where the local curvature radius becomes small.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=43" target="_blank" rel="noopener">One turn on an intrinsic level · p. 43 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#flux">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=43" target="_blank" rel="noopener">One turn on an intrinsic level · p. 43 ↗</a></div>
         </article>
         <article id="moment" data-uses="flux estimate averaging">
           <div class="labelpair"><span class="overline">Proposition 6.2</span><a href="../files/papers/removable-singularities.pdf#page=53" target="_blank" rel="noopener">Paper p. 53 ↗</a></div>
@@ -260,7 +262,7 @@
           <p>Let <i>d</i><sub>0</sub> be the local curvature radius and <i>r</i> the distance to the puncture. Cutting off where <i>d</i><sub>0</sub> is small costs a factor comparable to (<i>r</i>/<i>d</i><sub>0</sub>)².</p>
           <p>Test the averaged gap equations with an extra factor that grows as <i>d</i><sub>0</sub>/<i>r</i> shrinks. The flux estimate gives a bound for a power of <i>r</i>/<i>d</i><sub>0</sub> strictly greater than two in the weighted measure.</p>
           <p>The extra power makes the cutoff error tend to zero. This lets us test again with just the final density, corrected for anisotropy and cut off at the edges.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=61" target="_blank" rel="noopener">Proof of the moment bound · p. 61 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#moment">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=61" target="_blank" rel="noopener">Proof of the moment bound · p. 61 ↗</a></div>
         </article>
         <article id="contraction" data-uses="moment">
           <div class="labelpair"><span class="overline">Section 7.3</span><a href="../files/papers/removable-singularities.pdf#page=69" target="_blank" rel="noopener">Paper p. 69 ↗</a></div>
@@ -270,7 +272,7 @@
           <p class="gap-formula">‖Γ − θ<i>X</i>‖ ≤ α<sub>1</sub> ‖Γ‖ + <i>o</i>(θ).</p>
           <p>Here α &lt; α<sub>1</sub> &lt; 1. Both norms use the tensor <i>P</i> and the same normalized, cut off measure proportional to <i>W</i><sub>N</sub> e<sup>θ<i>g</i></sup> d<i>m</i>.</p>
           <p>It follows that ‖Γ‖ is of order at most θ. Stability and the radial identity keep ‖<i>X</i>‖ away from zero. Squaring the inequality now gives ⟨Γ, <i>X</i>⟩ ≥ <i>c</i><sub>0</sub>θ.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=71" target="_blank" rel="noopener">Figure 7.4 · p. 71 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#contraction">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=71" target="_blank" rel="noopener">Figure 7.4 · p. 71 ↗</a></div>
         </article>
         <article id="turn" data-uses="contraction">
           <div class="labelpair"><span class="overline">Lemma 7.1</span><a href="../files/papers/removable-singularities.pdf#page=65" target="_blank" rel="noopener">Paper p. 65 ↗</a></div>
@@ -278,6 +280,7 @@
           <p>Follow a level curve on a sphere around the puncture. On a plane through the center, one full turn would return to the starting point. On the surface it can end on a different sheet.</p>
           <p>The gap to the returning sheet controls the change in normal. This makes the angular error small enough to integrate by parts in the radial direction. The main term is a negative weighted integral of the squared normal component of the radial direction.</p>
           <p>Thus the radial pairing ⟨Γ, <i>X</i>⟩ is at most <i>o</i>(θ). The second test forces the same quantity to be at least <i>c</i><sub>0</sub>θ. This is impossible as θ decreases to zero.</p>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#turn">View in Lean →</a></div>
         </article>
         <article id="stable" data-uses="turn contraction">
           <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/papers/removable-singularities.pdf#page=2" target="_blank" rel="noopener">Paper p. 2 ↗</a></div>
@@ -285,21 +288,21 @@
           <p>Suppose a properly embedded anisotropic minimal surface in a punctured ball approaches the center. If all components are stable in one common punctured neighborhood, the closure is a single embedded disk near the center. Stability extends across it.</p>
           <p>The ambient three-manifold has a C⁴ metric. The energy density is positive, uniformly elliptic and C³ on unoriented two-planes. The theorem requires no area or genus bound.</p>
           <p>The key step is to estimate one radial integral twice. The separation weight forces it to be positive, while integration by parts makes that impossible.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities/guides/stability.html">Follow the stable proof →</a><a href="../files/papers/removable-singularities.pdf#page=8" target="_blank" rel="noopener">Figure 1.1 · p. 8 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#theorem-1-1">Theorem 1.1 in Lean →</a><a href="../files/papers/removable-singularities/guides/stability.html">Follow the stable proof →</a><a href="../files/papers/removable-singularities.pdf#page=8" target="_blank" rel="noopener">Figure 1.1 · p. 8 ↗</a></div>
         </article>
         <article id="saddles" data-uses="area">
           <div class="labelpair"><span class="overline">Lemma 3.3</span><a href="../files/papers/removable-singularities.pdf#page=19" target="_blank" rel="noopener">Paper p. 19 ↗</a></div>
           <h2 tabindex="-1">Counting saddles</h2>
           <p>A linear height function measures the tilt of a surface relative to parallel planes. For an energy that varies with position, the planes themselves may fail to be stationary. We perturb them into a foliation by stationary disks.</p>
           <p>In almost every direction, interior tangencies are saddles. A barrier at the puncture forces every piece on either side of a regular level away from that point to reach the fixed outer boundary.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Finite total curvature · p. 18 ↗</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#saddles">View in Lean →</a><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Finite total curvature · p. 18 ↗</a></div>
         </article>
         <article id="finite-genus" data-uses="saddles">
           <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/papers/removable-singularities.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
           <h2 tabindex="-1">Removal under finite genus</h2>
           <p>Suppose a properly embedded stationary surface in a punctured ball has finite genus near the missing point. We impose no stability condition and no bound on the number of ends.</p>
           <p>The genus and the critical points on a fixed outer boundary bound the number of saddles. Integrating this count over directions gives finite total curvature. The surface extends through the missing point as one embedded disk.</p>
-          <div class="line-links"><a href="../files/papers/removable-singularities/guides/finite-genus.html">Follow the tangency count →</a></div>
+          <div class="line-links"><a href="anisotropic-removability-lean.html#theorem-1-2">Theorem 1.2 in Lean →</a><a href="../files/papers/removable-singularities/guides/finite-genus.html">Follow the tangency count →</a></div>
         </article>
         <article id="simon-smith" data-uses="stable">
           <div class="labelpair"><span class="overline">Corollary 8.1</span><a href="../files/papers/removable-singularities.pdf#page=72" target="_blank" rel="noopener">Paper p. 72 ↗</a></div>
@@ -336,7 +339,7 @@
 </section>
 
 <section class="companion">
-  <p class="eyebrow">Reading guide</p>
+  <p class="eyebrow"><a href="../files/papers/removable-singularities.pdf#page=6">Proof outline · pp. 6–9 ↗</a></p>
   <h2>From the gap to a smooth disk</h2>
   <p>With stability, see <a href="../files/papers/removable-singularities/guides/separation.html">how one update changes the weight</a>. Then follow <a href="../files/papers/removable-singularities/guides/stability.html">the two tests</a> to the contradiction that proves <a href="#stable">Theorem 1.1</a>.</p>
   <p>With finite genus, the proof takes a separate route. Starting from the same <a href="#area">area estimate</a>, a <a href="../files/papers/removable-singularities/guides/finite-genus.html">count of tangencies</a> gives finite total curvature and <a href="#finite-genus">Theorem 1.2</a> without assuming stability.</p>
@@ -344,9 +347,21 @@
   <a class="source" href="../files/papers/removable-singularities/PROOF_MAP.html">Read the detailed guides and result index →</a>
 </section>
 
+<section id="lean" class="companion">
+  <h2>Lean formalization</h2>
+  <p>Both proofs use three classical results on disks. The stable case also uses two planar Harnack estimates. The finite-genus case uses four additional results about curves and surfaces. Lean takes these nine results as explicit hypotheses. The applications in §8 lie outside the formalization.</p>
+  <p class="line-links">
+    <a href="anisotropic-removability-lean.html#stability">Theorem 1.1 · Stability →</a>
+    <a href="anisotropic-removability-lean.html#finite-genus">Theorem 1.2 · Finite genus →</a>
+    <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/CLASSICAL-INPUTS.md">Classical hypotheses ↗</a>
+    <a href="https://github.com/lwmath/RemovableSingularity">Lean 4 on GitHub ↗</a>
+    <a href="https://github.com/lwmath/RemovableSingularity/archive/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83.zip">Lean project (ZIP)</a>
+  </p>
+</section>
+
 <section id="ai-disclosure" class="disclosure">
   <h2>AI disclosure</h2>
-  <p>We made extensive use of OpenAI's ChatGPT Astra 6.3 and Codex to generate this draft. We are sharing it for transparency and independent review. We will reorganize and rewrite the paper for clarity and formalize the proofs in Lean. <a href="../files/papers/removable-singularities.pdf#page=1">Paper p. 1 ↗</a></p>
+  <p>We made extensive use of OpenAI's ChatGPT Astra 6.3 and Codex to generate this draft. We are sharing it for transparency and independent review. We will reorganize and rewrite the paper for clarity. <a href="../files/papers/removable-singularities.pdf#page=1">Paper p. 1 ↗</a></p>
   <p><a href="../files/papers/removable-singularities.pdf.ots" download>Download the OpenTimestamps receipt for the PDF</a></p>
 </section>
 

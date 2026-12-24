@@ -40,6 +40,26 @@
 .gap-control input { min-width: 0; width: 100%; flex: 1; }
 .gap-model output { color: var(--pin); font-weight: 600; font-variant-numeric: tabular-nums; }
 .gap-control output { width: 2rem; text-align: right; }
+/* The Lean diagrams follow the two arguments separately. */
+.stability-lean {
+  grid-template-areas:
+    "area harnack lines"
+    "growth sheets lines"
+    "weights weights averaging"
+    "estimate flux averaging"
+    "moment moment moment"
+    "contraction theorem-1-1 turn";
+}
+.finite-genus-lean {
+  grid-template-areas:
+    "disk-inputs topology genus"
+    "disks levels euler"
+    "disks saddles count"
+    "single-disk curvature curvature"
+    "theorem-1-2 theorem-1-2 theorem-1-2";
+}
+.node.assumed { border-style: dashed; }
+.node.assumed .ref { color: var(--pin); }
 /* The two weighted tests follow the construction of the density. */
 .removability-map {
   grid-template-areas:
@@ -74,6 +94,28 @@
   .gap-model .gap-formula { font-size: 1.06rem; }
 }
 @media (max-width: 680px) {
+  .stability-lean {
+    grid-template-areas:
+      "area harnack"
+      "growth sheets"
+      "weights lines"
+      "estimate averaging"
+      "moment flux"
+      "contraction turn"
+      "theorem-1-1 theorem-1-1";
+  }
+  .finite-genus-lean {
+    margin-left: 8px;
+    grid-template-areas:
+      "topology genus"
+      "levels euler"
+      "disk-inputs count"
+      "disks count"
+      "saddles count"
+      "single-disk curvature"
+      "theorem-1-2 theorem-1-2";
+  }
+  .stability-lean .node .drawing, .finite-genus-lean .node svg.drawing { display: none; }
   .removability-map {
     grid-template-areas:
       "area area"

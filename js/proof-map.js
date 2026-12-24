@@ -15,7 +15,7 @@
   const uses = new Map();
   const owners = new Map();
   const controls = notes.querySelector('.step-controls');
-  let current, map;
+  let current, map, focusStep;
 
   // A result shared by two graphs opens in its own (more detailed) map.
   for (const graph of maps) {
@@ -125,8 +125,10 @@
         const rect = map.getBoundingClientRect();
         if (rect.top >= innerHeight || rect.bottom < 0) toolbar.scrollIntoView();
         map.querySelector('[aria-current]').scrollIntoView({block: 'nearest'});
+        if (focusStep === current) results.get(current).querySelector('h2').focus({preventScroll: true});
       }
     }
+    focusStep = undefined;
   }
 
   dialog.addEventListener('close', () => {
@@ -144,12 +146,11 @@
     if (!link || link.pathname !== location.pathname || !link.hash ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (!results.has(link.hash.slice(1))) return;
-    if (link.hash === location.hash) show();
+    // Wait until show() has made the requested article visible before focusing it.
     if (!compact.matches && (link.closest('footer, .connections') || event.detail === 0)) {
-      requestAnimationFrame(() => {
-        results.get(link.hash.slice(1)).querySelector('h2').focus({preventScroll: true});
-      });
+      focusStep = link.hash.slice(1);
     }
+    if (link.hash === location.hash) show();
   });
 
   // Attach the arrows to the actual edges of the typeset nodes. The same
@@ -167,7 +168,8 @@
     const middle = (a.bottom + b.top)/2;
 
     // Follow the paper's cross-branch arrows through the gaps between rows.
-    if (small && from === 'poincare' && to === 'potentials') {
+    if (small && ((from === 'poincare' && to === 'potentials') ||
+                  (from === 'disks' && to === 'single-disk'))) {
       return `M${a.left} ${a.y}h-12V${b.y}H${b.left}${right}`;
     }
     if (map.classList.contains('structure-map')) {
@@ -212,7 +214,7 @@
     }
 
     // Route straight through the common column of two stacked cards.
-    if (map.dataset.map === 'proof') {
+    if (map.dataset.map === 'proof' || map.dataset.routing === 'columns') {
       const start = Math.max(a.left, b.left), stop = Math.min(a.right, b.right);
       if (stop > start) return `M${(start+stop)/2} ${a.bottom}V${b.top}${down}`;
       const sign = Math.sign(b.x - a.x);

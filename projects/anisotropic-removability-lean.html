@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow the Lean 4 proofs of removable singularities under stability or finite genus, with the classical assumptions, paper pages and Lean declarations for each step.">
+  <meta name="author" content="Antonio De Rosa, Aria Halavati and Ling Wang">
+  <meta name="referrer" content="no-referrer">
+  <title>Lean proof map · Removable singularities · De Rosa, Halavati and Wang</title>
+  <link rel="canonical" href="https://ariahala.github.io/projects/anisotropic-removability-lean.html">
+  <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
+  <script src="/js/theme.js?v=20261015-toggle"></script>
+  <link rel="stylesheet" href="../css/r9.css">
+  <link rel="stylesheet" href="../css/proof-map.css">
+  <link rel="stylesheet" href="../css/analyticity-lean.css?v=3">
+  <link rel="stylesheet" href="../css/anisotropic-removability.css?v=lean">
+  <script defer src="../js/proof-map.js?v=3"></script>
+  <link rel="stylesheet" href="/css/navigation.css?v=20261219-centered">
+  <script defer src="/js/navigation.js?v=20261224-lean"></script>
+</head>
+<body class="joint">
+    <nav class="nav-main" aria-label="Main navigation">
+      <ul>
+        <li class="hvr-underline-reveal"><a href="/talks.html">Talks</a></li>
+        <li class="hvr-underline-reveal"><a href="/papers.html">Papers</a></li>
+        <li class="logo"><a href="/" aria-label="Aria Halavati home">A</a></li>
+        <li class="nav-resources">
+          <a href="/resources.html">Resources</a>
+          <details class="resource-menu">
+            <summary aria-label="Resources submenu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+            <ul class="resource-dropdown">
+              <li><a href="/geometric-measure-theory.html">Geometric Measure Theory</a></li>
+              <li><a href="/ginzburg-landau.html">Ginzburg Landau</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
+      </ul>
+    </nav>
+<main>
+  <nav class="bar" aria-label="Breadcrumb and paper links">
+    <div class="trail"><a href="/projects.html">Projects</a><a href="anisotropic-removability.html">Removable singularities</a><span aria-current="page">Lean proof map</span></div>
+    <div class="line-links">
+      <a href="../files/papers/removable-singularities.pdf">Paper (PDF)</a>
+      <a href="https://github.com/lwmath/RemovableSingularity">Lean 4 on GitHub ↗</a>
+    </div>
+  </nav>
+  <header>
+    <div>
+      <h1>Lean proof map</h1>
+      <p>Removable Singularities for Anisotropic Minimal Surfaces</p>
+      <p class="authors">Antonio De Rosa <b>·</b> Aria Halavati <b>·</b> Ling Wang</p>
+    </div>
+    <img class="drawing" src="../assets/projects/removability-disk.svg" alt="A punctured sheet extends through its missing point.">
+  </header>
+  <div class="toolbar">
+    <nav aria-label="Proof maps">
+      <a href="#stability">Stability</a>
+      <a href="#finite-genus">Finite genus</a>
+    </nav>
+    <select aria-label="Jump to a result" hidden>
+      <option value="">Jump to a result</option>
+      <optgroup label="Stability">
+        <option value="area">Proposition 3.1 · Area in Wulff balls</option>
+        <option value="harnack">§4 · Assumed · Harnack estimates</option>
+        <option value="growth">Proposition 3.4 · Growth alternative</option>
+        <option value="sheets">Theorem 4.1 · One-sided curvature</option>
+        <option value="lines">Appendix A · Ordered lines</option>
+        <option value="weights">§6.2 · The separation weight</option>
+        <option value="estimate">Equation (6.9) · Gap equation</option>
+        <option value="averaging">Lemma 6.3 · Moving averages</option>
+        <option value="flux">Proposition 5.1 · Intrinsic flux</option>
+        <option value="moment">Proposition 6.2 · Inverse-radius moment</option>
+        <option value="contraction">§7.3 · Radial lower bound</option>
+        <option value="turn">Lemma 7.1 · One full turn</option>
+        <option value="theorem-1-1">Theorem 1.1 · Stable removal</option>
+      </optgroup>
+      <optgroup label="Finite genus">
+        <option value="disk-inputs">§3 · Assumed · Three disk results</option>
+        <option value="topology">§3.2 · Assumed · Topology of levels</option>
+        <option value="genus">Theorem 1.2 · Genus bound</option>
+        <option value="disks">§3 · Comparison disks</option>
+        <option value="levels">§3.2 · Level circles</option>
+        <option value="euler">§3.2 · Euler characteristic</option>
+        <option value="saddles">Lemma 3.3 · Stationary levels</option>
+        <option value="count">§3.2 · Count the saddles</option>
+        <option value="curvature">§3.2 · Finite total curvature</option>
+        <option value="single-disk">Proposition 3.2 · Disk criterion</option>
+        <option value="theorem-1-2">Theorem 1.2 · Finite-genus removal</option>
+      </optgroup>
+    </select>
+  </div>
+  <p class="hint">Select a step for its Lean source. Arrows point to results that use it. Dashed boxes mark <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/CLASSICAL-INPUTS.md">assumed classical results</a>.</p>
+  <div class="workspace">
+    <div class="maps">
+      <h2 id="stability">Stability</h2>
+      <nav class="graph stability-lean" data-map="stability" data-default="theorem-1-1" data-routing="columns" aria-label="Stability">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node" style="grid-area: area" href="#area">
+          <span class="ref">Prop. 3.1</span>
+          <span class="node-title">Area in Wulff balls</span>
+        </a>
+        <a class="node assumed" style="grid-area: harnack" href="#harnack">
+          <span class="ref">§4 · Assumed</span>
+          <span class="node-title">Harnack estimates</span>
+        </a>
+        <a class="node" style="grid-area: growth" href="#growth">
+          <span class="ref">Prop. 3.4</span>
+          <span class="node-title">Growth alternative</span>
+        </a>
+        <a class="node" style="grid-area: sheets" href="#sheets">
+          <span class="ref">Theorem 4.1</span>
+          <span class="node-title">One-sided curvature</span>
+        </a>
+        <a class="node" style="grid-area: lines" href="#lines">
+          <span class="ref">Appendix A</span>
+          <img class="drawing" src="../assets/projects/removability-count.svg" width="240" height="112" alt="">
+          <span class="node-title">Ordered lines</span>
+        </a>
+        <a class="node" style="grid-area: weights" href="#weights">
+          <span class="ref">§6.2</span>
+          <span class="node-title">The separation weight</span>
+        </a>
+        <a class="node" style="grid-area: estimate" href="#estimate">
+          <span class="ref">Equation (6.9)</span>
+          <span class="node-title">Gap equation</span>
+        </a>
+        <a class="node" style="grid-area: averaging" href="#averaging">
+          <span class="ref">Lemma 6.3</span>
+          <span class="node-title">Moving averages</span>
+        </a>
+        <a class="node" style="grid-area: flux" href="#flux">
+          <span class="ref">Prop. 5.1</span>
+          <span class="node-title">Intrinsic flux</span>
+        </a>
+        <a class="node" style="grid-area: moment" href="#moment">
+          <span class="ref">Prop. 6.2</span>
+          <span class="node-title">Inverse-radius moment</span>
+        </a>
+        <a class="node" style="grid-area: contraction" href="#contraction">
+          <span class="ref">§7.3</span>
+          <span class="node-title">Radial lower bound</span>
+        </a>
+        <a class="node" style="grid-area: turn" href="#turn">
+          <span class="ref">Lemma 7.1</span>
+          <span class="node-title">One full turn</span>
+        </a>
+        <a class="node result" style="grid-area: theorem-1-1" href="#theorem-1-1">
+          <span class="ref">Theorem 1.1</span>
+          <span class="node-title">Stable removal</span>
+        </a>
+      </nav>
+      <h2 id="finite-genus">Finite genus</h2>
+      <nav class="graph finite-genus-lean" data-map="finite-genus" data-default="theorem-1-2" data-routing="columns" aria-label="Finite genus">
+        <svg class="edges" aria-hidden="true"></svg>
+        <a class="node assumed" style="grid-area: disk-inputs" href="#disk-inputs">
+          <span class="ref">§3 · Assumed</span>
+          <span class="node-title">Three disk results</span>
+        </a>
+        <a class="node assumed" style="grid-area: topology" href="#topology">
+          <span class="ref">§3.2 · Assumed</span>
+          <span class="node-title">Topology of levels</span>
+        </a>
+        <a class="node" style="grid-area: genus" href="#genus">
+          <span class="ref">Theorem 1.2</span>
+          <span class="node-title">Genus bound</span>
+        </a>
+        <a class="node" style="grid-area: disks" href="#disks">
+          <span class="ref">§3</span>
+          <svg class="drawing" viewBox="0 0 240 112" fill="none" stroke-width="1.6" aria-hidden="true">
+            <g transform="translate(120 56) rotate(-8)">
+              <path class="guide" d="M0-54V54M-84-30V30M84-30V30"/>
+              <path class="wash" id="leaf" d="M-84 0C-84-23 84-17 84 0S-84 23-84 0Z"/>
+              <use href="#leaf" y="-30"/><use href="#leaf" y="30"/>
+              <path class="mark" d="M-84 0Q-40 7 0 0T84 0" stroke-width="2.4"/>
+              <circle class="mark dot" r="3.5"/>
+            </g>
+          </svg>
+          <span class="node-title">Comparison disks</span>
+        </a>
+        <a class="node" style="grid-area: levels" href="#levels">
+          <span class="ref">§3.2</span>
+          <span class="node-title">Level circles</span>
+        </a>
+        <a class="node" style="grid-area: euler" href="#euler">
+          <span class="ref">§3.2</span>
+          <span class="node-title">Euler characteristic</span>
+        </a>
+        <a class="node" style="grid-area: saddles" href="#saddles">
+          <span class="ref">Lemma 3.3</span>
+          <span class="node-title">Stationary levels</span>
+        </a>
+        <a class="node" style="grid-area: count" href="#count">
+          <span class="ref">§3.2</span>
+          <img class="drawing" src="../assets/projects/removability-saddle.svg" width="240" height="112" alt="">
+          <span class="node-title">Count the saddles</span>
+        </a>
+        <a class="node" style="grid-area: curvature" href="#curvature">
+          <span class="ref">§3.2</span>
+          <span class="node-title">Finite total curvature</span>
+        </a>
+        <a class="node" style="grid-area: single-disk" href="#single-disk">
+          <span class="ref">Prop. 3.2</span>
+          <span class="node-title">Disk criterion</span>
+        </a>
+        <a class="node result" style="grid-area: theorem-1-2" href="#theorem-1-2">
+          <span class="ref">Theorem 1.2</span>
+          <span class="node-title">Finite-genus removal</span>
+        </a>
+      </nav>
+    </div>
+    <div class="inspector">
+      <div class="notes" aria-live="polite">
+        <article id="area" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 3.1</span><a href="../files/papers/removable-singularities.pdf#page=16" target="_blank" rel="noopener">Paper p. 16 ↗</a></div>
+          <h2 tabindex="-1">Area near the puncture</h2>
+          <p>Both arguments start with a properly embedded stationary surface. A radial variation adapted to the Wulff shape gives μ(B<sub>r</sub>) ≤ Cr<sup>σ</sup> for some 1 &lt; σ &lt; 2. This gives finite area and lets stationarity pass across the puncture.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Integrand.lean#L75" title="elliptic_integrand" target="_blank" rel="noopener"><span>Ellipticity and regularity</span> <small>L75 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Variation.lean#L103" title="stationary" target="_blank" rel="noopener"><span>Stationarity</span> <small>L103 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/FlowRegularity.lean#L388" title="wulff_power_and_stationarity_of_surface" target="_blank" rel="noopener"><span>Area and stationarity</span> <small>L388 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/GrowthWulff.lean#L24" title="growth_wulff" target="_blank" rel="noopener"><span>Power bound in a chart</span> <small>L24 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#growth">Growth alternative</a>, <a href="#curvature">Finite total curvature</a></p>
+        </article>
+        <article id="harnack" data-uses="">
+          <div class="labelpair"><span class="overline">§4 · Assumed</span><a href="../files/papers/removable-singularities.pdf#page=27" target="_blank" rel="noopener">Paper p. 27 ↗</a></div>
+          <h2 tabindex="-1">Two planar estimates</h2>
+          <p>The gap between two disjoint graphs is positive. A Harnack comparison controls how much the gap can vary. A weak Harnack estimate propagates a lower bound from a smaller disk. The stable theorem takes both estimates as hypotheses.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeWallHarnack.lean#L28" title="planarFluxHarnack" target="_blank" rel="noopener"><span>Harnack comparison</span> <small>L28 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeWallWeak.lean#L27" title="planarFluxWeakHarnack" target="_blank" rel="noopener"><span>Weak Harnack estimate</span> <small>L27 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeFixedChain.lean#L25" title="tube_fixed_chain" target="_blank" rel="noopener"><span>Chain of comparisons</span> <small>L25 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeWallChain.lean#L72" title="tube_wall_chain" target="_blank" rel="noopener"><span>Weak estimate along a chain</span> <small>L72 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#sheets">One-sided curvature</a></p>
+        </article>
+        <article id="growth" data-uses="area single-disk">
+          <div class="labelpair"><span class="overline">Proposition 3.4</span><a href="../files/papers/removable-singularities.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
+          <h2 tabindex="-1">What if the puncture persists?</h2>
+          <p>Let α measure the growth of rescaled areas on dyadic annuli. If α vanishes, stability gives finite total curvature and the disk criterion applies. The area bound forces α &lt; 1. A counterexample must therefore have 0 &lt; α &lt; 1.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Variation.lean#L108" title="stable" target="_blank" rel="noopener"><span>Stability</span> <small>L108 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/GrowthStableAlternative.lean#L38" title="growth_stable_alternative" target="_blank" rel="noopener"><span>Growth alternative</span> <small>L38 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/WhiteStableRemoval.lean#L43" title="white_stable_removal" target="_blank" rel="noopener"><span>Removal in the zero-growth case</span> <small>L43 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandAlternative.lean#L65" title="band_alternative" target="_blank" rel="noopener"><span>Initial weight for positive growth</span> <small>L65 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#area">Area in Wulff balls</a>, <a href="#single-disk">Disk criterion</a></p>
+          <p class="connections">Used in <a href="#weights">The separation weight</a></p>
+        </article>
+        <article id="sheets" data-uses="harnack">
+          <div class="labelpair"><span class="overline">Theorem 4.1</span><a href="../files/papers/removable-singularities.pdf#page=26" target="_blank" rel="noopener">Paper p. 26 ↗</a></div>
+          <h2 tabindex="-1">Graphs on a common disk</h2>
+          <p>Near a stationary graph, a stable surface on one side breaks into graphical pieces of controlled size. The estimate lets us follow a normal segment to a neighboring sheet and measure the gap on a common disk.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeSlabArea.lean#L54" title="tube_slab_area" target="_blank" rel="noopener"><span>Area in a thin slab</span> <small>L54 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OneSidedCurvature/TubeSideDisk.lean#L31" title="tube_side_disk_uniform" target="_blank" rel="noopener"><span>Uniform graphical radius</span> <small>L31 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandNeighbors.lean#L55" title="band_neighbors" target="_blank" rel="noopener"><span>Neighboring sheets</span> <small>L55 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandCommonGap.lean#L36" title="band_common_gap" target="_blank" rel="noopener"><span>Gap on a common disk</span> <small>L36 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#harnack">Harnack estimates</a></p>
+          <p class="connections">Used in <a href="#weights">The separation weight</a></p>
+        </article>
+        <article id="lines" data-uses="">
+          <div class="labelpair"><span class="overline">Appendix A</span><a href="../files/papers/removable-singularities.pdf#page=84" target="_blank" rel="noopener">Paper p. 84 ↗</a></div>
+          <h2 tabindex="-1">Estimates on an ordered line</h2>
+          <p>Each intersection with a normal line contributes a point mass. The line estimates control weighted averages as the points and masses move. Lean proves the finite atomic estimates used here. The appendix also treats more general kernels.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/OrderedLine/ApplyLine.lean#L155" title="exists_line_scales" target="_blank" rel="noopener"><span>Choice of scales</span> <small>L155 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandLineOperator.lean#L24" title="band_line_operator" target="_blank" rel="noopener"><span>Weighted line estimates</span> <small>L24 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandFrozenPath.lean#L26" title="band_frozen_path" target="_blank" rel="noopener"><span>Moving points and masses</span> <small>L26 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandTerminalSum.lean#L30" title="band_terminal_sum" target="_blank" rel="noopener"><span>Contributions at the endpoints</span> <small>L30 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#averaging">Moving averages</a></p>
+        </article>
+        <article id="weights" data-uses="growth sheets">
+          <div class="labelpair"><span class="overline">§6.2</span><a href="../files/papers/removable-singularities.pdf#page=52" target="_blank" rel="noopener">Paper p. 52 ↗</a></div>
+          <h2 tabindex="-1">Count nearby sheets</h2>
+          <p>Expand a normal interval until it contains enough weighted mass. Average the logarithm of this length over the thresholds and positions of the interval. Each update gives crowded sheets less weight and reduces the power of the radius.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandMass.lean#L48" title="bandSigma" target="_blank" rel="noopener"><span>Weighted count</span> <small>L48 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandPhi.lean#L34" title="bandPhi" target="_blank" rel="noopener"><span>Averaged logarithm</span> <small>L34 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandNormalize.lean#L48" title="countWeight" target="_blank" rel="noopener"><span>Normalized update</span> <small>L48 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandAllWeights.lean#L43" title="band_all_weights" target="_blank" rel="noopener"><span>Iterated weights</span> <small>L43 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#growth">Growth alternative</a>, <a href="#sheets">One-sided curvature</a></p>
+          <p class="connections">Used in <a href="#estimate">Gap equation</a>, <a href="#averaging">Moving averages</a></p>
+        </article>
+        <article id="estimate" data-uses="weights">
+          <div class="labelpair"><span class="overline">Equation (6.9)</span><a href="../files/papers/removable-singularities.pdf#page=55" target="_blank" rel="noopener">Paper p. 55 ↗</a></div>
+          <h2 tabindex="-1">Differentiate the gap average</h2>
+          <p>When a sheet enters the interval at the threshold, the stopping length records its gap from the center sheet. The logarithmic gap equation controls the derivative. When two sheets exchange places, pairing their contributions gives a square with the favorable sign.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/LocalGeometry/Frozen/GapLemma.lean#L33" title="gaplemma" target="_blank" rel="noopener"><span>Gap estimate for two graphs</span> <small>L33 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/LocalGeometry/LogGapWeakEstimate.lean#L31" title="gap_estimate_of_weak" target="_blank" rel="noopener"><span>Logarithmic gradient bound</span> <small>L31 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandAveragedDerivative.lean#L30" title="band_averaged_deriv" target="_blank" rel="noopener"><span>Derivative of the average</span> <small>L30 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandChartExchange.lean#L36" title="band_chart_exchange" target="_blank" rel="noopener"><span>Exchange of two sheets</span> <small>L36 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#weights">The separation weight</a></p>
+          <p class="connections">Used in <a href="#moment">Inverse-radius moment</a></p>
+        </article>
+        <article id="averaging" data-uses="lines weights">
+          <div class="labelpair"><span class="overline">Lemma 6.3</span><a href="../files/papers/removable-singularities.pdf#page=56" target="_blank" rel="noopener">Paper p. 56 ↗</a></div>
+          <h2 tabindex="-1">Keep the coefficient below one</h2>
+          <p>The normal lines turn as the center moves. On small cubes, compare the moving lines with parallel ones and sum the estimates over the cubes. Controlling the loss in this comparison keeps the coefficient in the final test strictly below one.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandAveragedCoefficients.lean#L52" title="band_averaged_coefficients" target="_blank" rel="noopener"><span>Averaged coefficients</span> <small>L52 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandCubeEstimates.lean#L54" title="band_cube_estimates" target="_blank" rel="noopener"><span>Bounds on the retained cubes</span> <small>L54 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandCubeTotal.lean#L24" title="band_cube_total" target="_blank" rel="noopener"><span>Sum over the cubes</span> <small>L24 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#lines">Ordered lines</a>, <a href="#weights">The separation weight</a></p>
+          <p class="connections">Used in <a href="#moment">Inverse-radius moment</a></p>
+        </article>
+        <article id="flux" data-uses="">
+          <div class="labelpair"><span class="overline">Proposition 5.1</span><a href="../files/papers/removable-singularities.pdf#page=42" target="_blank" rel="noopener">Paper p. 42 ↗</a></div>
+          <h2 tabindex="-1">Flux across distance levels</h2>
+          <p>Measure distance along the surface from a family of centers. Where two minimizing paths meet, both traces contribute to the flux, even if the paths started at the same center. This controls the cost of cutting off where the curvature radius is small.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/IntrinsicFlux/FluxPolarStokes.lean#L33" title="flux_polar_stokes" target="_blank" rel="noopener"><span>Moving endpoints</span> <small>L33 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/IntrinsicFlux/FluxTerminalJump.lean#L35" title="flux_terminal_jump" target="_blank" rel="noopener"><span>Jump at an interface</span> <small>L35 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/IntrinsicFlux/FluxTurnBad.lean#L38" title="flux_turn_bad" target="_blank" rel="noopener"><span>Exceptional directions</span> <small>L38 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/IntrinsicFlux/FluxScaledIntegrals.lean#L33" title="flux_scaled_integrals" target="_blank" rel="noopener"><span>Scaled flux estimates</span> <small>L33 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#moment">Inverse-radius moment</a></p>
+        </article>
+        <article id="moment" data-uses="estimate flux averaging">
+          <div class="labelpair"><span class="overline">Proposition 6.2</span><a href="../files/papers/removable-singularities.pdf#page=53" target="_blank" rel="noopener">Paper p. 53 ↗</a></div>
+          <h2 tabindex="-1">The first weighted test</h2>
+          <p>The cutoff costs the square of the ratio of the distance to the puncture to the curvature radius. The first test bounds a higher power of that ratio. Lean carries the earlier bounds through the induction in §7.1, so the final cutoff error tends to zero.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandMomentTests.lean#L43" title="band_moment_tests" target="_blank" rel="noopener"><span>Weighted tests</span> <small>L43 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandMomentInduction.lean#L33" title="band_moment_induction" target="_blank" rel="noopener"><span>Induction over the weights</span> <small>L33 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Weights/BandMomentSelected.lean#L30" title="band_moment_selected" target="_blank" rel="noopener"><span>Uniform bound at the last step</span> <small>L30 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialLastSelected.lean#L50" title="radial_last_selected" target="_blank" rel="noopener"><span>Choice of the final sequence</span> <small>L50 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#estimate">Gap equation</a>, <a href="#flux">Intrinsic flux</a>, <a href="#averaging">Moving averages</a></p>
+          <p class="connections">Used in <a href="#contraction">Radial lower bound</a>, <a href="#turn">One full turn</a></p>
+        </article>
+        <article id="contraction" data-uses="moment">
+          <div class="labelpair"><span class="overline">§7.3</span><a href="../files/papers/removable-singularities.pdf#page=69" target="_blank" rel="noopener">Paper p. 69 ↗</a></div>
+          <h2 tabindex="-1">The second weighted test</h2>
+          <p>Write Γ for the corrected logarithmic gradient and X for the corrected radial field. The contraction ‖Γ − θX‖ ≤ α<sub>1</sub>‖Γ‖ + o(θ) has α<sub>1</sub> &lt; 1. Since ‖X‖ stays away from zero, squaring forces ⟨Γ, X⟩ ≥ cθ for some c &gt; 0.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialLastContraction.lean#L130" title="radial_last_contraction" target="_blank" rel="noopener"><span>Contraction in the final weight</span> <small>L130 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialPairing.lean#L26" title="radial_pairing_lower" target="_blank" rel="noopener"><span>Positive radial pairing</span> <small>L26 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialConflict.lean#L25" title="radial_pairing_conflict" target="_blank" rel="noopener"><span>Incompatible bounds</span> <small>L25 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#moment">Inverse-radius moment</a></p>
+          <p class="connections">Used in <a href="#theorem-1-1">Stable removal</a></p>
+        </article>
+        <article id="turn" data-uses="moment">
+          <div class="labelpair"><span class="overline">Lemma 7.1</span><a href="../files/papers/removable-singularities.pdf#page=65" target="_blank" rel="noopener">Paper p. 65 ↗</a></div>
+          <h2 tabindex="-1">The radial upper bound</h2>
+          <p>Follow a level curve once around a sphere. It may return on a different sheet. The gap to that sheet controls the angular error. Integration by parts then gives an upper bound of o(θ) for the same signed pairing ⟨Γ, X⟩.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/FullTurnGap.lean#L134" title="full_turn_gap" target="_blank" rel="noopener"><span>Gap after one turn</span> <small>L134 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/FullTurnCancellation.lean#L54" title="full_turn_cancellation" target="_blank" rel="noopener"><span>Angular cancellation</span> <small>L54 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/FullTurnBand.lean#L68" title="full_turn_band" target="_blank" rel="noopener"><span>Estimate on the full band</span> <small>L68 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialFinal.lean#L48" title="radial_physical_conflict" target="_blank" rel="noopener"><span>Contradiction for the radial test</span> <small>L48 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#moment">Inverse-radius moment</a></p>
+          <p class="connections">Used in <a href="#theorem-1-1">Stable removal</a></p>
+        </article>
+        <article id="theorem-1-1" data-uses="contraction turn">
+          <div class="labelpair"><span class="overline">Theorem 1.1</span><a href="../files/papers/removable-singularities.pdf#page=2" target="_blank" rel="noopener">Paper p. 2 ↗</a></div>
+          <h2 tabindex="-1">Removal under stability</h2>
+          <p>Suppose all components are stable in one punctured neighborhood. The two radial bounds rule out positive growth. The closure is a single stationary graph near the point, and stability extends across it. Lean takes <a href="#disk-inputs">three disk results</a> and <a href="#harnack">two Harnack estimates</a> as hypotheses.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableTheorem.lean#L17" title="main" target="_blank" rel="noopener"><span>Theorem 1.1</span> <small>L17 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/StableExtension.lean#L28" title="stable_extension" target="_blank" rel="noopener"><span>Proof of the extension</span> <small>L28 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/StableRemoval/RadialLastSequence.lean#L94" title="radial_last_sequence" target="_blank" rel="noopener"><span>Exclusion of positive growth</span> <small>L94 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/WhiteStabilityExtension.lean#L68" title="white_stability_extension" target="_blank" rel="noopener"><span>Extension of stability</span> <small>L68 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#contraction">Radial lower bound</a>, <a href="#turn">One full turn</a></p>
+        </article>
+        <article id="disk-inputs" data-uses="">
+          <div class="labelpair"><span class="overline">§3 · Assumed</span><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Paper p. 18 ↗</a></div>
+          <h2 tabindex="-1">Classical inputs for both proofs</h2>
+          <p>Both theorems assume solvability of a constant-coefficient Dirichlet problem in L⁴, extension of small boundary data from the circle, and a Schauder estimate. Lean uses these results to build stationary disks with prescribed boundary values.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonDirichlet.lean#L54" title="diskDirichletL4" target="_blank" rel="noopener"><span>Dirichlet problem</span> <small>L54 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonSchauder.lean#L38" title="diskExtension" target="_blank" rel="noopener"><span>Extension from the circle</span> <small>L38 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonSchauder.lean#L44" title="diskSchauder" target="_blank" rel="noopener"><span>Schauder estimate</span> <small>L44 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#disks">Comparison disks</a></p>
+        </article>
+        <article id="topology" data-uses="">
+          <div class="labelpair"><span class="overline">§3.2 · Assumed</span><a href="../files/papers/removable-singularities.pdf#page=20" target="_blank" rel="noopener">Paper p. 20 ↗</a></div>
+          <h2 tabindex="-1">Four topological inputs</h2>
+          <p>The first two hypotheses describe compact curves and collars on both sides of regular level circles. The other two relate the Euler characteristic of a surface to its cuts and to the indices of an outward vector field. Only Theorem 1.2 needs these inputs.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/LevelBands.lean#L24" title="compact_curve_formula" target="_blank" rel="noopener"><span>Compact curves</span> <small>L24 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/LevelBands.lean#L30" title="signed_bicollar" target="_blank" rel="noopener"><span>Two-sided collars</span> <small>L30 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CutClassification.lean#L26" title="compact_surface_formula" target="_blank" rel="noopener"><span>Compact surface formula</span> <small>L26 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/SignedCount.lean#L52" title="outward_index_formula" target="_blank" rel="noopener"><span>Outward index formula</span> <small>L52 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#levels">Level circles</a></p>
+        </article>
+        <article id="genus" data-uses="">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/papers/removable-singularities.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">One bound across components</h2>
+          <p>Inside a punctured neighborhood, take any finite family of disjoint compact connected subsurfaces. Lean counts disjoint annuli whose core circles can all be cut without disconnecting a subsurface. One integer bounds the sum of these counts across the family.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Genus.lean#L38" title="has_handle_system" target="_blank" rel="noopener"><span>Annuli with nonseparating cores</span> <small>L38 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Genus.lean#L51" title="genus_sum_le" target="_blank" rel="noopener"><span>Bound on the sum</span> <small>L51 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/Foundations/Genus.lean#L58" title="finite_genus" target="_blank" rel="noopener"><span>Finite genus</span> <small>L58 ↗</small></a></li>
+          </ul>
+          <p class="connections">Used in <a href="#levels">Level circles</a>, <a href="#euler">Euler characteristic</a></p>
+        </article>
+        <article id="disks" data-uses="disk-inputs">
+          <div class="labelpair"><span class="overline">§3</span><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Paper p. 18 ↗</a></div>
+          <h2 tabindex="-1">Build a family of stationary disks</h2>
+          <p>Start with small data on the boundary circle. Extend the data, solve for a correction, then use interior regularity to obtain a classical solution. Sliding these disks gives a way to test tangencies and to exclude extra sheets near the puncture.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonCorrection.lean#L36" title="comparison_correction" target="_blank" rel="noopener"><span>Dirichlet correction</span> <small>L36 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonFromCircle.lean#L41" title="comparison_from_circle" target="_blank" rel="noopener"><span>Construction from boundary data</span> <small>L41 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/ComparisonClassical.lean#L35" title="comparison_classical" target="_blank" rel="noopener"><span>Classical solution</span> <small>L35 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#disk-inputs">Three disk results</a></p>
+          <p class="connections">Used in <a href="#saddles">Stationary levels</a>, <a href="#single-disk">Disk criterion</a></p>
+        </article>
+        <article id="levels" data-uses="topology genus">
+          <div class="labelpair"><span class="overline">§3.2</span><a href="../files/papers/removable-singularities.pdf#page=21" target="_blank" rel="noopener">Paper p. 21 ↗</a></div>
+          <h2 tabindex="-1">Cut along regular levels</h2>
+          <p>Each interior level circle has a collar. Reconnect the pieces of the cut surface using a selection of these collars. The remaining circles give nonseparating cuts, so the genus bound limits their number.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/LevelBands.lean#L37" title="interior_level_bands" target="_blank" rel="noopener"><span>Collars around level circles</span> <small>L37 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/Annuli.lean#L100" title="exists_connecting_annuli" target="_blank" rel="noopener"><span>Reconnect the pieces</span> <small>L100 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CircleCount.lean#L224" title="circle_count_of_pieces" target="_blank" rel="noopener"><span>Count the remaining circles</span> <small>L224 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#topology">Topology of levels</a>, <a href="#genus">Genus bound</a></p>
+          <p class="connections">Used in <a href="#euler">Euler characteristic</a></p>
+        </article>
+        <article id="euler" data-uses="levels genus">
+          <div class="labelpair"><span class="overline">§3.2</span><a href="../files/papers/removable-singularities.pdf#page=21" target="_blank" rel="noopener">Paper p. 21 ↗</a></div>
+          <h2 tabindex="-1">Bound the topology of a superlevel set</h2>
+          <p>The genus and the number of boundary curves control the Euler characteristic of a compact superlevel set. Folding a collar at its boundary gives an outward vector field to which the index formula applies.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CutClassification.lean#L83" title="superlevel_euler_bound" target="_blank" rel="noopener"><span>Euler characteristic bound</span> <small>L83 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/FoldSaddles.lean#L51" title="folded_saddle_winding" target="_blank" rel="noopener"><span>Index on the folded collar</span> <small>L51 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#levels">Level circles</a>, <a href="#genus">Genus bound</a></p>
+          <p class="connections">Used in <a href="#count">Count the saddles</a></p>
+        </article>
+        <article id="saddles" data-uses="disks">
+          <div class="labelpair"><span class="overline">Lemma 3.3</span><a href="../files/papers/removable-singularities.pdf#page=19" target="_blank" rel="noopener">Paper p. 19 ↗</a></div>
+          <h2 tabindex="-1">Tangencies are saddles</h2>
+          <p>Parallel planes need not be stationary when the energy varies with position. Replace them by a foliation of stationary disks. For almost every direction, the interior tangencies of the surface with the leaves are nondegenerate saddles.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/StationaryLevels.lean#L35" title="stationary_levels" target="_blank" rel="noopener"><span>Stationary level sets</span> <small>L35 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/GenericSaddles.lean#L96" title="generic_saddle_window" target="_blank" rel="noopener"><span>Generic tangencies</span> <small>L96 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#disks">Comparison disks</a></p>
+          <p class="connections">Used in <a href="#count">Count the saddles</a></p>
+        </article>
+        <article id="count" data-uses="saddles euler">
+          <div class="labelpair"><span class="overline">§3.2</span><a href="../files/papers/removable-singularities.pdf#page=21" target="_blank" rel="noopener">Paper p. 21 ↗</a></div>
+          <h2 tabindex="-1">Count both signs of the height</h2>
+          <p>Apply the index formula on the positive and negative sides of a regular level. If g₀ is the genus bound and bₑ counts critical points on the fixed outer boundary, the two sides together contribute at most 6g₀ + 6bₑ saddles for almost every direction e.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/SignedCount.lean#L103" title="signed_critical_count" target="_blank" rel="noopener"><span>Count for the two signs</span> <small>L103 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CountDirections.lean#L71" title="generic_saddle_count" target="_blank" rel="noopener"><span>Almost every direction</span> <small>L71 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#saddles">Stationary levels</a>, <a href="#euler">Euler characteristic</a></p>
+          <p class="connections">Used in <a href="#curvature">Finite total curvature</a></p>
+        </article>
+        <article id="curvature" data-uses="count area">
+          <div class="labelpair"><span class="overline">§3.2</span><a href="../files/papers/removable-singularities.pdf#page=22" target="_blank" rel="noopener">Paper p. 22 ↗</a></div>
+          <h2 tabindex="-1">Integrate over directions</h2>
+          <p>At each point, two choices of direction give a tangent leaf. Their variation records how the normal changes. Integrating the saddle count bounds the integral of the squared curvature. The area estimate controls the error from the variation of the integrand.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/DirectionAreaEuclidean.lean#L100" title="integrable_gapBaseCurvature_sq_of_chart" target="_blank" rel="noopener"><span>Curvature integral in the chart</span> <small>L100 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CountRadial.lean#L60" title="radial_minima_of_disk_family" target="_blank" rel="noopener"><span>From the count to removal</span> <small>L60 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#count">Count the saddles</a>, <a href="#area">Area in Wulff balls</a></p>
+          <p class="connections">Used in <a href="#theorem-1-2">Finite-genus removal</a></p>
+        </article>
+        <article id="single-disk" data-uses="disks">
+          <div class="labelpair"><span class="overline">Proposition 3.2</span><a href="../files/papers/removable-singularities.pdf#page=18" target="_blank" rel="noopener">Paper p. 18 ↗</a></div>
+          <h2 tabindex="-1">Why only one sheet remains</h2>
+          <p>Finite total curvature makes the rescaled curvature tend to zero. Lean takes one trace on a small cylinder, builds a comparison family and slides its disks to rule out other sheets. This gives one graph for every Hölder exponent between zero and one.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/WhiteDecay.lean#L238" title="white_decay_of_finite_curvature" target="_blank" rel="noopener"><span>Decay of rescaled curvature</span> <small>L238 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/WhiteCompletion.lean#L26" title="white_single_disk" target="_blank" rel="noopener"><span>Select a single disk</span> <small>L26 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/SlideDisksRemoval.lean#L256" title="embedded_extension_of_one_comparison_piece" target="_blank" rel="noopener"><span>Exclude other sheets</span> <small>L256 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/RemovalCriteria/WhiteComparisonHolder.lean#L26" title="white_comparison_holder" target="_blank" rel="noopener"><span>Hölder control of the Hessian</span> <small>L26 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#disks">Comparison disks</a></p>
+          <p class="connections">Used in <a href="#growth">Growth alternative</a>, <a href="#theorem-1-2">Finite-genus removal</a></p>
+        </article>
+        <article id="theorem-1-2" data-uses="curvature single-disk">
+          <div class="labelpair"><span class="overline">Theorem 1.2</span><a href="../files/papers/removable-singularities.pdf#page=3" target="_blank" rel="noopener">Paper p. 3 ↗</a></div>
+          <h2 tabindex="-1">Removal under finite genus</h2>
+          <p>Finite genus near the puncture suffices. No stability or bound on the number of ends is required. The closure is embedded and stationary. A single graph on a fixed disk describes the surface near the point and is C<sup>2,γ</sup> for every 0 &lt; γ &lt; 1. Lean assumes <a href="#disk-inputs">three disk results</a> and <a href="#topology">four topological results</a>.</p>
+          <div class="sources"><h3 class="overline">Lean source</h3><button type="button" aria-pressed="false" hidden>Show names</button></div>
+          <ul>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/MainTheorems.lean#L16" title="topthm" target="_blank" rel="noopener"><span>Theorem 1.2</span> <small>L16 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/Extension.lean#L24" title="finite_genus_extension" target="_blank" rel="noopener"><span>Proof of the extension</span> <small>L24 ↗</small></a></li>
+          <li><a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/RemovableSingularityLean/FiniteGenus/CountRadial.lean#L60" title="radial_minima_of_disk_family" target="_blank" rel="noopener"><span>Graph in the original chart</span> <small>L60 ↗</small></a></li>
+          </ul>
+          <p class="connections">Uses <a href="#curvature">Finite total curvature</a>, <a href="#single-disk">Disk criterion</a></p>
+        </article>
+      </div>
+    </div>
+  </div>
+  <dialog aria-label="Proof step">
+    <form method="dialog"><button aria-label="Close proof step">Back to map ×</button></form>
+  </dialog>
+  <footer>
+    <p>Both proofs assume <a href="#disk-inputs">three disk results</a>. Stability also uses <a href="#harnack">two Harnack estimates</a> and finite genus uses <a href="#topology">four topological results</a>. The formalization leaves these nine results as hypotheses and excludes the applications in §8. Page numbers refer to the <a href="../files/papers/removable-singularities.pdf">December draft</a>. The <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/ERRATA-AND-DEVIATIONS.md">comparison notes</a> explain where the Lean arguments differ.</p>
+    <nav class="related" aria-label="References">
+      <a href="anisotropic-removability.html">← Project overview</a>
+      <a href="https://github.com/lwmath/RemovableSingularity/archive/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83.zip">Lean project (ZIP)</a>
+      <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/STATEMENTS.md">Theorem statements ↗</a>
+      <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/PROOF-DEPENDENCIES.md">Proof dependencies ↗</a>
+      <a href="https://github.com/lwmath/RemovableSingularity/blob/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83/docs/VERIFICATION.md">Verification report ↗</a>
+      <a href="https://github.com/lwmath/RemovableSingularity/commit/707c171f82c819c1fdc1cf8373f3be1ea1e0fc83">Lean revision <code>707c171</code> ↗</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

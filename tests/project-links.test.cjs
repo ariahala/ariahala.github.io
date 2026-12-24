@@ -26,6 +26,7 @@ test('published project pages and bookmarks still exist', () => {
     'projects/anisotropic-genus.html': ['proof', 'replacements', 'removability', 'lifting', 'theorem-2-6'],
     'projects/anisotropic-weyl.html': ['proof', 'weyl-law', 'realization', 'equidistribution', 'ai-disclosure'],
     'projects/anisotropic-removability.html': ['proof', 'weights', 'stable', 'finite-genus', 'simon-smith', 'widths', 'ai-disclosure'],
+    'projects/anisotropic-removability-lean.html': ['stability', 'finite-genus', 'theorem-1-1', 'theorem-1-2'],
     'files/papers/removable-singularities/PROOF_MAP.html': ['building-the-weight', 'the-weighted-inequality', 'what-the-estimate-rules-out', 'results-by-number'],
     'files/papers/removable-singularities/guides/separation.html': ['gap-demo', 'gap-demo-input', 'one-update-in-section-6'],
     'projects/geodesic-limits.html': ['proof', 'discrepancy', 'turning', 'pairing', 'theorem-a', 'ai-disclosure'],
@@ -37,6 +38,36 @@ test('published project pages and bookmarks still exist', () => {
     const html = read(file);
     for (const id of ids) assert.ok(html.includes('id="' + id + '"'), file + '#' + id);
   }
+});
+
+test('the removability Lean maps connect each result to the paper and the public source', () => {
+  const file = 'projects/anisotropic-removability-lean.html';
+  const html = read(file);
+  const repo = 'https://github.com/lwmath/RemovableSingularity';
+  const steps = [...html.matchAll(/<article id="([^"]+)" data-uses="([^"]*)">(.*?)<\/article>/gs)];
+  const ids = steps.map(([, id]) => id).sort();
+  const nodes = [...html.matchAll(/<a class="node[^"]*"[^>]+href="#([^"]+)"/g)];
+  const options = [...html.matchAll(/<option value="([^"]+)"/g)];
+  assert.deepEqual(nodes.map(([, id]) => id).sort(), ids);
+  assert.deepEqual(options.map(([, id]) => id).sort(), ids);
+  for (const [, id, uses, body] of steps) {
+    for (const input of uses.split(' ').filter(Boolean)) assert.ok(ids.includes(input), id + ' uses ' + input);
+    assert.match(body, /removable-singularities\.pdf#page=\d+/, id);
+    const sources = [...body.matchAll(/<li><a href="([^"]+)"/g)];
+    assert.ok(sources.length, id);
+    for (const [, url] of sources) {
+      assert.ok(url.startsWith(repo + '/blob/'), url);
+      assert.match(url, /\/blob\/[0-9a-f]{40}\/RemovableSingularityLean\/.+\.lean#L\d+$/);
+    }
+  }
+  for (const [id, name] of [['theorem-1-1', 'main'], ['theorem-1-2', 'topthm']]) {
+    assert.ok(steps.find(step => step[1] === id)?.[3].includes(`title="${name}"`), id);
+  }
+  for (const page of ['projects.html', 'papers.html', 'projects/anisotropic-removability.html', 'files/papers/removable-singularities.html']) {
+    assert.ok(read(page).includes(path.basename(file)), page);
+    assert.ok(read(page).includes(`href="${repo}"`), page);
+  }
+  assert.ok(read('sitemap.xml').includes('/' + file + '</loc>'));
 });
 
 test('the earlier anisotropic proof maps link to the corresponding extensions', () => {

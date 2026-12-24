@@ -65,6 +65,12 @@
           <li><a href="/projects/anisotropic-removability.html#finite-genus">Removal under finite genus</a></li>
           <li><a href="/projects/anisotropic-removability.html#simon-smith">Simon–Smith limits</a></li>
           <li><a href="/projects/anisotropic-removability.html#widths">Realization of all widths</a></li>
+          <li class="subproject-branch"><a href="/projects/anisotropic-removability-lean.html">Lean proof map</a>
+            <ul>
+              <li><a href="/projects/anisotropic-removability-lean.html#stability">Stability · Theorem 1.1</a></li>
+              <li><a href="/projects/anisotropic-removability-lean.html#finite-genus">Finite genus · Theorem 1.2</a></li>
+            </ul>
+          </li>
         </ul>
       </div>
       <div>
@@ -239,6 +245,6 @@
   projects.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || link.pathname !== location.pathname || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (link.pathname.endsWith('/analyticity-lean.html')) window.scrollTo(0, 0);
+    if (link.pathname.endsWith('-lean.html')) window.scrollTo(0, 0);
   });
 })();

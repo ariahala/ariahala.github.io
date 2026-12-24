@@ -5,7 +5,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 header p { font: 1.53rem/1.2 var(--serif); margin-top: 6px; color: var(--blue); }
 header .authors { font: .9rem/1.5 var(--sans); margin: 8px 0 0; }
 .drawing { display: block; color: var(--link); stroke: currentColor; width: 85%; }
-.stratum { width: 23%; margin-right: 3%; }
+header .drawing { width: 23%; margin-right: 3%; }
 .mark { color: var(--pin); stroke: currentColor; }
 .dot { fill: currentColor; stroke: none; }
 .guide { stroke-dasharray: 3 4; opacity: .55; stroke-width: 1.2; }
@@ -23,6 +23,6 @@ footer p { max-width: 88ch; }
   h1 { font-size: clamp(2rem, 8.3vw, 2.5rem); }
   header p { font-size: 1.24rem; max-width: 24em; margin-top: 14px; }
   header .authors { font-size: .82rem; }
-  .stratum { position: absolute; width: 24%; right: 0; top: -4px; max-height: 46px; margin: 0; }
+  header .drawing { position: absolute; width: 24%; right: 0; top: -4px; max-height: 46px; margin: 0; }
   header .authors b { display: inline; }
 }
