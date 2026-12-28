@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scherk’s surface near the crossing · Halavati, Lihn and Spolaor</title>
+  <link rel="stylesheet" href="../../css/r9.css?v=20261228">
+  <script src="../../js/theme.js"></script>
+  <script defer src="../../js/scherk.js"></script>
+  <style>
+    body{border:0;padding:clamp(.85rem,3vw,1.5rem);background:var(--surface)}
+    body.embedded .theme-toggle{display:none}
+    #r9-scherk{max-width:64rem;margin:auto;--viz-series-1:#409cbe;--viz-series-2:#e1a653;--background:var(--surface);--foreground:var(--ink)}
+    #r9-scherk h1{font-size:clamp(1.45rem,4vw,2rem)}
+    .text-small{font-size:.8rem}
+    .text-muted{color:var(--muted);margin-top:.8rem}
+    .viz-row,.viz-controls{display:flex;gap:.45rem 1.3rem;flex-wrap:wrap;margin-top:.55rem}
+    .viz-controls label{font-size:.9rem;flex:1 1 14rem;min-width:0}
+    .viz-controls output{float:right;font-variant-numeric:tabular-nums}
+    .viz-controls input{display:block;width:100%;margin:.25rem 0 0;min-height:1.65rem;accent-color:var(--link)}
+    #r9-scherk {container-type:inline-size}
+    #r9-scherk i{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.38em}
+    #r9-scherk .scene{display:grid;grid-template-columns:minmax(0,1fr) 24%;gap:1rem;align-items:center;margin:.4rem 0 .9rem}
+    #r9-scherk canvas{display:block;width:100%;aspect-ratio:1}
+    #r9-scherk .model{aspect-ratio:1.46;touch-action:pan-y;cursor:grab}
+    #r9-scherk .section{text-align:center}
+    #r9-scherk .section canvas{margin-bottom:.35rem}
+    @container(max-width:500px){
+      #r9-scherk .scene{grid-template-columns:minmax(0,1fr) 28%;gap:.3rem}
+      #r9-scherk .model{aspect-ratio:1.08}
+    }
+  </style>
+</head>
+<body>
+<script>if (window.frameElement) document.body.classList.add('embedded');</script>
+<div id="r9-scherk">
+  <h1>Scherk’s surface near the crossing</h1>
+  <div class="viz-row text-small">
+    <span><i style="background:var(--viz-series-1)"></i>Blue side</span>
+    <span><i style="background:var(--viz-series-2)"></i>Gold side</span>
+  </div>
+  <div class="scene">
+    <canvas class="model" role="img" aria-label="A smooth periodic saddle joins the four wings of two intersecting planes. The surface is colored by which side faces you."></canvas>
+    <div class="section">
+      <canvas role="img" aria-label="Cross section at the selected angle, with height vertical and block imbalance horizontal"></canvas>
+      <div class="text-small">Angular slice</div>
+    </div>
+  </div>
+  <div class="viz-controls">
+    <label for="view">Viewing angle <output for="view"></output>
+      <input type="range" id="view" min="-180" max="180" step="1" value="28">
+    </label>
+    <label for="slice">Slice angle <output for="slice"></output>
+      <input type="range" id="slice" min="0" max="360" step="1" value="180">
+    </label>
+  </div>
+  <div class="text-small text-muted">Aria Halavati · Zachary Lihn · Luca Spolaor</div>
+</div>
+</body>
+</html>

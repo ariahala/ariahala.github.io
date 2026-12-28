@@ -9,8 +9,8 @@
   <title>Exceptional points · Minimizing hypersurfaces in ℝ⁹</title>
   <link rel="icon" href="../assets/r9/sign.svg" type="image/svg+xml">
   <script src="/js/theme.js?v=20261015-toggle"></script>
-  <link rel="stylesheet" href="../css/r9.css">
-  <script defer src="../js/r9.js"></script>
+  <link rel="stylesheet" href="../css/r9.css?v=20261228">
+  <script defer src="../js/r9.js?v=20261228"></script>
   <link rel="stylesheet" href="/css/navigation.css?v=20261219-centered">
   <script defer src="/js/navigation.js?v=20261218-weighted"></script>
 </head>
@@ -33,25 +33,101 @@
         <li class="hvr-underline-reveal"><a href="/projects.html">Projects</a></li>
       </ul>
     </nav>
-<main><nav class="bar" aria-label="Breadcrumb and paper links"><div class="trail"><a href="/projects.html">Projects</a><a href="r9.html">Hypersurfaces in ℝ⁹</a><span aria-current="page">Exceptional points</span></div><a href="../files/r9/singular-set-R9.pdf">Paper <span>· 251 pages</span> ↗</a></nav><header class="statement">
+<main><nav class="bar" aria-label="Breadcrumb and paper links"><div class="trail"><a href="/projects.html">Projects</a><a href="r9.html">Hypersurfaces in ℝ⁹</a><span aria-current="page">Exceptional points</span></div><a href="../files/r9/singular-set-R9.pdf">Paper <span>· 279 pages</span> ↗</a></nav><header class="statement">
 <span class="overline">Proposition 34.1</span>
 <h1>What happens at an exceptional point?</h1>
-<p>Let <i>S</i> be the singular set and <i>S</i>′ its set of accumulation points. At an exceptional point <i>x</i>, no tangent is one of the <a href="structure.html#types">four distinguished models</a>. Other singular points approach <i>x</i>. The theorem leaves open whether such points occur.</p>
+<p>Let <i>S</i> be the singular set and <i>S</i>′ its set of accumulation points. At an exceptional point <i>x</i>, the tangent cone lies outside the <a href="structure.html#types">four distinguished models</a>. Other singular points approach <i>x</i>. The theorem leaves open whether such points occur.</p>
+<p id="uniqueness"><strong>All blow-ups at <i>x</i> give the same cone <i>K</i>.</strong> Its singular set consists of the vertex and a finite, nonempty collection of rays. The cone does not split off a line.</p>
 <p>Close to <i>x</i>, the set <i>S</i>′ consists of <i>x</i> and <i>k</i> disjoint analytic arcs ending there, with <i>k</i> uniformly bounded. All other singular points nearby are isolated. Each incident arc crosses each sufficiently small sphere once. Every isolated point sufficiently close to <i>x</i> has one of the four distinguished tangents, and that tangent is unique.</p>
-<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=4">Opening statement · p. 4 ↗</a><a href="../files/r9/singular-set-R9.pdf#page=154">Proof · p. 154 ↗</a><a href="structure.html#step-12">Place in the proof map →</a></div>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=2">Theorem 1.1(i) · p. 2 ↗</a><a href="../files/r9/singular-set-R9.pdf#page=4">Opening statement · p. 4 ↗</a><a href="../files/r9/singular-set-R9.pdf#page=155">Proof · p. 155 ↗</a><a href="structure.html#step-12">Place in the proof map →</a><a href="#stationary">Stationary examples ↓</a></div>
 </header><section class="explain"><h2>Arcs and singular rays</h2>
-<p>Each arc picks out a different ray of a tangent cone along a subsequence. If isolated points approach <i>x</i>, use their distances from <i>x</i> as the blow-up scales. Their limiting direction must miss the neighborhoods of all the arcs, so this tangent has at least one more singular ray.</p>
+<p>Each arc extends C¹ to <i>x</i> and is tangent there to a distinct singular ray of <i>K</i>. If isolated singularities approach <i>x</i>, rescale by their distances to <i>x</i>. A subsequence of their directions converges to another singular ray. In that case <i>K</i> has at least <i>k</i> + 1 singular rays.</p>
 <div class="interactive">
 <figure><svg id="incidence" viewBox="0 0 360 245" role="img" aria-label="Schematic illustration of arcs and a sequence of isolated points approaching the center.">
 <circle cx="180" cy="122" r="99" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4" fill="none"/>
+<g id="directions" stroke="var(--link)" stroke-width="1.45" stroke-dasharray="4 3" opacity=".75"></g>
 <g id="arcs" stroke="currentColor" fill="none" stroke-width="2.2"></g>
 <g id="points" fill="var(--pin)"></g>
 <circle cx="180" cy="122" r="4" fill="currentColor"/><text x="192" y="118" font-style="italic" font-size="21" fill="currentColor">x</text>
-</svg><figcaption>Schematic only. Existence is open.</figcaption></figure>
+</svg><figcaption>Dashed lines show the limiting directions. Existence of such points is open.</figcaption></figure>
 <div><label for="number">Incident arcs <i>k</i></label><div class="range"><input id="number" type="range" min="0" max="4" step="1" value="2"><output for="number" id="arc-count">2</output></div>
 <label class="choice"><input type="checkbox" checked id="accumulate"> Isolated points approach <i>x</i></label>
-<div aria-live="polite" class="quantities"><div>Length density <strong id="density">1</strong></div><div>Rays on some tangent <strong id="rays">≥ 3</strong></div>
+<div aria-live="polite" class="quantities"><div>Length density <strong id="density">1</strong></div><div><span>Singular rays of <i>K</i></span> <strong id="rays">≥ 3</strong></div>
 <p id="interpretation"></p></div></div></div>
-<p>Each arc contributes <i>s</i> + <i>o</i>(<i>s</i>) to the length in a ball of radius <i>s</i>. The isolated points add no length. Dividing by 2<i>s</i> gives the limiting density <i>k</i>/2. The slider illustrates a few values of <i>k</i> without specifying the dimensional bound.</p></section><nav class="related" aria-label="Related theorems"><a href="r9.html">← All results</a><a href="structure.html">Main theorem</a><a href="szekelyhidi.html">The analytic alternative</a><a href="cones.html">Minimizing cones in ℝ⁸</a><a href="foliation.html">Classification at infinity</a></nav>
+<p>Each arc contributes <i>s</i> + <i>o</i>(<i>s</i>) to the length in a ball of radius <i>s</i>. The isolated points add no length. Dividing by 2<i>s</i> gives the limiting density <i>k</i>/2. The slider illustrates a few values of <i>k</i> without specifying the dimensional bound.</p>
+<p>If <i>K</i> has exactly <i>k</i> singular rays, isolated points cannot accumulate at <i>x</i>. It remains open whether every ray carries an arc.</p>
+<p class="notice">The uniqueness argument in <a href="../files/r9/singular-set-R9.pdf#page=50">§12</a> invokes Theorem 1.1 of a separate companion draft, <em>Uniqueness and approach to a cone with singular rays</em>. The statement here concerns C¹ extension at the endpoint. Real analyticity is asserted along the open arcs.</p></section>
+<section id="stationary" class="explain ray-examples" aria-labelledby="stationary-title">
+<span class="overline">Appendices K and L · Stationary examples</span>
+<h2 id="stationary-title">Stationary cones that do not split</h2>
+<p class="ray-byline">Aria Halavati · Zachary Lihn · Luca Spolaor</p>
+<p>The following cones show how singular rays can occur under stationarity. All these examples are unstable, so none can arise as a tangent cone to an area-minimizing boundary.</p>
+<nav class="line-links" aria-label="Stationary examples"><a href="#cyclic-family">Two poles</a><a href="#scherk">Scherk limit</a><a href="#six-rays">Six rays</a><a href="#persistence">Persistence under symmetry</a></nav>
+<div id="cyclic-family" class="cyclic-family">
+<h3>Infinitely many links with the same two poles</h3>
+<p>On the unit sphere, the cylinder <i>C</i><sub>3,3</sub> × ℝ has two antipodal singular points. We construct infinitely many stationary links with exactly those points and the same tangent cone at each. All are smooth and embedded elsewhere. For each new link, the enclosed region switches sides between the two poles. A cylinder keeps the same side.</p>
+<figure><a href="../assets/r9/cyclic-links.svg" aria-label="Open the three-panel diagram at full size"><picture><source media="(max-width:680px)" srcset="../assets/r9/cyclic-links-mobile.svg"><img width="1220" height="654" src="../assets/r9/cyclic-links.svg" alt="The blue region stays on the right in a cylindrical link. In a schematic cyclic link it lies on the right near the north pole and on the left near the south pole. The limiting walls form a cross."></picture></a>
+<figcaption>Each disk shows height vertically and the relative sizes of the two four-dimensional blocks horizontally. The middle panel illustrates one possible slice. The full link is connected. Only the limiting walls cross. <a href="../assets/r9/cyclic-links.svg">Enlarge diagram ↗</a></figcaption></figure>
+<p>We combine each of two reflections with a rotation through π/<i>m</i> in the quaternionic Hopf quotient. For all sufficiently large integers <i>m</i> the construction gives a link as above. Its area divided by the area of the unit seven-sphere approaches 1 + 15π/32 from below. The <a href="#scherk">sharp density formula</a> below gives infinitely many distinct values.</p>
+<p>Every member of this family is unstable. In fact, for any <i>m</i> ≥ 2 the symmetries already exclude stability if the link has the stated regularity and two Clifford ends. At <i>m</i> = 1 the constrained minimizers are cylinders.</p>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=263">Theorem L.1 · construction ↗</a><a href="../files/r9/singular-set-R9.pdf#page=268">Density bounds ↗</a><a href="../files/r9/singular-set-R9.pdf#page=269">Proposition L.3 · instability ↗</a></div>
+</div>
+<div class="cyclic-family" id="scherk">
+<span class="overline">Appendix L · Theorem L.4</span>
+<h3>How the sheets connect</h3>
+<p>From a distance the links approach two walls that cross. Close to the crossing the sheets bend and reconnect. The pattern repeats as we travel around a circle in the Hopf quotient.</p>
+<figure>
+<iframe src="../assets/r9/scherk.html" id="scherk-drawing" title="Rotate Scherk’s surface and change the angle of a planar slice" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<figcaption>Drag the surface to rotate it. Move the slice from 0° to 180° and watch the four arms reconnect. At 90° the section forms a cross while the surface stays smooth. <a href="../assets/r9/scherk.html">Open the interactive figure ↗</a></figcaption>
+</figure>
+<p>For each symmetry order <i>m</i> we identify points one period apart and magnify lengths by 2<i>m</i>. After shifting the angle, the boundaries in this quotient converge smoothly, with multiplicity one, to the product of a plane and Scherk’s singly periodic minimal surface.</p>
+<p class="scherk-equation" aria-label="Hyperbolic sine of X times hyperbolic sine of Z plus cosine of Y equals zero">sinh <i>X</i> sinh <i>Z</i> + cos <i>Y</i> = 0</p>
+<p>Here <i>X</i> measures the imbalance between the two blocks, <i>Z</i> measures height and <i>Y</i> runs around a period. The theorem applies on subsets of the base two-sphere whose area fraction tends to one. The angle shift may depend on the base point.</p>
+<p>The area saved in one period determines the leading term in the density deficit. With Θ<sub><i>m</i></sub> equal to the link area divided by the area of the unit seven-sphere, we obtain</p>
+<p class="scherk-equation" aria-label="Theta m equals one plus fifteen pi over thirty-two minus three log two over two m plus little o of one over m">Θ<sub><i>m</i></sub> = 1 + 15π/32 − (3 log 2)/(2<i>m</i>) + <i>o</i>(1/<i>m</i>).</p>
+<p>The singular set of each cone in the family is exactly the line through the two poles. It contains no isolated singularities. For another stationary boundary with this unique tangent cone, <a href="#persistence">the symmetries below force the same singular line</a>.</p>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=272">Theorem L.4 and proof · p. 272 ↗</a><a href="../files/r9/singular-set-R9.pdf#page=273">Three sections · p. 273 ↗</a></div>
+</div>
+<div class="ray-case">
+<figure><svg viewBox="0 0 256 198" role="img" aria-label="A diameter with two marked poles. The region has smaller first norm at the positive pole and larger first norm at the negative pole.">
+<circle cx="128" cy="99" r="68" fill="var(--wash)" stroke="var(--rule)" stroke-width="1.35"/>
+<g fill="none" stroke="var(--link)" stroke-opacity=".43" stroke-width="1.15"><ellipse cx="128" cy="99" rx="68" ry="15" stroke-dasharray="3 4"/></g>
+<path d="M128 31L128 167" stroke="var(--link)" stroke-width="2"/>
+<circle cx="128" cy="99" r="3" fill="currentColor"/>
+<g fill="var(--pin)"><circle cx="128" cy="31" r="5"/><circle cx="128" cy="167" r="5"/></g>
+<g text-anchor="middle" fill="currentColor"><text x="128" y="17">|u| &lt; |v|</text><text x="128" y="191">|u| &gt; |v|</text><text x="158" y="30">+a</text><text x="158" y="175">−a</text></g>
+</svg><figcaption>One axis, opposite choices of side</figcaption></figure>
+<div><h3>A second construction with two poles</h3>
+<p>The singular set is a line. Identify the two tangent spaces to the sphere with the same ℝ⁴ × ℝ⁴. Both tangent cones have equation |<i>u</i>| = |<i>v</i>|, but the region bounded by the link switches sides from one pole to the other. A product with a line would keep the same side.</p>
+<p>Appendix K uses the quaternionic Hopf map with a different symmetry group. Stability would force its area, relative to the cylindrical link, to be at least 71/45. A competitor gives an upper bound of π/2, which is smaller.</p>
+<a class="ray-proof" href="../files/r9/singular-set-R9.pdf#page=251">Two-pole construction · p. 251 ↗</a></div></div>
+<div class="ray-case" id="six-rays">
+<figure><svg viewBox="0 0 256 198" role="img" aria-label="The six endpoints of three mutually perpendicular diameters form a regular octahedron.">
+<circle cx="128" cy="99" r="78" fill="var(--wash)" stroke="var(--rule)" stroke-width="1.35"/>
+<g fill="none" stroke="var(--link)" stroke-opacity=".43" stroke-width="1.15"><path d="M128 35.3L183.16 67.15L183.16 130.85L128 162.7L72.84 130.85L72.84 67.15ZM128 35.3L183.16 130.85L72.84 130.85Z"/><path d="M128 162.7L183.16 67.15L72.84 67.15Z" stroke-dasharray="3 4"/></g>
+<path d="M128 35.3L128 162.7M183.16 67.15L72.84 130.85M183.16 130.85L72.84 67.15" stroke="var(--link)" stroke-width="2"/>
+<circle cx="128" cy="99" r="3" fill="currentColor"/>
+<g fill="var(--pin)"><circle cx="128" cy="35.3" r="5"/><circle cx="183.16" cy="67.15" r="5"/><circle cx="183.16" cy="130.85" r="5"/><circle cx="128" cy="162.7" r="5"/><circle cx="72.84" cy="130.85" r="5"/><circle cx="72.84" cy="67.15" r="5"/></g>
+<g text-anchor="middle" fill="currentColor"><text x="128" y="19">e₃</text><text x="128" y="193">−e₃</text><text x="36" y="60">−e₁</text><text x="218" y="144">e₁</text><text x="218" y="60">−e₂</text><text x="38" y="144">e₂</text></g>
+</svg><figcaption>Three orthogonal axes in projection</figcaption></figure>
+<div><h3>Six rays on three axes</h3>
+<p>The six singular points of the link are the vertices of a regular octahedron in a three-dimensional subspace. The three axes meet only at the origin, so every translation preserving the cone must fix the origin.</p>
+<p>The area of the link is less than 3/2 times the area of a great seven-sphere. An identity obtained by integrating around the six poles then contradicts a computer-assisted inequality required by stability.</p>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=257">Six-pole construction · p. 257 ↗</a><a href="https://github.com/ariahala/Minimizing-hypersurfaces-in-R9/blob/main/checks/six-rays/construction.md">Derivation and verifier ↗</a></div></div></div>
+<p class="ray-result"><strong>The open question for minimizers</strong><br>Must every area-minimizing boundary cone in ℝ⁹ with a singular ray split off a line?</p>
+<p class="notice">The last two diagrams show just the singular directions of the links. Each marked point represents one ray of the corresponding cone.</p>
+<div class="cyclic-family" id="persistence">
+<span class="overline">Appendix L · Proposition L.5</span>
+<h3>When symmetry forces every singular ray to persist</h3>
+<p>Suppose a stationary boundary has one of the cones above as its unique tangent cone at the origin, with multiplicity one. Assume the region it bounds has the symmetries described below in the same coordinates. Then <strong>the singular set near the origin consists of exactly the axes of the cone</strong>. No ray smooths out, and there are no additional isolated singularities.</p>
+<p><strong>Two rays.</strong> Simultaneous left multiplication by unit quaternions preserves the region. On almost every transverse sphere, the symmetry <i>J</i><sub><i>a</i></sub> on the Hopf quotient exchanges the region and its complement. Each sufficiently small ball centered on the axis therefore has half its volume on each side. The whole axis lies in the boundary. At a smooth point, symmetry would force the normal to point along that same axis, which is tangent to the boundary.</p>
+<p><strong>Six rays.</strong> Independent rotations of the two blocks <i>X</i> and <i>Z</i> preserve the region. Swapping the blocks and reversing any one of the three remaining coordinates exchanges the two sides. On each axis, two such exchanges fix every point. They put the axis in the boundary and would force a smooth unit normal to point in two perpendicular directions at once.</p>
+<p><strong>Why there are no other singularities.</strong> Suppose extra singular points approach the origin. On each sphere centered at the origin through one of these points, join it to the nearest point where an axis meets the sphere. These chords become perpendicular to the corresponding axis in the limit. Zooming in at the point on the axis gives a cylinder whose singular line forces the chord to become parallel to that axis. These conclusions are incompatible.</p>
+<p>The proof needs the symmetries of the region itself. Whether the tangent cone alone forces persistence remains open.</p>
+<div class="line-links"><a href="../files/r9/singular-set-R9.pdf#page=277">Proposition L.5 and proof · p. 277 ↗</a></div>
+</div>
+<p class="notice">Illustrations and interactive model adapted from <a href="https://lspolaor.github.io/r9/exceptional.html#stationary">Luca Spolaor’s page for our joint project</a>.</p>
+</section>
+<nav class="related" aria-label="Related theorems"><a href="r9.html">← All results</a><a href="structure.html">Main theorem</a><a href="szekelyhidi.html">The analytic alternative</a><a href="cones.html">Minimizing cones in ℝ⁸</a><a href="foliation.html">Classification at infinity</a></nav>
 <p class="notice">We made extensive use of Astra 6.3 to generate this draft. The arguments still need independent review. <a href="r9.html#ai-disclosure">AI disclosure</a></p></main>
 </body></html>

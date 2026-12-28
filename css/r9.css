@@ -181,3 +181,39 @@ body .theme-toggle{width:70px;height:38px;right:13px;bottom:13px}
 @media(max-width:375px){.authors b{display:none}.authors{gap:.5rem 1rem}.bar span{display:none}.interactive{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.theme-toggle,.cone-switch,#reset{display:none!important}.input,.central{break-inside:avoid}}
+
+/* Tangent-cone uniqueness and the stationary examples in Appendices K and L. */
+.central .uniqueness{margin-top:.65rem;color:var(--blue);text-wrap:balance}
+#uniqueness{border-left:3px solid var(--link);padding:.85rem 1.05rem;background:var(--wash)}
+.stationary-links{margin-top:2rem}
+.stationary-links h2{font-size:1.85rem;margin:.5rem 0}
+.stationary-links h2 a{color:inherit}
+.stationary-links p{max-width:51rem;font-size:.95rem}
+.stationary-links .line-links{margin-top:.85rem}
+.ray-examples nav{margin-bottom:1.4rem}
+.ray-examples{scroll-margin-top:1.4rem}
+.ray-examples #stationary-title{margin:.45rem 0}
+.ray-examples .ray-byline{font-size:.86rem;color:var(--muted);margin-bottom:1.2rem}
+.ray-case{scroll-margin-top:1.2rem;padding:1.75rem 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:1.75rem}
+.ray-case h3{font-size:1.7rem;margin:0 0 .7rem}
+.ray-case figure{color:var(--blue);text-align:center}
+.ray-case svg{display:block;width:min(100%,260px);margin:auto;font:16px Georgia,serif}
+.ray-case figcaption{font-size:.79rem;line-height:1.45;color:var(--muted);margin:.9rem auto 0}
+.ray-proof{font-size:.88rem;font-weight:500}
+.ray-examples .ray-result{margin:0;padding:1rem 1.2rem;border-left:3px solid var(--pin);background:var(--wash)}
+@media(max-width:660px){
+  .ray-case{grid-template-columns:1fr;gap:1.35rem}
+  .ray-case svg{width:min(100%,215px)}
+  .ray-case figcaption{margin-top:.45rem}
+}
+
+.cyclic-family{scroll-margin-top:1.2rem;border-top:1px solid var(--rule);padding:1.5rem 0 1.8rem}
+.cyclic-family h3{font-size:1.8rem;margin-bottom:.75rem}
+.cyclic-family figure{margin:1.5rem 0}
+.cyclic-family img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}
+.cyclic-family figcaption{font-size:.88rem;color:var(--muted);margin-top:.65rem;line-height:1.5}
+.cyclic-family figure>a{display:block}
+
+#scherk-drawing{width:100%;height:clamp(390px,71vw,650px);border:1px solid var(--rule);border-radius:10px;display:block}
+#scherk .scherk-equation{font:clamp(1rem,2.5vw,1.28rem)/1.6 Georgia,serif;color:var(--blue);margin:1.2em auto;text-align:center;letter-spacing:0}
+#scherk .scherk-equation i{font-size:1em}

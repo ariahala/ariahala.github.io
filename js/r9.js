@@ -27,11 +27,16 @@
     $('rays').textContent='≥ '+(k+Number(seq));
     $('interpretation').textContent= k===0 ? 'Since x is an accumulation point and no arc arrives, isolated singularities must approach it.' :
       seq ? 'The isolated points give a direction distinct from every incident arc.' :
-      'There could be more rays. The proof does not identify every ray with an arc.';
+      'There could be more rays. The theorem leaves open whether every singular ray carries an arc.';
     const arcs=$('arcs'),points=$('points');
+    const rays=$('directions');
+    rays.replaceChildren();
+    const ray = angle => rays.append(svg('line',{x1:180,y1:122,x2:292,y2:122,transform:'rotate('+angle+' 180 122)'}));
+    if(seq) ray(Math.atan(.19)*180/Math.PI);
     arcs.replaceChildren();points.replaceChildren();
     for(let i=0;i<k;i++){
       const angle=360*(i+1)/(k+1)+12;
+      ray(angle);
       arcs.append(svg('path',{d:'M180 122 Q234 122 281 '+(i%2 ? 88:158),transform:'rotate('+angle+' 180 122)'}));
     }
     if(seq)for(let i=0;i<9;i++){
