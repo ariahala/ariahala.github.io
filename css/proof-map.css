@@ -50,14 +50,15 @@
     "step-7 step-7 step-7"
     "step-8 step-9 step-10";
 }
-.cones-map {
+.graph.cones-map {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-areas:
-    "step-1 step-1 step-2 step-2 step-3 step-3"
-    "step-4 step-4 step-4 step-4 step-4 step-4"
-    "step-5 step-5 step-5 step-6 step-6 step-6"
-    "step-7 step-7 step-7 step-7 step-7 step-7"
-    "step-8 step-8 step-8 step-9 step-9 step-9";
+    "step-1 step-1 step-1 step-1 step-1 step-1"
+    "step-2 step-2 step-2 step-2 step-2 step-2"
+    "step-3 step-3 step-3 step-4 step-4 step-4"
+    "step-5 step-5 step-5 step-5 step-5 step-5"
+    "step-6 step-6 step-7 step-7 step-8 step-8"
+    "step-9 step-9 step-9 step-9 step-9 step-9";
 }
 .foliation-map {
   grid-template-areas:
@@ -322,14 +323,8 @@ body:has(dialog[open]) { overflow: hidden; }
       "step-9 step-10";
     margin-right: 8px;
   }
-  .cones-map {
-    grid-template-areas:
-      "step-1 step-2"
-      "step-3 step-4"
-      "step-5 step-6"
-      "step-7 step-7"
-      "step-8 step-9";
-  }
+  .graph.cones-map { column-gap: 10px; }
+  .cones-map .caption { display: block; }
   .foliation-map {
     grid-template-areas:
       "step-1 step-2"
